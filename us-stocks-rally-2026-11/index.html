@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美股勁揚解讀</title>
+<meta name="description" content="2026 年感恩節週（11/23～11/27）美股勁揚：標普一週漲 5.6% 創 2025 年 4 月來最佳、道瓊首度站上 5 萬點；每日走勢、17 檔指數與個股、週三 PCE 與關稅驚險 V 轉、升息機率 97.4% 與對台股的傳導解讀。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#2a78d6;
+  --accent-ink:#1f62b3;
+  --accent-wash:rgba(42,120,214,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#0f1115;
+  --hero-ink:#f5f4f0;
+  --hero-ink-2:#a9a8a2;
+  --hero-accent:#7fb2f0;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#141518;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#141518;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* single-series bars */
+.hbars{display:grid; gap:10px}
+.hbar{display:grid; grid-template-columns:9.5em minmax(60px,1fr) 4em; gap:12px; align-items:center; font-size:14px}
+.hbar .lab{color:var(--ink-2); line-height:1.3}
+.hbar .lab small{display:block; color:var(--muted); font-size:12px}
+.hbar .track{height:14px}
+.hbar .fill{height:100%; background:var(--accent); border-radius:0 4px 4px 0; min-width:3px}
+.hbar.muted-bar .fill{background:var(--neutral-bar)}
+.hbar.est .fill{opacity:.45}
+.hbar .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+  .hbar{grid-template-columns:7.5em minmax(50px,1fr) 3.5em; gap:8px; font-size:13px}
+  .stmt-row .v{font-size:15px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#week">每日走勢</a></li>
+      <li><a class="link" href="#local">當事方影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">美股解讀 · 感恩節週勁揚 · 資料截至 2026 年 11 月 30 日 16:00（台灣時間）</p>
+      <h1>美股勁揚一週：標普漲 5.6% 創 2025 年 4 月來最佳，但八成多漲幅來自週一一天</h1>
+      <p class="lede">感恩節這週（11/23～11/27，週四休市）標普 500 收 7,297.49 點、一週漲 5.60%，那斯達克漲 6.68%，道瓊漲 5.46% 並首度收在 5 萬點之上。漲勢幾乎都在週一：黃仁勳復職當天標普漲 4.73%；週二、週三因晶片股回吐、通膨數據偏熱與關稅消息連 2 跌，週三盤中標普一度跌 3.2%；週五半天交易再漲 1.60%，11 大類股全數收紅。聯準會 12/8～9 升息 1 碼的機率仍高達 97.4%。</p>
+    </div>
+    <div class="stmt" aria-label="標普 500 週收盤">
+      <div class="k">11/27 標普 500 收盤</div>
+      <div class="range">7,297.49<small>點</small></div>
+      <div class="was">一週 +5.60% · 2025 年 4 月來最佳一週</div>
+      <div class="stmt-row">
+        <div><div class="v">+6.68%</div><div class="l">那斯達克一週，收 24,129.50</div></div>
+        <div><div class="v">50,774.94</div><div class="l">道瓊收盤，一週 +5.46%</div></div>
+        <div><div class="v">97.4%</div><div class="l">12 月升息 1 碼機率（CME）</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>八個重點看懂美股勁揚的一週</h2>
+      <p>一句話：週一的黃仁勳行情把指數拉出修正區，之後三個交易日的領漲股從晶片換成 Meta、特斯拉與 Anthropic。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>一年多來最好的一週。</b>標普 +5.60%（2025 年 4 月來最佳）、那斯達克 +6.68%、道瓊 +5.46%（2022 年 10 月來最大週漲幅，CappNotes 引述 CNBC）。</div></li>
+      <li><div><b>週一貢獻 84%。</b>標普一週上漲 387.10 點，其中 326.78 點在週一；週二到週五合計只漲 0.83%（推算）。</div></li>
+      <li><div><b>道瓊首度站上 5 萬點。</b>11/24 收 50,018.70 點，週五再收 50,774.94 點；但 11 月仍比 10/30 的 51,770.31 點低 1.9%（Wisevoter）。</div></li>
+      <li><div><b>週三驚險 V 轉。</b>個人消費支出（PCE）物價偏熱、川普擬擴大貿易戰，標普盤中一度跌 3.2%、道瓊跌逾 1,100 點，收盤只跌 0.3%，道瓊還收紅（美聯社、Yahoo Finance）。</div></li>
+      <li><div><b>輝達一週 +19.9%，但週五比週一低 8.8%。</b>週一 +31.48% 後連 2 跌，週五只漲 0.80% 收 150.49 美元（Stock Analysis，推算）。</div></li>
+      <li><div><b>Anthropic 站回 IPO 價。</b>週五大漲 10.98% 收 91.88 美元，重回 83 美元發行價之上；SanDisk 漲 15.96%，標普 500 成分股第一。</div></li>
+      <li><div><b>恐慌退燒。</b>VIX 恐慌指數由 11/20 的 35.89 降到 23.81；CNN 恐懼與貪婪指數上週曾低到 9（Vista Partners、Wisevoter）。</div></li>
+      <li><div><b>升息仍是最大變數。</b>CME FedWatch 顯示 12/8～9 升息 1 碼機率 97.4%；10 年期美債殖利率週五升到 4.94%（CappNotes）。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼前一週還在修正，這一週就大漲？</h2>
+      <p>第 1～3 點為報導事實，第 4 點含本報告推論。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>前一週跌進修正區</h3><p>標普 11/20 收 6,910.39 點，比 10/6 的歷史高點 7,818.93 點低 11.6%，正式進入修正（跌逾 10%）；那斯達克當天跌 5.28%，抹去全年漲幅（Vista Partners、本站前篇）。</p></div><div class="ev"><span class="tag">距高點 −11.6%</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>黃仁勳復職</h3><p>輝達 11/23 宣布黃仁勳復職，股價 +31.48%，那斯達克 +6.51%，是 2025 年 4 月來最佳單日（美聯社、Vista Partners）。</p></div><div class="ev"><span class="tag">輝達 +31.5%</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>經濟沒有衰退跡象</h3><p>第三季 GDP 年增率由 3.4% 上修到 4.3%；11 月綜合 PMI 54.6；世界大型企業聯合會（Conference Board）消費者信心 103.3，遠高於預期的 92.2。德銀 Henry Allen 指出，1962 年來的空頭市場都伴隨衰退、數據轉差或聯準會轉鷹，目前三者都不明顯（Vista Partners、Yahoo Finance）。</p></div><div class="ev"><span class="tag">GDP 4.3%</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>跌深之後，壞消息沒有再擊穿</h3><p>週三 PCE 偏熱、關稅升級，盤中跌 3.2% 卻收復大半；市場對壞消息的反應變小，常是賣壓已經出清的跡象（推論）。</p></div><div class="ev"><span class="tag">VIX 35.89→23.81</span></div></div>
+    </div>
+    <div class="note">用彈簧來想：前一週把彈簧（股價）壓得太緊，週一黃仁勳回歸讓彈簧一口氣彈回大半；之後通膨與關稅像有人又按了一下，但彈簧已經沒有被壓到底，週五鬆手後又回到高處（推論）。</div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>美股</span><span><i class="g"></i>總經與政策</span><span><i></i>預定時程</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-11-20</div><div class="what">標普進入修正，收 6,910.39 點；那斯達克 −5.28%。</div></li>
+        <li class="key"><div class="date">2026-11-23</div><div class="what">黃仁勳復職，那斯達克 +6.51%、標普 +4.73%。</div></li>
+        <li class="key"><div class="date">2026-11-24</div><div class="what">費半 −7.88%；道瓊 +0.85% 首度收在 5 萬點之上。</div></li>
+        <li class="geo"><div class="date">2026-11-25</div><div class="what">PCE 偏熱、關稅升級，標普盤中 −3.2% 後收 −0.25%。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li><div class="date">2026-11-26</div><div class="what">感恩節休市；Adobe：線上消費 71 億美元、年增 10.4%。</div></li>
+        <li class="key"><div class="date">2026-11-27</div><div class="what"><b>半天交易標普 +1.60%</b>，一週 +5.60%。</div></li>
+        <li><div class="date">2026-12-04</div><div class="what">11 月非農就業報告。</div></li>
+        <li><div class="date">2026-12-08～09</div><div class="what">FOMC，升息 1 碼機率 97.4%。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 week -->
+<section id="week">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 每日走勢與 17 檔一覽</div>
+      <h2>四個交易日：週一大漲、週二週三回吐、週五再漲</h2>
+      <p>指數收盤取自美聯社、Vista Partners、Wisevoter 與 Yahoo Finance 等報導；週三那斯達克與標普漲跌幅由週五漲點反推。個股取自 Stock Analysis 歷史價格。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>日期</th><th>標普 500</th><th>那斯達克</th><th>道瓊</th><th>當天主因</th></tr></thead>
+        <tbody>
+          <tr><td>11/20（前週五）</td><td class="num">6,910.39</td><td class="num">22,617.73</td><td class="num">48,147.33</td><td>標普進入修正。</td></tr>
+          <tr><td>11/23（一）</td><td class="num up">7,237.17（+4.73%）</td><td class="num up">24,089.56（+6.51%）</td><td class="num up">49,595.31（+3.01%）</td><td>黃仁勳復職。</td></tr>
+          <tr><td>11/24（二）</td><td class="num down">7,201.09（−0.50%）</td><td class="num down">23,733.54（−1.48%）</td><td class="num up">50,018.70（+0.85%）</td><td>費半 −7.88%，資金轉向價值股。</td></tr>
+          <tr><td>11/25（三）</td><td class="num down">7,182.78（−0.25%）</td><td class="num down">23,585.80（−0.62%）</td><td class="num up">50,182.95（+0.33%）</td><td>PCE 偏熱、關稅；盤中 V 轉。</td></tr>
+          <tr><td>11/26（四）</td><td colspan="3">感恩節休市</td><td>—</td></tr>
+          <tr class="hl"><td><b>11/27（五）</b></td><td class="num up">7,297.49（+1.60%）</td><td class="num up">24,129.50（+2.31%）</td><td class="num up">50,774.94（+1.18%）</td><td>半天交易，11 大類股全漲。</td></tr>
+          <tr class="hl"><td><b>一週</b></td><td class="num up">+5.60%</td><td class="num up">+6.68%</td><td class="num up">+5.46%</td><td>2025 年 4 月來最佳。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sub-h">13 檔個股與費半 ETF：一週漲幅，以及週五比週一高還是低</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>名稱</th><th>11/27 收盤</th><th>11/27 漲跌</th><th>一週（較 11/20）</th><th>較週一收盤</th></tr></thead>
+        <tbody>
+          <tr><td><b>輝達 NVDA</b></td><td class="num">150.49</td><td class="num up">+0.80%</td><td class="num up">+19.88%</td><td class="num down">−8.82%</td></tr>
+          <tr><td><b>特斯拉 TSLA</b></td><td class="num">400.00</td><td class="num up">+5.22%</td><td class="num up">+15.67%</td><td class="num up">+3.77%</td></tr>
+          <tr><td><b>Meta META</b></td><td class="num">628.96</td><td class="num up">+3.13%</td><td class="num up">+12.15%</td><td class="num up">+5.25%</td></tr>
+          <tr><td><b>台積電 ADR TSM</b></td><td class="num">353.34</td><td class="num up">+3.21%</td><td class="num up">+10.87%</td><td class="num down">−2.82%</td></tr>
+          <tr><td><b>美光 MU</b></td><td class="num">646.95</td><td class="num up">+7.60%</td><td class="num up">+8.82%</td><td class="num down">−8.58%</td></tr>
+          <tr><td><b>費半 ETF SOXX</b></td><td class="num">134.07</td><td class="num up">+4.76%</td><td class="num up">+8.65%</td><td class="num down">−4.39%</td></tr>
+          <tr><td><b>SanDisk SNDK</b></td><td class="num">85.36</td><td class="num up">+15.96%</td><td class="num up">+7.72%</td><td class="num down">−2.68%</td></tr>
+          <tr><td><b>蘋果 AAPL</b></td><td class="num">358.54</td><td class="num up">+0.83%</td><td class="num up">+4.66%</td><td class="num up">+2.71%</td></tr>
+          <tr><td><b>Alphabet GOOGL</b></td><td class="num">274.96</td><td class="num up">+0.68%</td><td class="num up">+3.65%</td><td class="num down">−2.53%</td></tr>
+          <tr><td><b>Anthropic ANT</b></td><td class="num">91.88</td><td class="num up">+10.98%</td><td class="num up">+3.34%</td><td class="num up">+4.84%</td></tr>
+          <tr><td><b>亞馬遜 AMZN</b></td><td class="num">254.12</td><td class="num up">+3.96%</td><td class="num up">+2.96%</td><td class="num down">−0.50%</td></tr>
+          <tr><td><b>博通 AVGO</b></td><td class="num">312.34</td><td class="num up">+3.82%</td><td class="num up">+2.61%</td><td class="num down">−0.39%</td></tr>
+          <tr><td><b>微軟 MSFT</b></td><td class="num">492.85</td><td class="num up">+0.60%</td><td class="num up">+1.72%</td><td class="num up">+0.07%</td></tr>
+          <tr><td><b>AMD</b></td><td class="num">424.54</td><td class="num up">+4.56%</td><td class="num up">+0.04%</td><td class="num down">−6.38%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">單位為美元；「一週」與「較週一收盤」為推算。費城半導體指數本身 11/24 收 8,832.50 點、11/27 漲 4.69%，週漲幅未查到，以 SOXX ETF 代替。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<!-- 04 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 對當事方的影響</div>
+      <h2>晶片股把週一的漲幅還回一半，消費與大型平台股接棒</h2>
+      <p>當事方包括 AI 與晶片公司、Anthropic、零售業者、散戶與聯準會。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">標普 500</div><div class="v">7,297.49</div><div class="d">距 10/6 高點 −6.67%</div></div>
+      <div class="tile"><div class="l">那斯達克</div><div class="v">24,129.50</div><div class="d">一週 +6.68%</div></div>
+      <div class="tile"><div class="l">道瓊</div><div class="v">50,774.94</div><div class="d">11 月仍 −1.9%</div></div>
+      <div class="tile"><div class="l">羅素 2000</div><div class="v">2,750.30</div><div class="d">週五 +1.71%</div></div>
+      <div class="tile"><div class="l">VIX</div><div class="v">23.81</div><div class="d">11/20 為 35.89</div></div>
+      <div class="tile"><div class="l">10 年期美債</div><div class="v">4.94%</div><div class="d">週三晚 4.85%</div></div>
+      <div class="tile"><div class="l">標普上漲家數</div><div class="v">406 / 94</div><div class="d">週五漲／跌</div></div>
+      <div class="tile"><div class="l">感恩節線上消費</div><div class="v">71 億美元</div><div class="d">年增 10.4%（Adobe）</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>晶片與 AI 硬體</h3><ul class="plain">
+        <li>週二費半跌 7.88%、輝達跌 5.86%；週三輝達再跌 3.91%，是標普最大單一拖累（美聯社）。</li>
+        <li>週五 SanDisk、美光、Marvell、Lumentum 反彈 7%～16%；SK 海力士、美光、AMD、SanDisk 比週三低點高約 10%～18%（Vista Partners）。</li>
+      </ul></div>
+      <div class="card"><h3>Anthropic</h3><ul class="plain">
+        <li>週二跌 6.54% 到 81.91 美元、跌破 83 美元發行價；週五大漲 10.98% 收 91.88 美元（Stock Analysis）。</li>
+        <li>美聯社稱它是「第一家上市的大型前沿 AI 實驗室」。</li>
+      </ul></div>
+      <div class="card"><h3>零售業</h3><ul class="plain">
+        <li>Adobe 預估黑色星期五線上消費 129 億美元、網購星期一 151 億美元。</li>
+        <li>Target、Lowe's、百思買對假期展望較樂觀；Gap 下修展望（Vista Partners）。亞馬遜週五 +3.96%。</li>
+      </ul></div>
+      <div class="card"><h3>散戶</h3><ul class="plain">
+        <li>Vanda Research：散戶週一反而是個股淨賣方（Vista Partners 引述）。</li>
+        <li>散戶在大漲日賣出，代表前一週的恐慌仍未完全消退（推論）。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 股價與市場反應</div>
+      <h2>一週漲最多的是輝達，但週五最強的是 SanDisk 與 Anthropic</h2>
+      <p>圖為各檔一週漲跌（11/20 → 11/27）；顏色依台灣習慣：紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">美股 17 檔：感恩節週漲跌幅</p>
+        <p class="chart-sub">11/27 收盤較 11/20 收盤</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各方怎麼看</h3>
+        <ul class="plain small">
+          <li><b>Henry Allen（德意志銀行策略師）：</b>1962 年來每次空頭都伴隨衰退、數據轉差或聯準會轉鷹，目前都不明顯（Vista Partners）。</li>
+          <li><b>Bill Ackman（潘興廣場）：</b>聯準會若太積極追求 2% 通膨目標，可能把經濟推向衰退，主張改成 3%（Vista Partners）。</li>
+          <li><b>美聯社：</b>家庭在「頑固偏熱的通膨」陰影下購物。</li>
+          <li><b>Erste：</b>週五把 AMD 降評為持有，AMD 仍漲 4.56%（CappNotes）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 對世界的影響</div>
+      <h2>美股回穩帶動全球同步反彈，但美元與殖利率也一起走高</h2>
+      <p>11/27 各市場收盤取自 CappNotes 與 Vista Partners。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>亞洲與歐洲</h3><ul class="plain small">
+        <li>日經 +2.11% 收 58,711.11、韓股 +4.34% 收 4,915.68、上證 +3.73%、恒生 +2.11%。</li>
+        <li>歐洲斯托克 600 +1.08%；印度 Nifty 50 −1.07%，是少數下跌市場。</li>
+      </ul></article>
+      <article class="card"><h3>原物料與加密貨幣</h3><ul class="plain small">
+        <li>金價期貨 +3.75% 到 3,668.50 美元、白銀 +9.11%、銅 +5.03%。</li>
+        <li>WTI 原油收 83.08 美元、連 4 週下跌；比特幣約 5.98 萬美元，現貨 ETF 11 月淨流出創紀錄 53.9 億美元。</li>
+      </ul></article>
+      <article class="card"><h3>美元與利率</h3><ul class="plain small">
+        <li>美元指數 104.04、美元兌日圓 159.55；2 年期美債 4.69%、30 年期 5.33%。</li>
+        <li>殖利率升高代表市場預期升息，新興市場資金成本跟著提高（推論）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 之後可能的影響</div>
+      <h2>三種劇本：12 月的就業數據與升息決定說了算</h2>
+      <p>以下劇本皆為本報告推論，不是預測，也不構成投資建議。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>標普在 7,000～7,500 點整理</h3><ul class="plain small">
+        <li>聯準會 12/9 升息 1 碼，已大致反映在 97.4% 的機率裡。</li>
+        <li>指數守住週三低點 6,970 點附近，但不急著挑戰 10 月高點。</li>
+      </ul><p class="trig">觸發條件：非農就業與 ISM 數據接近預期。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 惡化</div><h3>回到修正低點</h3><ul class="plain small">
+        <li>聯準會暗示 1 月續升，或關稅擴大正式落地。</li>
+        <li>標普再跌破 6,910 點（11/20 收盤）。</li>
+      </ul><p class="trig">觸發條件：殖利率突破 5%、晶片股再度重挫。</p></article>
+      <article class="card"><div class="prob">劇本 C · 樂觀</div><h3>向 10 月高點靠近</h3><ul class="plain small">
+        <li>假期消費強勁、黃仁勳國會作證平順。</li>
+        <li>標普距 10/6 高點 7,818.93 點還差 6.67%。</li>
+      </ul><p class="trig">觸發條件：VIX 回到 20 以下、晶片股收復週一高點。</p></article>
+    </div>
+    <div class="note warn">截至 11/30 16:00（台灣時間），美股 11/30 尚未開盤；網購星期一實際金額、11 月非農就業尚未公布。費城半導體指數週漲幅、Walmart 與百思買週五漲跌未查到。</div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>11/30 網購星期一</b>：Adobe 預估 151 億美元。</li>
+      <li><b>12/1 ISM 製造業與 JOLTS</b>：景氣與就業。</li>
+      <li><b>12/1、12/3 黃仁勳國會行程</b>：出口管制方向。</li>
+      <li><b>12/4 非農就業</b>：升息幅度的關鍵。</li>
+      <li><b>12/8～9 FOMC</b>：升息與點陣圖。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 各產業影響</div>
+      <h2>週五 11 大類股全漲，科技 +2.80% 領先、公用事業只漲 0.28%</h2>
+      <p>類股漲跌為 11/27 單日（CappNotes），個股為一週。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>半導體</h3><span class="tag good">一週大漲</span></div><p>週一暴漲、週二週三回吐。</p><div class="data">SOXX 一週 +8.65%</div></article>
+      <article class="card"><div class="top"><h3>記憶體與儲存</h3><span class="tag good">週五最強</span></div><p>SanDisk 標普成分股第一，Seagate +7.90%。</p><div class="data">SNDK +15.96% · MU +7.60%</div></article>
+      <article class="card"><div class="top"><h3>社群與廣告</h3><span class="tag good">穩定上漲</span></div><p>Meta 週二外每天都漲。</p><div class="data">META 一週 +12.15%</div></article>
+      <article class="card"><div class="top"><h3>電動車</h3><span class="tag good">大漲</span></div><p>特斯拉擬收購機器人零件設備商 EMAG 資產。</p><div class="data">TSLA 收 400 美元</div></article>
+      <article class="card"><div class="top"><h3>AI 實驗室</h3><span class="tag good">反彈</span></div><p>Anthropic 站回發行價。</p><div class="data">ANT 週五 +10.98%</div></article>
+      <article class="card"><div class="top"><h3>電商與零售</h3><span class="tag good">上漲</span></div><p>非必需消費類股 +2.11%，亞馬遜受惠假期購物。</p><div class="data">AMZN 週五 +3.96%</div></article>
+      <article class="card"><div class="top"><h3>原物料</h3><span class="tag good">上漲</span></div><p>銅、金、銀大漲；Freeport +4.6%。</p><div class="data">原物料類股 +1.84%</div></article>
+      <article class="card"><div class="top"><h3>防禦型類股</h3><span class="tag">落後</span></div><p>資金從防禦股回到成長股。</p><div class="data">公用事業、醫療 +0.28%</div></article>
+      <article class="card"><div class="top"><h3>生技</h3><span class="tag bad">個股重挫</span></div><p>Vertex 腎臟病藥審查延後至最晚 2027/2/28。</p><div class="data">VRTX −5.24%</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 09 taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 對台灣的影響</div>
+      <h2>美股每一天的漲跌，隔天幾乎原樣傳到台股</h2>
+      <p>「現在看得到的影響」為報導事實；「接下來要注意」為推論。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>週一 → 11/24：</b>美股大漲，台股隔天漲 3,310.46 點、史上最大漲點。</li>
+        <li><b>週二 → 11/25：</b>費半跌 7.88%，台股隔天重挫 1,926.92 點、外資賣超 1,236 億元，新台幣失守 33 元（風傳媒、TVBS）。</li>
+        <li><b>週五 → 11/30：</b>費半 +4.69%，台股週一大漲 1,811.47 點收 41,119.55 點。</li>
+        <li><b>台積電 ADR：</b>一週 +10.87% 收 353.34 美元。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>升息：</b>美國升息讓美元走強，外資匯出壓力會落在新台幣與台股權值股。</li>
+        <li><b>關稅：</b>台灣媒體報導的 301 調查若成真，對出口與電子供應鏈的衝擊比升息更直接。</li>
+        <li><b>記憶體與光通訊：</b>美股週五漲最多的族群，台股週一也領漲，族群連動會延續。</li>
+        <li><b>消費性電子：</b>美國假期消費若強，對蘋果、PC 供應鏈的第四季出貨有支撐。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 新聞重點比較</div>
+      <h2>同一週，各家媒體用不同的「最佳」來形容</h2>
+      <p>美聯社看整體市場，Vista Partners 看總經，Wisevoter 看道瓊與升息，CappNotes 看類股與數據。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>美聯社（AP）</td><td>一年多來最佳一週</td><td>Anthropic 反彈、通膨陰影下的假期購物</td></tr>
+          <tr><td>Vista Partners</td><td>週報</td><td>GDP 上修、週三盤中重挫、Henry Allen 與 Ackman</td></tr>
+          <tr><td>Wisevoter</td><td>道瓊 50,774 點</td><td>11 月仍跌 1.9%、升息機率 91%～99%</td></tr>
+          <tr><td>CappNotes</td><td>收盤數據</td><td>11 類股、費半 +4.69%、FedWatch 97.4%</td></tr>
+          <tr><td>Yahoo Finance／Motley Fool</td><td>週三 V 轉</td><td>道瓊抹去 1,100 點跌幅、PCE 與關稅</td></tr>
+          <tr><td>風傳媒、TVBS（台灣）</td><td>傳導到台股</td><td>費半重挫後台股 11/25 跌 1,926 點</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>那斯達克「最佳」</td><td>2025 年 4 月來最佳單日（Vista Partners，指週一）</td><td>2026 年 4 月來最佳一週（Wisevoter）</td><td>一個講單日、一個講單週。</td></tr>
+          <tr><td>週三道瓊</td><td>跌 1,105 點到 48,913.74（Wisevoter）</td><td>收漲 0.3% 到 50,182.95（美聯社）</td><td>前者是盤中低點，後者是收盤。</td></tr>
+          <tr><td>布蘭特原油</td><td>89.97 美元、−1.5%（美聯社，週五下午）</td><td>95.44 美元、+0.88%（CappNotes，1 月合約結算）</td><td>時點與合約不同。</td></tr>
+          <tr><td>VIX 週五</td><td>−11.16%（Vista Partners）</td><td>−15.84%（CappNotes，較週三）</td><td>比較基準不同。</td></tr>
+          <tr><td>金價</td><td>+2.91%（Vista Partners）</td><td>+3.75%（CappNotes，期貨）</td><td>現貨與期貨。</td></tr>
+          <tr><td>SanDisk 週五</td><td>漲逾 13%（Vista Partners）</td><td>+15.96%（CappNotes）</td><td>前者為盤中說法。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下公開報導與股價資料，資料截至 2026 年 11 月 30 日 16:00（台灣時間）。Stock Analysis 的指數歷史頁面無法讀取，指數每日收盤改取自報導；週三那斯達克收盤由週五漲點反推。</p>
+    </div>
+    <ol class="sources">
+      <li><a href="https://spectrumlocalnews.com/us/snplus/business/2026/11/27/stocks-rally-wall-street-best-week-in-over-a-year" target="_blank" rel="noopener">美聯社（Spectrum News 轉載）— Stocks rally to end Wall Street's best week in over a year（11/27）</a></li>
+      <li><a href="https://vistapglobal.com/weekly-market-summary-stocks-stage-a-sharp-rebound-in-a-thanksgiving-holiday-shortened-week-ending-november-27-2026-ant-bby-eprx-gap-googl-ko-modd-mo-nvda-ser-sndk-skhy-spcx-wmt/" target="_blank" rel="noopener">Vista Partners — Weekly Market Summary（週至 11/27）</a></li>
+      <li><a href="https://wisevoter.com/world/us/2026/11/28/dow-closes-50774-holiday-week-rally" target="_blank" rel="noopener">Wisevoter — Dow Climbs 1.2% to 50,774.94 Ahead of Rate Hike（11/28）</a></li>
+      <li><a href="https://wisevoter.com/world/us/2026/11/27/stocks-best-week-since-april-tech-rally" target="_blank" rel="noopener">Wisevoter — Stocks Post Best Week Since April on Tech Rally（11/27）</a></li>
+      <li><a href="https://cappnotes.substack.com/p/closing-look-friday-november-27-2026" target="_blank" rel="noopener">CappNotes — Closing Look, Friday, November 27, 2026</a></li>
+      <li><a href="https://journalarta.com/en/2026/11/25/stock-market-today-dow-tops-50000-while-chip-selloff-drags-nasdaq-down-1-48/" target="_blank" rel="noopener">JournalArta — Dow Tops 50,000 While Chip Selloff Drags Nasdaq Down 1.48%（11/24）</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nov-24-221148355.html" target="_blank" rel="noopener">Yahoo Finance — Stock Market Today, Nov. 24</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nov-25-221745503.html" target="_blank" rel="noopener">Yahoo Finance — Stock Market Today, Nov. 25: Dow Erases 1,100-Point Loss</a></li>
+      <li><a href="https://www.fool.com/coverage/stock-market-today/2026/11/25/stock-market-today-nov-25-nvidia-slides-3-9-as-the-market-considers-hot-pce-inflation-data-and-new-tariff-proposals/" target="_blank" rel="noopener">Motley Fool — Nvidia Slides 3.9% on Hot PCE and New Tariff Proposals（11/25）</a></li>
+      <li><a href="https://www.storm.mg/article/11185064" target="_blank" rel="noopener">風傳媒 — 台股暴跌 1926 點、新台幣失守 33 元（11/25）</a></li>
+      <li><a href="https://news.tvbs.com.tw/money/4056022" target="_blank" rel="noopener">TVBS — 台股跌 1926 點，外資賣超 1236 億元（11/25）</a></li>
+      <li><a href="https://stockanalysis.com/stocks/nvda/history/" target="_blank" rel="noopener">Stock Analysis — NVDA、ANT、MU、AMD、AVGO、AMZN、GOOGL、MSFT、META、AAPL、TSLA、SNDK、TSM、SOXX 歷史價格</a></li>
+      <li><a href="../huang-return-us-stocks-2026-11/index.html">本站 — 黃仁勳復職：美股 15 檔</a></li>
+      <li><a href="../taiex-2026-11-30/index.html">本站 — 台股 11/30 勁揚解讀</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 11 月 30 日 16:00（台灣時間）。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+    var STOCKS = [
+    {l:'輝達', s:'150.49 美元', v:19.88},
+    {l:'特斯拉', s:'400.00 美元', v:15.67},
+    {l:'Meta', s:'628.96 美元', v:12.15},
+    {l:'台積電 ADR', s:'353.34 美元', v:10.87},
+    {l:'美光', s:'646.95 美元', v:8.82},
+    {l:'費半 ETF SOXX', s:'134.07 美元', v:8.65},
+    {l:'SanDisk', s:'85.36 美元', v:7.72},
+    {l:'那斯達克', s:'24,129.50', v:6.68},
+    {l:'標普 500', s:'7,297.49', v:5.60},
+    {l:'道瓊', s:'50,774.94', v:5.46},
+    {l:'蘋果', s:'358.54 美元', v:4.66},
+    {l:'Alphabet', s:'274.96 美元', v:3.65},
+    {l:'Anthropic', s:'91.88 美元', v:3.34},
+    {l:'亞馬遜', s:'254.12 美元', v:2.96},
+    {l:'博通', s:'312.34 美元', v:2.61},
+    {l:'微軟', s:'492.85 美元', v:1.72},
+    {l:'AMD', s:'424.54 美元', v:0.04}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
