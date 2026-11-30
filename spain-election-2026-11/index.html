@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西班牙大選</title>
+<meta name="description" content="2026 年 11 月 29 日西班牙提前大選解讀：人民黨勝選、極右民聲黨成造王者、桑傑士下台的原因與組閣劇本，美國、歐盟、中國的反應，西班牙股債匯市，以及對台灣的影響。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#6b4bb8;
+  --accent-ink:#553a9a;
+  --accent-wash:rgba(107,75,184,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#121019;
+  --hero-ink:#f3f1f7;
+  --hero-ink-2:#a6a0b5;
+  --hero-accent:#b9a6ef;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f16;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f16;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">西班牙影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">國際政經解讀 · 西班牙 · 資料截至 2026 年 11 月 30 日 22:00（台灣時間）</p>
+      <h1>西班牙大選變天：右派人民黨勝選、極右民聲黨成造王者，桑傑士下台，歐洲向右轉再添一國</h1>
+      <p class="lede">西班牙 11 月 29 日提前舉行國會大選。中間偏右的人民黨（PP）拿下 134 席成為第一大黨，極右民聲黨（Vox）從 33 席躍升到 52 席，兩黨合計 186 席，超過 176 席過半門檻。執政 8 年的社會黨（PSOE）只剩 116 席，總理桑傑士（Pedro Sánchez）30 日辭去黨魁，也不接國會議員席位。人民黨黨魁費霍（Alberto Núñez Feijóo）可望組閣，但需要民聲黨支持，西班牙可能出現佛朗哥獨裁結束後第一個有極右派參與的政府。投票率 79.5%，是 1982 年以來最高。這場選舉讓歐盟第四大經濟體轉向美國與以色列；對中國，人民黨稱中國為「夥伴、競爭者與系統性對手」。台灣與西班牙沒有邦交，但可能在歐盟對中政策上間接受益。</p>
+    </div>
+    <div class="stmt" aria-label="右派席次">
+      <div class="k">人民黨＋民聲黨席次</div>
+      <div class="range">186<small>席</small></div>
+      <div class="was">過半門檻 176 席 · 共 350 席</div>
+      <div class="stmt-row">
+        <div><div class="v">134</div><div class="l">人民黨</div></div>
+        <div><div class="v">52</div><div class="l">民聲黨</div></div>
+        <div><div class="v">116</div><div class="l">社會黨</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>住房危機拉下左派政府：8 個重點</h2>
+      <p>懶人包：房租高漲、驅逐老人事件與兩起重大火車事故，讓桑傑士的少數政府失去民心。右派贏了，但人民黨要靠極右派才能執政，這是西班牙民主化後的新局面。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>提前大選。</b>國會 10 月否決桑傑士的住房紓困法令（租金上限、限制驅逐），他 10/5 宣布 11/29 提前大選，原定 2027 年才改選。</div></li>
+      <li><div><b>右派過半。</b>人民黨 134 席（含納瓦拉盟友 2 席）、民聲黨 52 席，合計 186 席；左派與地方政黨合計 164 席，無法組閣。</div></li>
+      <li><div><b>極右大躍進。</b>民聲黨得票 16.10%、增加 19 席，在年輕人中表現特別好；黨魁阿巴斯卡（Santiago Abascal）說「任務完成」。</div></li>
+      <li><div><b>左派崩盤。</b>社會黨 116 席、少 5 席；接替「Sumar」的廣泛陣線只剩 10 席，2023 年 Sumar 有 31 席。塞維亞 1977 年來首度由人民黨拿下。</div></li>
+      <li><div><b>桑傑士下台。</b>選舉夜說是「國家悲傷的一夜」；30 日辭去社會黨秘書長，也不接國會席位，黨務由臨時小組代管。</div></li>
+      <li><div><b>組閣時程。</b>新國會 12/23 召開，第一輪信任投票需 176 票；首輪投票後兩個月內無人過關就要重選。</div></li>
+      <li><div><b>外交轉向。</b>川普稱「西班牙有機會再次偉大」；人民黨預期向美國、以色列靠攏，對中國改走歐盟「去風險」路線。</div></li>
+      <li><div><b>市場平淡。</b>結果大致在預期內，IBEX 35 開盤漲 1.2%、午盤只剩約 +0.15%；銀行股因可能廢除銀行稅開高。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼社會黨輸了？住房、貪腐、事故、移民四股力量</h2>
+      <p>第 1～3 點有報導依據；第 4 點包含分析判斷。</p>
+    </div>
+    <div class="note">比喻：桑傑士政府像一輛靠好幾個小黨「拼裝」的車，2023 年勉強發動，之後零件（加泰獨派 Junts）一個個掉下來；最後連住房法案都推不動，只好重新選司機。</div>
+    <div style="margin-top:12px">
+      <div class="reason"><div class="n">1</div><div><h3>住房危機</h3><p>2026 年 9/23 馬德里一名 87 歲長者遭驅逐，引發全國抗議；10 月國會以人民黨、民聲黨、Junts 反對否決住房法令，成為解散國會的直接原因。</p></div><div class="ev"><span class="tag">租金上限</span><span class="tag">驅逐</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>貪腐與失去盟友</h3><p>前交通部長阿瓦洛斯 2026 年 6 月因貪腐被判 24 年；加泰獨派 Junts 2025 年 10 月撤回支持，政府只能用 2023 年預算延續。</p></div><div class="ev"><span class="tag">24 年徒刑</span><span class="tag">無預算</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>事故與治理</h3><p>10/28 烏爾達火車相撞 69 死，交通部長辭職；今年兩起火車事故共 115 人死亡（歐洲新聞台）。</p></div><div class="ev"><span class="tag">69 死</span><span class="tag">部長辭職</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>移民與歐洲右轉</h3><p>2026 年移民合法化方案收到約 118～120 萬件申請，民聲黨以「本國優先」「再移民」動員；義、匈、荷等國右派執政的趨勢也延燒到西班牙（分析）。</p></div><div class="ev"><span class="tag">120 萬件</span><span class="tag">本國優先</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>選舉關鍵</span><span><i class="g"></i>外交</span><span><i></i>國內事件</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="key"><div class="date">2023-07-23</div><div class="what">上次大選，人民黨第一但組閣失敗，桑傑士靠特赦加泰人士換取支持續任。</div></li>
+        <li class="geo"><div class="date">2025-04、2026-04</div><div class="what">桑傑士兩度訪中會晤習近平，2026 年建立戰略對話機制。</div></li>
+        <li class="geo"><div class="date">2026-07</div><div class="what">北約安卡拉峰會，川普批西班牙不達 5% 國防目標、拒借基地。</div></li>
+        <li><div class="date">2026-09-23</div><div class="what">87 歲長者遭驅逐，全國住房抗議。</div></li>
+        <li class="key"><div class="date">2026-10-05</div><div class="what"><b>住房法令遭否決，宣布提前大選。</b></div></li>
+      </ol>
+      <ol class="timeline">
+        <li><div class="date">2026-10-28</div><div class="what">烏爾達火車事故 69 死，多數政黨暫停競選。</div></li>
+        <li><div class="date">2026-11-12</div><div class="what">官方民調機構 CIS 預測社會黨第一，事後證明嚴重失準。</div></li>
+        <li class="key"><div class="date">2026-11-29</div><div class="what"><b>投票：人民黨 134 席、民聲黨 52 席。</b></div></li>
+        <li class="key"><div class="date">2026-11-30</div><div class="what">桑傑士辭黨魁；中國外交部表態願深化合作。</div></li>
+        <li><div class="date">2026-12-23</div><div class="what">新國會開議，之後國王諮商、總理信任投票。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對西班牙的影響</div>
+      <h2>選舉結果全表：右派過半，但組閣方式還沒定</h2>
+      <p>內政部暫定結果（開票 99.99%），海外選票與正式核定尚未完成。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>政黨</th><th>立場</th><th>2026 席次</th><th>得票率</th><th>2023 席次</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>人民黨（PP）</b></td><td>中間偏右</td><td class="num">134</td><td class="num">32.95%</td><td class="num">137</td></tr>
+          <tr><td><b>社會黨（PSOE）</b></td><td>中間偏左</td><td class="num">116</td><td class="num">28.88%</td><td class="num">121</td></tr>
+          <tr class="hl"><td><b>民聲黨（Vox）</b></td><td>極右</td><td class="num">52</td><td class="num">16.10%</td><td class="num">33</td></tr>
+          <tr><td>加泰共和左翼（ERC）</td><td>加泰左派</td><td class="num">11</td><td class="num">3.00%</td><td class="num">7</td></tr>
+          <tr><td>廣泛陣線</td><td>左派（接替 Sumar）</td><td class="num">10</td><td class="num">5.34%</td><td class="num">31</td></tr>
+          <tr><td>巴斯克 EH Bildu</td><td>巴斯克左派</td><td class="num">7</td><td class="num">1.82%</td><td class="num">6</td></tr>
+          <tr><td>Junts</td><td>加泰獨派</td><td class="num">5</td><td class="num">1.52%</td><td class="num">7</td></tr>
+          <tr><td>其他（7 黨）</td><td>—</td><td class="num">15</td><td class="num">—</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>三種組閣方式</h3><ul class="plain">
+        <li><b>聯合政府：</b>人民黨與民聲黨共組內閣；政治新聞網估民聲黨可能要求約三分之一部會，歐洲改革中心則認為人民黨最多給一個副部級職位。</li>
+        <li><b>少數政府：</b>費霍競選時偏好人民黨單獨執政、民聲黨在國會支持。</li>
+        <li><b>社會黨棄權：</b>巴斯克民族黨提議社會黨棄權讓費霍過關，避免極右入閣；據報社會黨認為不可能。</li>
+      </ul></div>
+      <div class="card"><h3>各方說法</h3><ul class="plain">
+        <li><b>費霍：</b>「我不承諾奇蹟，我承諾努力、認真和好的治理。」「信任不是給的，是借的。」</li>
+        <li><b>阿巴斯卡：</b>要求「本國優先、再移民、減稅」，未說是否入閣。</li>
+        <li><b>桑傑士：</b>「今天向聯邦執委會辭去秘書長職務……也不會接受當選議員席位。」</li>
+      </ul></div>
+    </div>
+    <div class="tiles" style="margin-top:16px">
+      <div class="tile"><div class="l">投票率</div><div class="v">79.5%</div><div class="d">1982 年來最高</div></div>
+      <div class="tile"><div class="l">第三季 GDP</div><div class="v">+2.7%</div><div class="d">年增，歐元區 1.3%</div></div>
+      <div class="tile"><div class="l">10 月通膨</div><div class="v">4.1%</div><div class="d">中時引述</div></div>
+      <div class="tile"><div class="l">新國會</div><div class="v">12/23</div><div class="d">開議</div></div>
+    </div>
+    <div class="note warn">人民黨席次有 134（含納瓦拉 UPN 盟友 2 席）與 132 兩種算法，因此右派合計為 186 或 184 席，都超過 176 席過半。</div>
+  </div>
+</section>
+
+<!-- 04 stocks -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>市場早已押注右派：開盤小漲、午盤就收斂</h2>
+      <p>11/30（週一）是選後第一個交易日，台灣時間查證時西班牙股市尚未收盤。下圖為相對 11/27（週五）收盤的盤中漲跌，報價時間不同，紅漲綠跌依台灣慣例。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">11/30 盤中相對 11/27 收盤</p>
+        <p class="chart-sub">%；中歐時間 09:22～12:40 報價，非收盤</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>選前已漲：</b>IBEX 35 在 11/27 漲 1.72% 收 19,386.6 點，今年以來約漲 12～13%。</li>
+          <li><b>開高走低：</b>11/30 開盤約 19,624 點（+1.23%），中午回到約 19,410 點（+0.15%）。</li>
+          <li><b>銀行股：</b>高盛分析師預期新政府可能廢除或修改銀行特別稅，薩巴德爾開盤 +2.4%，桑坦德、BBVA 早盤漲 1.4～1.7%，午盤回落。</li>
+          <li><b>房地產與能源：</b>Merlin 地產 +5.51%、太陽能 Solaria +3.47%；國防電子 Indra 漲逾 3%（預期國防預算增加）。</li>
+          <li><b>債市匯市：</b>10 年期公債殖利率約 3.80%～3.86%、變動不大；歐元兌美元約 1.09，接近 2025 年 4 月以來低點。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關標的一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>報價</th><th>11/30 盤中</th><th>時間</th><th>關聯</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td class="num">^IBEX</td><td><b>IBEX 35</b></td><td>西班牙</td><td class="num">≈19,410</td><td class="num up">+0.15%</td><td>12:40</td><td>大盤</td></tr>
+          <tr><td class="num">SAN</td><td><b>桑坦德銀行</b></td><td>西班牙</td><td class="num">未查到</td><td class="num up">+0.22%</td><td>午盤</td><td>銀行稅</td></tr>
+          <tr><td class="num">BBVA</td><td><b>BBVA</b></td><td>西班牙</td><td class="num">未查到</td><td class="num down">−0.07%</td><td>午盤</td><td>銀行稅</td></tr>
+          <tr><td class="num">SAB</td><td><b>薩巴德爾銀行</b></td><td>西班牙</td><td class="num">未查到</td><td class="num up">+2.40%</td><td>早盤</td><td>銀行稅</td></tr>
+          <tr><td class="num">MRL</td><td><b>Merlin 地產</b></td><td>西班牙</td><td class="num">未查到</td><td class="num up">+5.51%</td><td>09:22</td><td>住房政策</td></tr>
+          <tr><td class="num">IDR</td><td><b>Indra</b></td><td>西班牙</td><td class="num">未查到</td><td class="num up">+3%</td><td>早盤</td><td>國防</td></tr>
+          <tr><td class="num">TEF</td><td><b>Telefónica</b></td><td>西班牙</td><td class="num">未查到</td><td class="num down">−0.90%</td><td>09:22</td><td>電信</td></tr>
+          <tr><td class="num">EURUSD</td><td><b>歐元兌美元</b></td><td>匯市</td><td class="num">≈1.093</td><td class="num down">−0.08%</td><td>早盤</td><td>歐元</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">來源：Investing.com、Admiral Markets、西班牙財經媒體、Trading Economics；皆為盤中報價，非收盤價。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<!-- 05 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>歐盟第四大經濟體向右轉：美國、以色列歡迎，中國表態願合作</h2>
+      <p>西班牙在桑傑士時期是歐洲左派代表，也是歐盟中對中國最友善的大國之一，政黨輪替將改變多條外交軸線。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>美國與北約</h3><ul class="plain small">
+        <li>川普：「他輸了？很好。他做得很糟，活該輸。」西班牙曾拒達北約 5% 目標、拒借羅塔與莫隆基地打伊朗；分析師預期新政府與華府「重開機」，但人民黨、民聲黨都未承諾 5%。</li>
+      </ul></article>
+      <article class="card"><h3>歐盟</h3><ul class="plain small">
+        <li>馮德萊恩祝賀費霍（未提民聲黨）：「強大的西班牙讓歐洲更強大。」梅洛尼同時祝賀費霍與阿巴斯卡，勒朋稱「愛國浪潮」。極右進入第四大經濟體政府，影響歐盟移民與氣候政策走向（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>中國與中東</h3><ul class="plain small">
+        <li>中國外交部郭嘉昆：注意到西班牙選舉順利舉行，願推進全面戰略夥伴關係。以色列外長祝賀並希望恢復關係；桑傑士時期西班牙承認巴勒斯坦並稱加薩為種族滅絕。</li>
+      </ul></article>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>對中國政策可能的變化</h3><ul class="plain small">
+        <li>西班牙去年自中國進口約 500 億歐元、出口約 80 億歐元（AJP）。</li>
+        <li>桑傑士四年四度訪中；2024 年歐盟對中國電動車加稅表決時西班牙棄權。</li>
+        <li>人民黨經濟負責人納達爾：西班牙會站在希望對中國「採用不同規則」的一方（彭博）。</li>
+        <li>西班牙媒體引述匿名人士：人民黨政府將限制中國參與國防、資安與基礎建設；上汽在費羅爾海軍基地附近設廠計畫遭國防官員關切（匿名）。</li>
+      </ul></div>
+      <div class="card"><h3>拉丁美洲</h3><ul class="plain small">
+        <li>阿根廷米雷：「自由贏了，社會主義輸了。」委內瑞拉反對派馬查多、智利卡斯特等人祝賀；巴西魯拉、墨西哥辛鮑姆據報未表態。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>以下依目前報導整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 右派聯合政府</div><h3>民聲黨入閣</h3><ul class="plain small">
+        <li>佛朗哥後首個極右參與的中央政府；移民、地方自治議題衝突升高。</li>
+      </ul><p class="trig">觸發條件：民聲黨要求部會、人民黨讓步。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 人民黨少數政府</div><h3>民聲黨閣外支持</h3><ul class="plain small">
+        <li>人民黨單獨執政、逐案協商，政策較溫和但不穩定。</li>
+      </ul><p class="trig">觸發條件：信任投票前達成支持協議。</p></article>
+      <article class="card"><div class="prob">劇本 C · 組閣僵局</div><h3>兩個月內重選</h3><ul class="plain small">
+        <li>人民黨與民聲黨談不攏，信任投票失敗，2027 年初再選。</li>
+      </ul><p class="trig">觸發條件：首輪投票後兩個月無人過關。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>約 12/5</b>：社會黨聯邦委員會成立臨時代管小組（報導）。</li>
+      <li><b>12/23</b>：新國會開議、選出議長。</li>
+      <li><b>總理信任投票</b>：民聲黨是否入閣。</li>
+      <li><b>2027 年預算</b>：費霍承諾 2027 年通過兩份預算。</li>
+      <li><b>對中政策</b>：上汽設廠、華為合約是否重新審查。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 07 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>誰受惠、誰受傷</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。標註「推論」的是本報告的分析。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>銀行</h3><span class="tag good">受惠</span></div><p>銀行特別稅可能廢除或修改。</p><div class="data">薩巴德爾早盤 +2.4%</div></article>
+      <article class="card"><div class="top"><h3>房地產</h3><span class="tag good">受惠</span></div><p>租金上限等管制可能放寬（推論）。</p><div class="data">Merlin 地產 +5.51%</div></article>
+      <article class="card"><div class="top"><h3>國防</h3><span class="tag good">受惠</span></div><p>右派支持提高國防支出。</p><div class="data">Indra 漲逾 3%</div></article>
+      <article class="card"><div class="top"><h3>再生能源</h3><span class="tag">觀望</span></div><p>政策延續性待觀察。</p><div class="data">Solaria +3.47%</div></article>
+      <article class="card"><div class="top"><h3>中資投資</h3><span class="tag bad">留意</span></div><p>國防、資安、基建可能限制中資（推論）。</p><div class="data">上汽費羅爾設廠受關切</div></article>
+      <article class="card"><div class="top"><h3>勞力密集產業</h3><span class="tag bad">留意</span></div><p>民聲黨要結束移民合法化，農業、營建缺工風險。</p><div class="data">約 120 萬件合法化申請</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>沒有邦交、影響間接，但歐盟對中路線可能更硬</h2>
+      <p>台灣與西班牙 1973 年斷交，雙邊往來以經貿與科技為主；選舉影響主要透過歐盟對中國政策傳導。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的連結</h3><ul class="plain">
+        <li><b>貿易：</b>國貿署資料，2025 年台西貿易額 23.95 億美元、年減 5.01%；2026 年 1 月 2.01 億美元、年增 52.94%。</li>
+        <li><b>代表處：</b>駐西班牙台北經濟文化辦事處設於馬德里。</li>
+        <li><b>地方友台：</b>加泰隆尼亞議會 2026 年 5 月通過支持台灣國際參與的決議（地方層級）。</li>
+        <li><b>科技合作：</b>經濟部 2026 年在馬拉加歐洲 6G 峰會與歐盟簽署 6G 合作備忘錄；加泰隆尼亞、加那利群島爭取晶片投資。</li>
+        <li><b>政府回應：</b>截至查證時未見外交部對選舉的公開評論。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>歐盟對中政策：</b>西班牙人口約 4,900 萬，在歐盟條件多數決中份量重；若轉向「去風險」，電動車關稅、華為設備等議題對中更強硬，對台灣較有利。</li>
+        <li><b>一中政策：</b>中方讀稿稱桑傑士「堅定奉行一個中國政策」；政黨輪替不太可能改變正式立場。</li>
+        <li><b>匯率：</b>歐元接近 2025 年 4 月以來低點，台灣出口到歐元區的競爭力受影響。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>出口商</b></td><td><span class="tag">留意</span></td><td>歐元偏弱。</td></tr>
+          <tr><td><b>科技業</b></td><td><span class="tag good">機會</span></td><td>西班牙地方政府爭取晶片投資。</td></tr>
+          <tr><td><b>旅客</b></td><td><span class="tag good">影響低</span></td><td>免簽與旅遊不變。</td></tr>
+          <tr><td><b>外交</b></td><td><span class="tag">觀察</span></td><td>新政府對中態度。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 09 media comparison -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>同一個結果，有人看極右、有人看川普、有人看中國</h2>
+      <p>英語媒體聚焦極右入閣與美國關係；西班牙右派媒體語氣歡欣；台灣媒體聚焦極右與對中政策。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>關鍵內容</th><th>需要注意</th></tr></thead>
+        <tbody>
+          <tr><td>CNN</td><td>極右</td><td>保守派勝選「但需要極右才能執政」</td><td>只見標題</td></tr>
+          <tr><td>CNBC</td><td>美國</td><td>右轉、與川普「重開機」</td><td>—</td></tr>
+          <tr><td>彭博</td><td>組閣、中國</td><td>186 席；選前報導對中轉硬</td><td>付費牆</td></tr>
+          <tr><td>半島電視台</td><td>住房、移民</td><td>民聲黨成造王者</td><td>—</td></tr>
+          <tr><td>BBC</td><td>選票流向</td><td>年輕人投民聲黨、組閣模式</td><td>—</td></tr>
+          <tr><td>歐洲新聞台</td><td>歐洲右轉</td><td>132＋52＝184 席</td><td>不含 UPN</td></tr>
+          <tr><td>eldiario.es、El Español</td><td>桑傑士辭職</td><td>黨務代管</td><td>—</td></tr>
+          <tr><td>中央社</td><td>極右入閣</td><td>佛朗哥後首見、費霍側寫</td><td>早期數字不同</td></tr>
+          <tr><td>中時</td><td>美中政策</td><td>選後對中轉彎</td><td>選前</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>人民黨第一大黨，民聲黨大幅成長。</li>
+        <li>右派合計過半。</li>
+        <li>桑傑士承認敗選。</li>
+        <li>投票率創 1982 年來新高。</li>
+      </ul></div>
+      <div class="card"><h4>閱讀提醒</h4><ul class="plain small">
+        <li><b>譯名：</b>Vox 有民聲黨、呼聲黨兩種譯法；Sánchez 譯桑傑士或桑切斯。</li>
+        <li><b>「已組閣」：</b>尚未，12/23 才開議。</li>
+        <li><b>民調：</b>官方 CIS 預測社會黨第一，嚴重失準。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>右派合計</td><td>186 席</td><td>184 席</td><td>是否含 UPN 2 席</td></tr>
+          <tr><td>投票率</td><td>79.5%（國內選民）</td><td>73.8%（含海外）</td><td>計算基礎</td></tr>
+          <tr><td>廣泛陣線席次</td><td>10 席</td><td>13 席</td><td>是否含 Compromís</td></tr>
+          <tr><td>住房法令遭否決</td><td>10/2</td><td>10/5</td><td>報導不一</td></tr>
+          <tr><td>IBEX 漲幅</td><td>+1.5%（開盤）</td><td>約 +0.15%（午盤）</td><td>報價時間</td></tr>
+          <tr><td>民聲黨與 5% 國防</td><td>未承諾（中時）</td><td>預期接受（學者）</td><td>事實與預測</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方資料、報導與市場資料，資料截至 2026 年 11 月 30 日 22:00（台灣時間）。El País、El Mundo、FT 內文無法讀取；選舉結果以內政部暫定數字（經維基百科轉載）為準。</p>
+    </div>
+    <div class="src-group">官方資料</div>
+    <ol class="sources">
+      <li><a href="https://www.ine.es/dyngs/Prensa/en/EG2026.htm" target="_blank" rel="noopener">西班牙統計局 — 2026 大選選民數</a></li>
+      <li><a href="https://www.interior.gob.es/opencms/es/detalle/articulo/Dispositivo-de-recepcion-de-resultados-provisionales-para-las-Elecciones-Generales-del-29-de-noviembre-de-2026/" target="_blank" rel="noopener">西班牙內政部 — 暫定結果發布</a></li>
+      <li><a href="https://www.lamoncloa.gob.es/lang/en/presidente/news/paginas/2026/20260414-trip-to-china-second-day.aspx" target="_blank" rel="noopener">西班牙總理府 — 桑傑士訪中（2026-04-14）</a></li>
+      <li><a href="https://www.mfa.gov.cn/eng/xw/zyxw/202604/t20260414_11891771.html" target="_blank" rel="noopener">中國外交部 — 習近平會見桑傑士（2026-04-14）</a></li>
+      <li><a href="https://www.trade.gov.tw/Files/PageFile/725426/725426tthmc20260226172745.pdf" target="_blank" rel="noopener">國貿署 — 西班牙國家檔案（2026-02）</a></li>
+      <li><a href="https://www.roc-taiwan.org/es/" target="_blank" rel="noopener">駐西班牙台北經濟文化辦事處</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="7">
+      <li><a href="https://en.wikipedia.org/wiki/2026_Spanish_general_election" target="_blank" rel="noopener">維基百科 — 2026 西班牙大選（結果表）</a></li>
+      <li><a href="https://www.euronews.com/2026/11/29/spains-popular-party-wins-election-secures-majority-with-far-right-vox" target="_blank" rel="noopener">歐洲新聞台 — 人民黨勝選（11/29）</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/11/30/spain-swings-right-as-vox-comes-within-reach-of-power" target="_blank" rel="noopener">半島電視台 — 民聲黨成造王者（11/30）</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/11/27/spains-2026-election-explained-in-maps-and-charts" target="_blank" rel="noopener">半島電視台 — 圖解西班牙大選（11/27）</a></li>
+      <li><a href="https://www.cnbc.com/2026/11/30/spain-election-feijoo-sanchez.html" target="_blank" rel="noopener">CNBC — 右轉與川普重開機（11/30）</a></li>
+      <li><a href="https://www.yahoo.com/news/politics/articles/spains-conservatives-celebrate-win-reach-051939168.html" target="_blank" rel="noopener">BBC — 人民黨能否與民聲黨達成協議（11/30）</a></li>
+      <li><a href="https://www.bloomberg.com/news/articles/2026-11-29/spanish-conservatives-win-and-look-to-govern-with-far-right-vox" target="_blank" rel="noopener">彭博 — 保守派勝選（11/29）</a></li>
+      <li><a href="https://www.investing.com/news/stock-market-news/spanish-bank-stocks-climb-after-conservative-election-victory-93CH-5055145" target="_blank" rel="noopener">Investing.com — 銀行股上漲（11/30）</a></li>
+      <li><a href="https://admiralmarkets.com/analytics/traders-blog/spain-election-29-november-2026-markets-ibex-35" target="_blank" rel="noopener">Admiral Markets — IBEX、債市、歐元</a></li>
+      <li><a href="https://www.ajupress.com/view/20261126035754806" target="_blank" rel="noopener">AJP — 中國可能失去歐盟好友（11/26）</a></li>
+      <li><a href="https://www.euronews.com/2026/07/08/trump-again-attacks-spain-calls-it-a-lost-cause-and-urges-cutting-trade" target="_blank" rel="noopener">歐洲新聞台 — 川普在北約峰會批西班牙（7/8）</a></li>
+    </ol>
+    <div class="src-group">西班牙媒體</div>
+    <ol class="sources" start="18">
+      <li><a href="https://www.eldiario.es/politica/sanchez-anuncia-dimision-lider-psoe-derrota-electoral_1_13704800.html" target="_blank" rel="noopener">eldiario.es — 桑傑士辭黨魁（11/30）</a></li>
+      <li><a href="https://www.elespanol.com/espana/politica/20261130/pedro-sanchez-dimite-secretario-general-psoe-perder-elecciones/1003744477699_0.html" target="_blank" rel="noopener">El Español — 社會黨代管小組（11/30）</a></li>
+      <li><a href="https://www.laregion.es/espana/trump-von-der-leyen-israel_1_20261130-4513930.html" target="_blank" rel="noopener">La Región — 國際反應（11/30）</a></li>
+      <li><a href="https://www.democrata.es/en/politics/china-shows-its-willingness-to-collaborate-with-feijoo-to-strengthen-the-bilateral-relationship/" target="_blank" rel="noopener">Demócrata（EFE）— 中國外交部回應（11/30）</a></li>
+    </ol>
+    <div class="src-group">台灣與華文媒體</div>
+    <ol class="sources" start="22">
+      <li><a href="https://www.cna.com.tw/news/aopl/202611300026.aspx" target="_blank" rel="noopener">中央社 — 人民黨贏得大選（11/30）</a></li>
+      <li><a href="https://www.cna.com.tw/news/aopl/202611300065.aspx" target="_blank" rel="noopener">中央社 — 費霍拚組閣（11/30）</a></li>
+      <li><a href="https://www.cna.com.tw/news/aopl/202611300067.aspx" target="_blank" rel="noopener">中央社 — 各國領袖反應（11/30）</a></li>
+      <li><a href="https://udn.com/news/story/6809/9796078" target="_blank" rel="noopener">聯合報 — 住房危機、宣布提前大選（10/5）</a></li>
+      <li><a href="https://www.chinatimes.com/realtimenews/20261128003445-260408" target="_blank" rel="noopener">中時新聞網 — 美中政策將轉彎（11/28）</a></li>
+      <li><a href="https://rti.org.tw/news?pid=1054569&amp;uid=3" target="_blank" rel="noopener">中央廣播電臺 — 結果與組閣程序</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；選舉結果為暫定數字，標示匿名或「推論」的內容未經官方證實或為分析判斷。股價為盤中報價，僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 11 月 30 日 22:00（台灣時間）。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'IBEX 35', s:'≈19,410（12:40）', v:0.15},
+    {l:'桑坦德', s:'SAN（午盤）', v:0.22},
+    {l:'BBVA', s:'BBVA（午盤）', v:-0.07},
+    {l:'薩巴德爾', s:'SAB（早盤）', v:2.40},
+    {l:'Merlin 地產', s:'MRL（09:22）', v:5.51},
+    {l:'Solaria', s:'SLR（09:22）', v:3.47},
+    {l:'Telefónica', s:'TEF（09:22）', v:-0.90},
+    {l:'歐元兌美元', s:'≈1.093（早盤）', v:-0.08}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

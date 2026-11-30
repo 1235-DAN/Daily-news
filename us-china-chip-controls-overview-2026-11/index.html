@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美國對中國晶片管制總整理</title>
+<meta name="description" content="2022 年 10 月至 2026 年 11 月美國對中國晶片出口管制總整理：歷次規則管什麼、拜登與川普時期的轉變、H20 與 H200 抽成准賣、遠端存取新規、中國的鎵鍺稀土反制、台灣與台積電的角色、四年股價與未來劇本。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#6b4bb8;
+  --accent-ink:#553a9a;
+  --accent-wash:rgba(107,75,184,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#121019;
+  --hero-ink:#f3f1f7;
+  --hero-ink-2:#a6a0b5;
+  --hero-accent:#b9a6ef;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f16;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f16;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">美中影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">國際政經總整理 · 美中科技戰 · 資料截至 2026 年 11 月 30 日 18:00（台灣時間）</p>
+      <h1>美國對中國晶片管制四年總整理：從「一刀切」到「抽成准賣」再到「管算力」，圍牆越築越高、門卻越開越多</h1>
+      <p class="lede">2022 年 10 月 7 日，拜登政府第一次用出口管制把輝達 A100、H100 和先進製程設備擋在中國門外。之後四年，美國每隔幾個月就補一道規則：2023 年改用運算效能（TPP）門檻、堵住 A800/H800；2024 年 12 月管到高頻寬記憶體（HBM）和 140 個實體；2025 年 1 月推出全球分級的「AI 擴散規則」。川普上台後方向急轉：先在 2025 年 4 月禁 H20，8 月改成「抽 15% 准賣」，12 月再放行 H200、抽 25%；到 2026 年 11 月，又因輝達醜聞轉向管「遠端租算力」與東南亞轉運。中國則以鎵、鍺、稀土、反壟斷調查與拒買輝達晶片反擊。台灣站在中間：台積電要替美國把關代工，政府也在 2025 年把華為、中芯列入出口管制名單。</p>
+    </div>
+    <div class="stmt" aria-label="輝達中國市占">
+      <div class="k">輝達在中國先進 AI 晶片市占</div>
+      <div class="range">95→0<small>%</small></div>
+      <div class="was">黃仁勳 2025 年 10 月說法</div>
+      <div class="stmt-row">
+        <div><div class="v">4 年</div><div class="l">2022/10 至今</div></div>
+        <div><div class="v">87.9 萬</div><div class="l">核准對中晶片</div></div>
+        <div><div class="v">601</div><div class="l">台灣列管實體</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>四年、兩任總統、三種思路：8 個重點</h2>
+      <p>懶人包：拜登時期是「小院高牆」，不斷把牆加高；川普時期變成「收過路費放行」，直到 2026 年醜聞爆發又收緊。中國每次都用原料與市場反制，台灣則被要求一起守門。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>2022 年 10 月起點。</b>美國首次用效能門檻管 AI 晶片（A100、H100），並限制中國 16/14 奈米以下邏輯、18 奈米以下 DRAM、128 層以上 NAND 的設備，美國人也不得協助先進晶圓廠。</div></li>
+      <li><div><b>2023 年 10 月補洞。</b>改用 TPP 與效能密度門檻，輝達為中國特製的 A800、H800 被堵；壁仞、摩爾線程列入實體清單。輝達再推出降規版 H20。</div></li>
+      <li><div><b>2024 年 12 月加高。</b>管到 HBM、24 類設備與 3 種軟體，140 個實體入列，外國直接產品規則（FDPR）擴大到設備。</div></li>
+      <li><div><b>2025 年 1 月全球分級。</b>AI 擴散規則把全球分三級；晶圓代工盡職調查規則要求 16 奈米以下晶片須由核准名單客戶下單、核准封測廠封裝。</div></li>
+      <li><div><b>2025 年川普大轉彎。</b>4 月 H20 需許可（輝達認列 45 億美元損失）、5 月撤 AI 擴散規則、8 月改「抽 15% 准賣」、12 月放行 H200 抽 25%。</div></li>
+      <li><div><b>2026 年 11 月再收緊。</b>輝達醜聞後，11/19 遠端存取新規生效、東南亞五國與巴西改許可制；11/23 Megaspeed 網絡 7 家入列。輝達已停止對中出貨 H200。</div></li>
+      <li><div><b>中國反制升級。</b>2023 年美光禁令與鎵鍺管制、2024 年 12 月禁鎵鍺銻出口美國、2025 年稀土管制與輝達反壟斷調查；多項措施在 2025 年 11 月釜山川習會後暫停。</div></li>
+      <li><div><b>台灣角色加重。</b>台積電暫停對算能出貨、16 奈米以下須核准封測；國貿署 2025 年 6 月把華為、中芯等 601 個實體列入名單，2026 年 10 月再增 343 個。</div></li>
+    </ol>
+    <div class="note">延伸閱讀：<a href="../us-chip-export-controls-2026-11/index.html">美國加強晶片出口管制（2026/11）</a> · <a href="../bessent-lutnick-nvidia-2026-11/index.html">貝森特 vs 盧特尼克</a> · <a href="../jensen-huang-return-2026-11/index.html">黃仁勳復職</a></div>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>每一波管什麼？一張表看懂四年 18 個關鍵動作</h2>
+      <p>日期以美國官方公布日為準；聯邦公報（FR）刊登與生效日可能晚幾天。標「報導」者為媒體報導、未見官方文件。</p>
+    </div>
+    <div class="note">比喻：美國像在管一條「算力水管」。拜登時期不斷把水管口徑縮小、加裝閥門；川普時期改成「付過路費就開閥」；2026 年發現有人在下游偷接水管（遠端租用、東南亞轉手），又回頭去堵支管。</div>
+
+    <div class="sub-h">美國管制總表</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>日期</th><th>措施</th><th>管什麼</th><th>受影響</th></tr></thead>
+        <tbody>
+          <tr><td>2022-10-07</td><td><b>先進運算與半導體製造規則</b>（87 FR 62186）</td><td>AI 晶片效能門檻；中國先進晶圓廠設備；美國人協助限制；FDPR 擴大</td><td>A100、H100；長江存儲列未驗證清單</td></tr>
+          <tr><td>2022-12-15</td><td>實體清單 36 個</td><td>列名</td><td>長江存儲等</td></tr>
+          <tr><td>2023-10-17</td><td><b>規則更新</b>（10/19 刊登）</td><td>改用 TPP ≥4800 或效能密度門檻；取消互連頻寬標準；擴大到更多國家防轉運</td><td>A800、H800 被堵；壁仞、摩爾線程等 13 個實體</td></tr>
+          <tr><td>2024-12-02</td><td><b>HBM 與設備規則</b>＋實體清單 140 個</td><td>HBM、24 類設備、3 種軟體；設備 FDPR；任何含美國晶片即適用微量規則</td><td>中國設備商、晶圓廠、投資機構</td></tr>
+          <tr><td>2025-01-13</td><td><b>AI 擴散規則</b>＋代工盡職調查規則</td><td>全球三級分類；16/14 奈米以下代工須核准客戶與封測廠</td><td>台積電通知中國客戶</td></tr>
+          <tr><td>2025-04</td><td>H20、MI308 需許可</td><td>事實禁售</td><td>輝達認列 45 億美元</td></tr>
+          <tr><td>2025-05-13</td><td>撤銷 AI 擴散規則；華為昇騰指引</td><td>全球使用昇騰恐違法</td><td>華為</td></tr>
+          <tr><td>2025-08</td><td><b>H20 抽 15% 准賣</b></td><td>以營收分成換許可</td><td>輝達、超微</td></tr>
+          <tr><td>2025-08-29</td><td>撤銷三星、SK 海力士、台積電南京廠 VEU 資格</td><td>在中國工廠進設備需許可（12/31 生效）</td><td>台積電南京取得年度許可（報導）</td></tr>
+          <tr><td>2025-09-29</td><td>「關係企業規則」</td><td>列名企業持股 ≥50% 的公司一併受管</td><td>11/10 起暫停一年</td></tr>
+          <tr><td>2025-12-08</td><td><b>H200 抽 25% 准賣</b></td><td>Blackwell、Rubin 除外</td><td>輝達、超微、英特爾</td></tr>
+          <tr><td>2026-01-13</td><td>H200 級改「個案審查」</td><td>正式入規；同週 232 條款 25% 關稅</td><td>至 5 月核准逾 87.9 萬顆</td></tr>
+          <tr><td>2026-11</td><td>關係企業規則暫停延長</td><td>延至 2027-01-10</td><td>—</td></tr>
+          <tr><td>2026-11-16</td><td><b>遠端存取規則</b>（11/19 生效）</td><td>1,200 萬 TPP 算力門檻；東南亞五國與巴西許可制；代工把關收緊</td><td>台積電、三星傳暫停部分對中訂單</td></tr>
+          <tr><td>2026-11-23</td><td>Megaspeed 網絡 7 家入列</td><td>轉運網絡</td><td>馬來西亞、新加坡、泰國公司</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="reason"><div class="n">1</div><div><h3>軍民融合與 AI 優勢</h3><p>美方官方理由一直是阻止中國把先進算力用於軍事與監控；2024 年 12 月 BIS 明說是「小院高牆」。</p></div><div class="ev"><span class="tag">小院高牆</span><span class="tag">軍民融合</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>企業不斷「降規繞道」</h3><p>每次門檻公布，輝達就推出剛好低於門檻的中國版（A800、H800、H20），美國只好再補規則。</p></div><div class="ev"><span class="tag">A800</span><span class="tag">H20</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>川普的交易思維</h3><p>川普把管制當籌碼，以營收分成（15%、25%）換許可，並在 2025 年 10 月釜山川習會後暫停部分規則。</p></div><div class="ev"><span class="tag">抽成</span><span class="tag">釜山</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>轉運與租算力漏洞</h3><p>晶片經東南亞中間商轉手、或在海外資料中心出租算力；2026 年 11 月輝達醜聞讓國會施壓補洞。</p></div><div class="ev"><span class="tag">Megaspeed</span><span class="tag">遠端存取</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對美國與中國的影響</div>
+      <h2>中國反制清單：從美光到稀土，打的都是供應鏈要害</h2>
+      <p>中國的反制多半選在美方新規之後數週到數月內推出，2025 年 11 月釜山協議後部分暫停。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>日期</th><th>中國措施</th><th>2026 年 11 月狀態</th></tr></thead>
+        <tbody>
+          <tr><td>2023-05-21</td><td>關鍵資訊基礎設施禁買美光</td><td>仍有效（未查到撤銷）</td></tr>
+          <tr><td>2023-08-01</td><td>鎵、鍺出口需許可</td><td>仍有效</td></tr>
+          <tr><td>2023-12-01</td><td>石墨出口需許可</td><td>仍有效</td></tr>
+          <tr><td>2024-12-03</td><td>鎵、鍺、銻原則禁止出口美國</td><td>暫停至 2026-11-27，是否延長未查到</td></tr>
+          <tr><td>2024-12-09</td><td>反壟斷調查輝達（收購 Mellanox 條件）</td><td>2025/9 初步認定違法，未見罰則</td></tr>
+          <tr><td>2025-04-04</td><td>7 種中重稀土出口需許可</td><td>仍有效</td></tr>
+          <tr><td>2025-07～09</td><td>約談輝達 H20「後門」；要求企業取消 RTX Pro 6000D 訂單（報導）</td><td>—</td></tr>
+          <tr><td>2025-09-13</td><td>對美國類比晶片反傾銷調查</td><td>結果未查到</td></tr>
+          <tr><td>2025-10-09</td><td>稀土域外管制；TechInsights 列不可靠實體</td><td>暫停延至 2027-01-10（二手來源）</td></tr>
+          <tr><td>2026-01</td><td>海關被告知 H200 原則不准進口（報導）</td><td>約 60 萬顆滯留香港（報導）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tiles" style="margin-top:16px">
+      <div class="tile"><div class="l">輝達中國營收占比</div><div class="v">26%</div><div class="d">FY2022（約）</div></div>
+      <div class="tile"><div class="l">輝達中國營收占比</div><div class="v">9.5%</div><div class="d">FY2027 Q3</div></div>
+      <div class="tile"><div class="l">H20 損失</div><div class="v">45 億</div><div class="d">美元，FY2026 Q1</div></div>
+      <div class="tile"><div class="l">許可申請</div><div class="v">340 萬</div><div class="d">件，2025/12～2026/5</div></div>
+      <div class="tile"><div class="l">ASML 中國占比</div><div class="v">46%→約 20%</div><div class="d">2023 Q3→2026 預估</div></div>
+      <div class="tile"><div class="l">應材中國占比</div><div class="v">37%→27%</div><div class="d">FY2024→FY2026</div></div>
+      <div class="tile"><div class="l">中芯最先進</div><div class="v">N+3</div><div class="d">約 6/7 奈米級</div></div>
+      <div class="tile"><div class="l">華為昇騰</div><div class="v">950</div><div class="d">2026 年推出</div></div>
+    </div>
+    <div class="note warn">輝達 2025 年起把地區統計從「帳單地」改為「客戶總部所在地」，不同年度的中國占比不可直接比較；FY2025 依帳單地 13.1%、依總部約 19.2%。</div>
+  </div>
+</section>
+
+<!-- 04 stocks -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>管制四年，美台晶片股全都大漲：AI 需求遠大於中國損失</h2>
+      <p>下圖是 2022 年 10 月 7 日（首波管制公布日）收盤到 2026 年 11 月最新收盤的累計漲幅，股價已還原分割（輝達、科林各 1 拆 10）。紅漲綠跌依台灣慣例。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">2022/10/7 → 2026/11 累計漲跌幅</p>
+        <p class="chart-sub">%；美股至 11/27 收盤、台股與港股至 11/30 收盤</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>短期利空：</b>2025 年 4 月 H20 禁令讓輝達預告 55 億美元費用（實際認列 45 億），2026 年 11 月新規期間費半單日最多跌逾 10%（同時受輝達醜聞影響）。</li>
+          <li><b>長期利多蓋過：</b>中國以外的 AI 資料中心需求爆發，輝達市值翻倍再翻倍；中國占比下降並未拖累整體成長。</li>
+          <li><b>設備股：</b>應材、科林、ASML 中國營收占比從三到四成降到兩到三成，漲幅落後輝達與台積電。</li>
+          <li><b>中芯也漲：</b>國產替代需求推升中芯港股逾兩倍，顯示管制同時造就中國本土贏家。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>2022/10/7</th><th>最新收盤</th><th>累計</th><th>與管制的關聯</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td class="num">NVDA</td><td><b>輝達</b></td><td>美股</td><td class="num">12.08</td><td class="num">150.49（11/27）</td><td class="period">+1,146%</td><td>A100→H20→H200</td></tr>
+          <tr><td class="num">AMD</td><td><b>超微</b></td><td>美股</td><td class="num">58.44</td><td class="num">424.54（11/27）</td><td class="period">+627%</td><td>MI308、MI325X</td></tr>
+          <tr><td class="num">AMAT</td><td><b>應用材料</b></td><td>美股</td><td class="num">82.60</td><td class="num">322.04（11/27）</td><td class="period">+290%</td><td>設備管制</td></tr>
+          <tr><td class="num">LRCX</td><td><b>科林研發</b></td><td>美股</td><td class="num">37.48</td><td class="num">192.69（11/27）</td><td class="period">+414%</td><td>設備管制</td></tr>
+          <tr><td class="num">ASML</td><td><b>艾司摩爾 ADR</b></td><td>美股</td><td class="num">434.26</td><td class="num">1,325.82（11/27）</td><td class="period">+205%</td><td>曝光機</td></tr>
+          <tr><td class="num">^SOX</td><td><b>費城半導體</b></td><td>美股指數</td><td class="num">2,356.75</td><td class="num">9,186.71（11/27）</td><td class="period">+290%</td><td>族群</td></tr>
+          <tr><td class="num">2330</td><td><b>台積電</b></td><td>台股</td><td class="num">438</td><td class="num">2,280（11/30）</td><td class="period">+421%</td><td>代工把關</td></tr>
+          <tr><td class="num">^TWII</td><td><b>加權指數</b></td><td>台股</td><td class="num">13,702.28</td><td class="num">41,119.55（11/30）</td><td class="period">+200%</td><td>大盤</td></tr>
+          <tr><td class="num">0981</td><td><b>中芯國際</b></td><td>港股</td><td class="num">17.20</td><td class="num">55.70（11/30）</td><td class="period">+224%</td><td>國產替代</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">收盤價來源：Yahoo Finance（已還原分割，未還原股息）。長期漲幅受 AI 需求、利率等多重因素影響，不全是管制造成。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<!-- 05 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>管制外溢到盟友：荷蘭、日本、南韓、東南亞都被拉進來</h2>
+      <p>美國規則靠 FDPR 與微量原則延伸到外國產品，盟友的設備商與晶圓廠都受影響。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>設備盟友</h3><ul class="plain small">
+        <li>ASML 中國營收占比從 2023 年第三季約 46% 降到 2026 年預估約 20%；日本、荷蘭也跟進設備管制。</li>
+      </ul></article>
+      <article class="card"><h3>南韓與台灣廠</h3><ul class="plain small">
+        <li>2025 年 8 月美國撤銷三星、SK 海力士中國廠與台積電南京廠的「驗證終端用戶」（VEU）資格，進設備改需許可。</li>
+      </ul></article>
+      <article class="card"><h3>東南亞與巴西</h3><ul class="plain small">
+        <li>2026 年 11 月新規把印尼、馬來西亞、新加坡、泰國、巴西改為許可制；Megaspeed 網絡 7 家公司入列，馬、星兩國急著撇清。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>以下依目前報導整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 交易延續</div><h3>抽成准賣、互相暫停</h3><ul class="plain small">
+        <li>川普政府續以許可換分成，美中各自延長暫停措施，管制維持現狀。</li>
+      </ul><p class="trig">觸發條件：2027/1/10 雙方暫停期到期時再延長。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 國會收緊</div><h3>法案入國防授權法</h3><ul class="plain small">
+        <li>晶片追蹤、國會審查許可、設備管制入法，行政部門裁量空間縮小。</li>
+      </ul><p class="trig">觸發條件：12 月國防授權法通過。</p></article>
+      <article class="card"><div class="prob">劇本 C · 全面對抗</div><h3>關係企業規則恢復、稀土禁令重啟</h3><ul class="plain small">
+        <li>美方恢復 50% 持股規則、中方恢復稀土與鎵鍺禁令，供應鏈成本大增。</li>
+      </ul><p class="trig">觸發條件：貿易談判破局。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>2027-01-10</b>：美方關係企業規則、中方稀土域外管制的暫停期同時到期。</li>
+      <li><b>12 月</b>：國防授權法是否納入《晶片安全法》等四案。</li>
+      <li><b>長鑫存儲</b>：是否列入實體清單（Cotton 11/12 要求）。</li>
+      <li><b>中國鎵鍺銻</b>：11/27 暫停期到期後是否延長。</li>
+      <li><b>台積電算能案</b>：可能逾 10 億美元的罰款是否定案。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 07 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>誰受傷、誰受惠</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。標註「推論」的是本報告的分析。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>美國 AI 晶片</h3><span class="tag">好壞參半</span></div><p>失去中國市場，但全球需求補上。</p><div class="data">輝達中國占比 26%→9.5%</div></article>
+      <article class="card"><div class="top"><h3>半導體設備</h3><span class="tag bad">受影響</span></div><p>中國曾是最大市場，占比持續下滑。</p><div class="data">ASML 46%→約 20%</div></article>
+      <article class="card"><div class="top"><h3>中國 AI 晶片</h3><span class="tag good">受惠</span></div><p>國產替代需求，但 HBM 是瓶頸。</p><div class="data">華為昇騰 950、中芯 N+3</div></article>
+      <article class="card"><div class="top"><h3>晶圓代工</h3><span class="tag">把關成本</span></div><p>代工廠須審查客戶，合規責任加重。</p><div class="data">16 奈米以下推定受管</div></article>
+      <article class="card"><div class="top"><h3>記憶體</h3><span class="tag">好壞參半</span></div><p>HBM 對中受管，但 AI 需求強勁。</p><div class="data">2024/12 起管 HBM</div></article>
+      <article class="card"><div class="top"><h3>原料與稀土</h3><span class="tag bad">風險</span></div><p>中國以鎵鍺銻、稀土反制，供應不穩。</p><div class="data">多項暫停至 2027/1</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>台灣從「被管的人」變成「幫忙管的人」</h2>
+      <p>台灣不在美國管制對象內，但台積電代工全球 AI 晶片，又在中國有工廠，四年來一步步被拉進執法第一線。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>日期</th><th>台灣相關措施</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td>2024-10～11</td><td>台積電暫停對算能出貨</td><td>拆解發現華為昇騰 910B 含台積電代工晶片；路透 2025/4 報導台積電可能面臨逾 10 億美元罰款，截至 2026/11 未見定案。</td></tr>
+          <tr><td>2025-01-31</td><td>16 奈米以下須核准封測廠</td><td>台積電通知中國客戶，須由 BIS 名單內 24 家封測廠（含日月光、力成）封裝（報導）。</td></tr>
+          <tr><td>2025-06-10</td><td>國貿署新增 601 個實體</td><td>華為、中芯及子公司列入「戰略性高科技貨品出口實體管理名單」，出口需許可。</td></tr>
+          <tr><td>2025-08-29</td><td>台積電南京廠失去 VEU 資格</td><td>進設備改需許可，報導已取得年度許可。</td></tr>
+          <tr><td>2026-10-22</td><td>名單再增 343 個實體</td><td>累計逾 1.16 萬個。</td></tr>
+          <tr><td>2026-11-17～20</td><td>遠端存取新規</td><td>經濟部：由美國客戶申請許可；台積電傳暫停部分對中 16 奈米以下訂單（匿名報導）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>台積電：</b>四年股價漲逾四倍，AI 需求遠大於中國客戶損失；但合規成本與罰款風險上升。</li>
+        <li><b>伺服器廠：</b>東南亞出貨轉許可制，訂單可能轉往日、韓、美。</li>
+        <li><b>政府：</b>國貿署名單從 2025 年起大幅擴充，與美方合作防堵轉運。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>算能案罰款：</b>若定案，金額與條件將成為代工廠把關的先例。</li>
+        <li><b>中國反制：</b>若恢復稀土與鎵鍺禁令，台灣半導體原料成本上升。</li>
+        <li><b>南京廠：</b>年度許可是否續發，影響成熟製程在中國的布局。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 media comparison -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>同一套管制，智庫看效果、媒體看輝達、中國看霸權</h2>
+      <p>美國智庫與法律事務所聚焦規則細節與漏洞；財經媒體聚焦輝達營收；中國官媒強調「科技霸凌」；台灣媒體聚焦台積電。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>來源</th><th>主要切入點</th><th>關鍵內容</th><th>需要注意</th></tr></thead>
+        <tbody>
+          <tr><td>BIS 新聞稿</td><td>國安</td><td>軍民融合、「小院高牆」</td><td>官方立場</td></tr>
+          <tr><td>CSIS、CSET</td><td>規則解析</td><td>門檻、漏洞、成效</td><td>—</td></tr>
+          <tr><td>國會研究處（CRS）</td><td>總覽</td><td>歷次規則與列名</td><td>—</td></tr>
+          <tr><td>路透、彭博</td><td>企業衝擊</td><td>輝達損失、抽成協議、台積電罰款</td><td>部分匿名</td></tr>
+          <tr><td>CNBC</td><td>國會</td><td>87.9 萬顆核准、法案</td><td>—</td></tr>
+          <tr><td>人民日報、新華社</td><td>反制</td><td>反壟斷、出口管制正當性</td><td>官方立場</td></tr>
+          <tr><td>中央社</td><td>台灣政策</td><td>華為、中芯列名、新規回應</td><td>—</td></tr>
+          <tr><td>經濟日報、工商時報</td><td>產業</td><td>台積電與伺服器出貨</td><td>常引外媒</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各方一致的事實</h4><ul class="plain small">
+        <li>2022 年 10 月是首波全面管制。</li>
+        <li>輝達多次推出降規版因應。</li>
+        <li>川普時期改以抽成換許可。</li>
+        <li>中國以原料與市場反制。</li>
+      </ul></div>
+      <div class="card"><h4>閱讀提醒</h4><ul class="plain small">
+        <li><b>中芯「5 奈米」：</b>拆解機構多認為 N+3 約為 6/7 奈米級。</li>
+        <li><b>輝達中國占比：</b>統計基礎改過，跨年比較要小心。</li>
+        <li><b>股價大漲 ≠ 管制無效：</b>AI 需求是主因。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>2023 規則生效日</td><td>11/16（BIS）</td><td>11/17（律師事務所）</td><td>計算方式</td></tr>
+          <tr><td>H20 損失</td><td>55 億美元（預告）</td><td>45 億美元（認列）</td><td>預估與實際</td></tr>
+          <tr><td>輝達 FY2025 中國占比</td><td>13.1%（帳單地）</td><td>約 19.2%（總部）</td><td>統計基礎</td></tr>
+          <tr><td>ASML 中國占比</td><td>42%（系統銷售）</td><td>46%（不含台灣）</td><td>口徑不同</td></tr>
+          <tr><td>中芯 N+3</td><td>5 奈米級</td><td>約 6/7 奈米級</td><td>定義不同</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方文件、智庫分析、報導與市場資料，資料截至 2026 年 11 月 30 日 18:00（台灣時間）。部分 2025 年細節僅見於二手來源，已於內文標註「報導」。</p>
+    </div>
+    <div class="src-group">官方文件</div>
+    <ol class="sources">
+      <li><a href="https://www.bis.gov/press-release/commerce-implements-new-export-controls-advanced-computing-semiconductor-manufacturing-items-peoples" target="_blank" rel="noopener">BIS — 2022 年 10 月首波管制新聞稿</a></li>
+      <li><a href="https://www.govinfo.gov/content/pkg/FR-2022-10-13/html/2022-21658.htm" target="_blank" rel="noopener">聯邦公報 87 FR 62186（2022-10-13）</a></li>
+      <li><a href="https://www.bis.gov/press-release/commerce-strengthens-restrictions-advanced-computing-semiconductors-semiconductor-manufacturing-equipment" target="_blank" rel="noopener">BIS — 2023 年 10 月規則更新</a></li>
+      <li><a href="https://bis.gov/press-release/commerce-strengthens-export-controls-restrict-chinas-capability-produce-advanced-semiconductors-military" target="_blank" rel="noopener">BIS — 2024 年 12 月 HBM 與設備規則</a></li>
+      <li><a href="https://www.bis.gov/press-release/biden-harris-administration-announces-regulatory-framework-responsible-diffusion-advanced-artificial" target="_blank" rel="noopener">BIS — AI 擴散規則（2025-01-13）</a></li>
+      <li><a href="https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens" target="_blank" rel="noopener">BIS — 撤銷 AI 擴散規則（2025-05-13）</a></li>
+      <li><a href="https://www.govinfo.gov/content/pkg/FR-2025-09-02/html/2025-16735.htm" target="_blank" rel="noopener">聯邦公報 — 撤銷 VEU 資格（2025-09-02）</a></li>
+      <li><a href="https://www.govinfo.gov/content/pkg/FR-2025-11-12/html/2025-19846.htm" target="_blank" rel="noopener">聯邦公報 — 關係企業規則暫停（2025-11-12）</a></li>
+      <li><a href="https://bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china" target="_blank" rel="noopener">BIS — 對中許可改個案審查（2026-01）</a></li>
+      <li><a href="https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors" target="_blank" rel="noopener">聯邦公報 — 遠端存取規則（2026-11-19）</a></li>
+      <li><a href="https://www.federalregister.gov/public-inspection/2026-23999/additions-to-the-entity-list" target="_blank" rel="noopener">聯邦公報 — Megaspeed 實體清單（2026-11-23）</a></li>
+      <li><a href="https://www.congress.gov/crs_external_products/R/PDF/R48642/R48642.5.pdf" target="_blank" rel="noopener">國會研究處 R48642 — 美國出口管制與中國</a></li>
+    </ol>
+    <div class="src-group">智庫與法律事務所</div>
+    <ol class="sources" start="13">
+      <li><a href="https://cset.georgetown.edu/article/bis-2023-update-explainer/" target="_blank" rel="noopener">CSET — 2023 規則解析</a></li>
+      <li><a href="https://www.csis.org/analysis/understanding-biden-administrations-updated-export-controls" target="_blank" rel="noopener">CSIS — 2024 年 12 月規則解析</a></li>
+      <li><a href="https://www.csis.org/analysis/ai-diffusion-framework-and-foundry-due-diligence-rule-compliance-perspective" target="_blank" rel="noopener">CSIS — AI 擴散與代工盡職調查規則</a></li>
+      <li><a href="https://sanctionsnews.bakermckenzie.com/bis-extends-suspension-of-the-affiliates-rule-through-january-10-2027/" target="_blank" rel="noopener">Baker McKenzie — 關係企業規則暫停延長</a></li>
+      <li><a href="https://www.mayerbrown.com/en/insights/publications/2026/01/administration-policies-on-advanced-ai-chips-codified" target="_blank" rel="noopener">Mayer Brown — AI 晶片政策入規（2026-01）</a></li>
+      <li><a href="https://www.jonesday.com/en/insights/2025/10/china-imposes-extraterritorial-export-control-measures-over-rare-earth-items" target="_blank" rel="noopener">Jones Day — 中國稀土域外管制（2025-10）</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="19">
+      <li><a href="https://fortune.com/2025/06/03/nvidia-chips-h20-writedown-4-5-billion-china/" target="_blank" rel="noopener">Fortune — 輝達 H20 認列 45 億美元</a></li>
+      <li><a href="https://www.bloomberg.com/news/articles/2025-08-10/nvidia-amd-to-pay-15-of-china-chip-sale-income-to-us-ft-says" target="_blank" rel="noopener">彭博 — 15% 抽成協議（2025-08-10）</a></li>
+      <li><a href="https://www.bloomberg.com/news/articles/2025-12-08/nvidia-set-to-win-us-approval-to-export-h200-ai-chips-to-china" target="_blank" rel="noopener">彭博 — H200 准賣（2025-12-08）</a></li>
+      <li><a href="https://finance.yahoo.com/news/exclusive-tsmc-could-face-1-155046294.html" target="_blank" rel="noopener">路透 — 台積電可能面臨逾 10 億美元罰款（2025-04-08）</a></li>
+      <li><a href="https://www.cnbc.com/2026/11/19/nvidia-amd-china-chip-sales-congress.html" target="_blank" rel="noopener">CNBC — 核准逾 87.9 萬顆（2026-11-19）</a></li>
+      <li><a href="https://www.aol.com/articles/china-suspends-ban-exports-gallium-033255034.html" target="_blank" rel="noopener">路透 — 中國暫停鎵鍺銻禁令（2025-11-09）</a></li>
+      <li><a href="https://techcrunch.com/2023/05/21/china-bans-micron" target="_blank" rel="noopener">TechCrunch — 中國禁買美光（2023-05-21）</a></li>
+      <li><a href="https://www.fortune.com/2025/09/15/china-nvidia-mellanox-antitrust-trade-trump-tariffs-talks-beijing-washington" target="_blank" rel="noopener">Fortune — 輝達反壟斷初步認定（2025-09-15）</a></li>
+      <li><a href="https://www.tomshardware.com/tech-industry/jensen-huang-says-nvidia-china-market-share-has-fallen-to-zero" target="_blank" rel="noopener">Tom's Hardware — 黃仁勳：市占 95% 到 0</a></li>
+      <li><a href="https://www.techinsights.com/blog/smic-n3-confirmed-kirin-9030-analysis-reveals-how-close-smic-5nm" target="_blank" rel="noopener">TechInsights — 中芯 N+3 拆解</a></li>
+      <li><a href="https://www.cnbc.com/2026/11/12/lutnick-cxmt-china-cotton.html" target="_blank" rel="noopener">CNBC — Cotton 要求列管長鑫（2026-11-12）</a></li>
+    </ol>
+    <div class="src-group">台灣媒體</div>
+    <ol class="sources" start="30">
+      <li><a href="https://www.cna.com.tw/news/afe/202506150207.aspx" target="_blank" rel="noopener">中央社 — 華為、中芯納實體名單（2025-06-15）</a></li>
+      <li><a href="https://money.udn.com/money/story/7307/8809029" target="_blank" rel="noopener">經濟日報 — 新增 601 個實體（2025-06）</a></li>
+      <li><a href="https://www.cna.com.tw/news/acn/202509130225.aspx" target="_blank" rel="noopener">中央社 — 中國祭晶片反傾銷調查反制（2025-09-13）</a></li>
+      <li><a href="https://www.cna.com.tw/news/ait/202512130100.aspx" target="_blank" rel="noopener">中央社 — 麒麟 9030 製程不及台積電（2025-12-13）</a></li>
+      <li><a href="https://technews.tw/2025/02/15/us-china-tech-war-spreads-to-packaging-and-testing/" target="_blank" rel="noopener">科技新報 — 16 奈米以下須白名單封裝（2025-02-15）</a></li>
+      <li><a href="https://www.bnext.com.tw/article/82898/tsmc-usa-sophgo" target="_blank" rel="noopener">數位時代 — 台積電算能案</a></li>
+      <li><a href="https://www.cna.com.tw/news/afe/202610220347.aspx" target="_blank" rel="noopener">中央社 — 管制名單新增 343 個實體（2026-10-22）</a></li>
+      <li><a href="https://www.cna.com.tw/news/afe/202611170306.aspx" target="_blank" rel="noopener">中央社 — 經濟部回應遠端存取新規（2026-11-17）</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="38">
+      <li><a href="https://finance.yahoo.com/quote/NVDA/history/" target="_blank" rel="noopener">Yahoo Finance — 輝達</a></li>
+      <li><a href="https://finance.yahoo.com/quote/2330.TW/history/" target="_blank" rel="noopener">Yahoo Finance — 台積電</a></li>
+      <li><a href="https://finance.yahoo.com/quote/0981.HK/history/" target="_blank" rel="noopener">Yahoo Finance — 中芯國際</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「報導」或「推論」的內容未經官方證實或為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 11 月 30 日 18:00（台灣時間）。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'輝達', s:'NVDA · 150.49（11/27）', v:1146},
+    {l:'超微', s:'AMD · 424.54（11/27）', v:627},
+    {l:'台積電', s:'2330 · 2,280（11/30）', v:421},
+    {l:'科林研發', s:'LRCX · 192.69（11/27）', v:414},
+    {l:'費城半導體', s:'9,186.71（11/27）', v:290},
+    {l:'應用材料', s:'AMAT · 322.04（11/27）', v:290},
+    {l:'中芯國際', s:'0981.HK · 55.70（11/30）', v:224},
+    {l:'艾司摩爾', s:'ASML · 1,325.82（11/27）', v:205},
+    {l:'加權指數', s:'41,119.55（11/30）', v:200}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
