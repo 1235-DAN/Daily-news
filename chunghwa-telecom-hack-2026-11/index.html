@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中華電信遭駭解讀</title>
+<meta name="description" content="中華電信遭 AI 自動化駭客攻擊解讀：4.6 萬筆抽獎個資疑遭存取的經過與原因、民眾自保方式、個資法罰則、電信與資安股反應，以及對台灣詐騙風險的影響">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#2a78d6;
+  --accent-ink:#1f62b3;
+  --accent-wash:rgba(42,120,214,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#0f1115;
+  --hero-ink:#f5f4f0;
+  --hero-ink-2:#a9a8a2;
+  --hero-accent:#7fb2f0;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#141518;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#141518;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#selfcheck">民眾自保</a></li>
+      <li><a class="link" href="#local">台灣影響面</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">資安事件解讀 · 個資外洩 · 資料截至 2026 年 11 月 30 日</p>
+      <h1>中華電信遭 AI 自動化攻擊：4.6 萬筆抽獎個資疑外洩，最大風險是接下來的詐騙電話</h1>
+      <p class="lede">台灣最大電信業者中華電信 11 月 30 日盤後發布重大訊息，證實一個「不屬於電信關鍵基礎設施」的系統遭外部駭客用 AI 自動化工具入侵，約 4.6 萬筆過去年度抽獎及贈獎資料（姓名、身分證字號、電話）疑遭未授權存取。公司說通話、上網等核心服務沒受影響，也還沒看到個資被濫用；但姓名加身分證加電話正是詐騙集團最想要的組合，受影響民眾接下來要特別小心冒名來電。</p>
+    </div>
+    <div class="stmt" aria-label="疑遭存取資料筆數">
+      <div class="k">疑遭未授權存取的個資</div>
+      <div class="range">4.6<small>萬筆</small></div>
+      <div class="was">過去年度抽獎、贈獎活動資料 · 11/30 盤後重訊</div>
+      <div class="stmt-row">
+        <div><div class="v">3 欄</div><div class="l">姓名、身分證、電話</div></div>
+        <div><div class="v">0</div><div class="l">密碼與信用卡受影響</div></div>
+        <div><div class="v">1,500 萬</div><div class="l">個資法最高罰鍰（元）</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>7 個重點看懂中華電信這次遭駭</h2>
+      <p>懶人包：被偷的不是通話或帳密，而是舊抽獎活動的名單；但「真名＋身分證＋手機」足以讓詐騙電話聽起來很像真的。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>中華電信 11 月 30 日盤後證實遭駭。</b>公司在台股收盤後發布重大訊息，並同日向美國證管會（SEC）申報 6-K 文件，說明透過主動監測發現一個非關鍵基礎設施系統遭外部駭客以 AI 自動化工具攻擊。</div></li>
+      <li><div><b>約 4.6 萬筆舊抽獎資料疑遭存取。</b>資料來自「非本年度」的抽獎與贈獎活動，可能包含姓名、身分證字號與連絡電話；帳號密碼、信用卡號與其他付款資訊沒有受影響。</div></li>
+      <li><div><b>核心電信服務正常。</b>公司表示行動、固網通訊等主要營運系統和對外服務都沒受影響，目前沒有具體證據顯示個資已被外洩濫用，評估對財務與業務沒有重大影響。</div></li>
+      <li><div><b>已通報主管機關、委外鑑識、簡訊通知。</b>公司已啟動應變、阻斷入侵並委由第三方資安機構鑑識；受影響客戶會收到特碼 123262 的官方簡訊，客服專線 0800-080-123（24 小時）。</div></li>
+      <li><div><b>提出「以 AI 對抗 AI」方案。</b>中華電信將把 AI 導入安全程式開發、組態檢視、漏洞修補、滲透測試與實戰演練，並對受影響的身分證號做「風險註記」，門號異動要加強核對身分。</div></li>
+      <li><div><b>股價還沒反應。</b>消息在收盤後才公布，中華電 11/30 收 165 元、小跌 0.30%；同日加權指數大漲 4.61%，資安股中華資安漲 5.66%。真正的市場反應要看 12 月 1 日開盤。</div></li>
+      <li><div><b>不是中華電信第一次。</b>2024 年 3 月國防部曾證實，駭客竊取中華電信資料並在暗網販售，內容含軍方與政府單位文件。依 2023 年修正的個資法，企業未盡安全維護義務情節重大者最高可罰 1,500 萬元。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼抽獎名單會成為目標？4 個原因</h2>
+      <p>第 1、2 點是中華電信的說明；第 3、4 點是依 Anthropic 威脅報告、香港政府與過去事件整理的觀察與推論。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>邊緣系統是防線最弱的地方</h3><p>被入侵的是「非屬電信關鍵基礎設施」的系統，也就是抽獎、贈獎這類行銷活動用的系統。這類系統常為了短期活動架設、活動結束後資料卻留著，就像家裡大門裝了好鎖，但後門的舊倉庫忘了上鎖（推論）。</p></div><div class="ev"><span class="tag">非本年度活動資料</span><span class="tag">非關鍵基礎設施</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>攻擊者用了 AI 自動化工具</h3><p>中華電信說駭客「利用 AI 自動化工具」攻擊，向 SEC 的英文說法是「AI-assisted cyberattack」。公司沒有公布具體手法、入侵路徑或攻擊者身分。AI 能讓攻擊者自動掃描漏洞、嘗試入侵，速度遠快於人工。</p></div><div class="ev"><span class="tag">手法細節未公布</span><span class="tag">攻擊者身分未公布</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>AI 攻擊已從實驗走向實戰</h3><p>Anthropic 2025 年 11 月公布，一個被高度確信為中國國家支持的團體利用其 AI 工具，對約 30 個全球目標發動網路間諜行動，AI 執行了 80～90% 的工作，少數入侵成功。2026 年 11 月 28 日，香港數字政策辦公室也表示 AI 攻擊造成多個機構接連資料外洩。</p></div><div class="ev"><span class="tag">AI 完成 80～90% 工作</span><span class="tag">香港 11/28 示警</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>電信業手上有最值錢的個資</h3><p>電信公司掌握真實姓名、身分證與手機號碼，對詐騙集團來說，這些資料能讓冒名電話聽起來更可信。中華電信 2024 年 3 月就曾被駭客竊取資料並在暗網販售，顯示它一直是攻擊目標。</p></div><div class="ev"><span class="tag">2024 年暗網販售 1.7 TB</span><span class="tag">台灣最大電信業者</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>中華電信處理</span><span><i class="g"></i>攻擊與外洩</span><span><i></i>背景與後續</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li><div class="date">2023-05-16</div><div class="what">立法院三讀修正個資法，企業違反安全維護義務最高罰 <b>1,500 萬元</b>，並由個資會擔任主管機關。</div></li>
+        <li class="geo"><div class="date">2024-02～03</div><div class="what">TVBS 報導駭客兜售中華電信 <b>1.7 TB</b> 資料；國防部證實含軍方、外交部、海巡等單位文件，但稱非機密。</div></li>
+        <li><div class="date">2025-11-13</div><div class="what">Anthropic 公布首個有紀錄的「AI 主導」網路間諜行動，約 30 個目標。</div></li>
+        <li><div class="date">2026-11-25</div><div class="what">中華電股價盤中一度攻上 171 元，創歷史新高（ETtoday）。</div></li>
+        <li><div class="date">2026-11-28</div><div class="what">香港數字政策辦公室表示 AI 攻擊造成多機構接連外洩，要求全面檢視重要系統。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="geo"><div class="date">2026-11-30</div><div class="what">中華電信透過主動監測發現非關鍵系統遭 <b>AI 自動化工具</b>入侵，約 4.6 萬筆資料疑遭存取。</div></li>
+        <li><div class="date">2026-11-30</div><div class="what">台股收盤：中華電 165 元（−0.30%），加權指數大漲 4.61%。</div></li>
+        <li class="key"><div class="date">2026-11-30</div><div class="what">約 17:30 起各媒體報導<b>重大訊息</b>；公司致歉、通報主管機關、開始發送簡訊，並向 SEC 申報 6-K。</div></li>
+        <li><div class="date">2026-12-01</div><div class="what">消息公布後首個台股交易日，觀察中華電股價與資安股反應。</div></li>
+        <li><div class="date">待公布</div><div class="what">第三方鑑識結果、攻擊者身分，以及主管機關是否開罰。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 selfcheck -->
+<section id="selfcheck">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 民眾怎麼自保</div>
+      <h2>參加過中華電信抽獎？先做這 5 件事</h2>
+      <p>以下聯絡方式來自中華電信公告；自保建議中，標「推論」的是本報告依一般防詐原則整理。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>確認自己有沒有被影響</h3><ul class="plain">
+        <li><b>官方簡訊：</b>中華電信從 11/30 起陸續以特碼 <b>123262</b> 發送通知；網外代表號為 0911517964。</li>
+        <li><b>主動查證：</b>撥打 24 小時免付費客服 <b>0800-080-123</b>。</li>
+        <li><b>小心假簡訊：</b>詐騙集團可能趁機發送「個資外洩補償」假簡訊，簡訊裡的連結不要點（推論）。</li>
+      </ul></div>
+      <div class="card"><h3>接下來幾個月要提高警覺</h3><ul class="plain">
+        <li><b>冒名來電：</b>對方能說出你的全名和身分證號，不代表就是真的中華電信或警察；掛斷後自己撥官方號碼查證，或撥 <b>165</b> 反詐騙專線。</li>
+        <li><b>門號異動：</b>中華電信已對受影響證號做「風險註記」，申辦、補卡會加強核對身分；如果收到你沒申請的異動通知，要立刻查證。</li>
+        <li><b>其他帳戶：</b>密碼沒有外洩，但若你在各網站用身分證號或電話當帳號，可以順便開啟兩步驟驗證（推論）。</li>
+      </ul></div>
+    </div>
+    <div class="note">為什麼這三個欄位危險？比喻：姓名是「門牌」、電話是「門鈴」、身分證號是「身分證明」。三個湊在一起，詐騙集團就能按門鈴、叫出你的名字、再報出你的身分證號讓你相信他（推論）。</div>
+  </div>
+</section>
+
+<!-- 04 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 對發生地與相關國家的影響</div>
+      <h2>台灣電信龍頭再遭駭，壓力落在公司、主管機關與詐騙防線</h2>
+      <p>事件發生在台灣，受影響的是中華電信客戶；中華電信同時在美國掛牌 ADR，因此也向美國 SEC 申報。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">疑遭存取資料</div><div class="v">約 4.6 萬</div><div class="d">筆，過去年度抽獎、贈獎</div></div>
+      <div class="tile"><div class="l">可能外洩欄位</div><div class="v">3 項</div><div class="d">姓名、身分證字號、電話</div></div>
+      <div class="tile"><div class="l">密碼、信用卡</div><div class="v">未涉及</div><div class="d">付款資訊亦未涉及</div></div>
+      <div class="tile"><div class="l">財務影響</div><div class="v">無重大</div><div class="d">公司向 SEC 評估；保險理賠：無</div></div>
+      <div class="tile"><div class="l">官方簡訊特碼</div><div class="v">123262</div><div class="d">11/30 起陸續發送</div></div>
+      <div class="tile"><div class="l">客服專線</div><div class="v">0800-080-123</div><div class="d">24 小時免付費</div></div>
+      <div class="tile"><div class="l">個資法罰鍰</div><div class="v">2 萬～1,500 萬</div><div class="d">元；情節重大 15 萬起</div></div>
+      <div class="tile"><div class="l">2024 年事件</div><div class="v">1.7 TB</div><div class="d">暗網兜售（TVBS，經 AFP）</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>台灣</h3><ul class="plain">
+        <li><b>客戶：</b>約 4.6 萬人可能成為精準詐騙的目標，詐騙者能報出真名與身分證號（推論）。</li>
+        <li><b>主管機關：</b>公司表示已依規定完成通報，但未說明是哪些機關；截至查證時，未查到 NCC、數位發展部、資安署或個資會的公開回應。</li>
+        <li><b>法律責任：</b>依個資法第 48 條，非公務機關未採取適當安全措施，可處 2 萬至 200 萬元罰鍰，情節重大處 15 萬至 1,500 萬元；是否開罰要看調查結果。</li>
+      </ul></div>
+      <div class="card"><h3>美國（ADR 掛牌地）</h3><ul class="plain">
+        <li><b>SEC 申報：</b>中華電信以 6-K 揭露，說明事件日期為 11 月 30 日、委託獨立資安公司鑑識、預期對財務與業務沒有重大影響。</li>
+        <li><b>ADR 反應：</b>中華電信 ADR（CHT）在紐約交易，消息公布時美股尚未開盤，截至查證時未查到反應。</li>
+        <li><b>攻擊者：</b>所有公開資料都只寫「外部駭客」，沒有指認國家或團體。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 股價與市場反應</div>
+      <h2>消息在收盤後才出來：中華電 11/30 小跌 0.3%，真正的考驗在 12/1</h2>
+      <p>下表是 11 月 30 日收盤價，全部發生在重大訊息公布前，反映的是當天大盤大漲而非這次遭駭。顏色依台股習慣：紅漲、綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">11/30 相關股價與指數漲跌幅（公告前收盤）</p>
+        <p class="chart-sub">收盤漲跌（%）；淡色長條為依報導推算的數字</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>中華電：</b>11/30 收 165 元，跌 0.50 元（−0.30%），連 2 跌；盤中最高 170.5 元。11/25 盤中曾創 171 元歷史新高。電信股是防禦型股票，大盤大漲時資金流向電子股，這是當天小跌的主因（推論）。</li>
+          <li><b>同業：</b>台灣大漲 0.81%、遠傳漲 0.96%，同樣在公告前收盤。</li>
+          <li><b>資安股：</b>中華資安（中華電信持股的資安子公司）漲 5.66% 收 308 元，但同日大盤大漲 4.61%，無法歸因於這次事件。</li>
+          <li><b>大盤：</b>美股感恩節後費城半導體指數漲逾 4%，帶動台股大漲 1,811.47 點、近 170 檔漲停；11 月整月仍跌 4,092 點。</li>
+          <li><b>可能影響：</b>過去個資事件對大型電信股的影響多半短暫；公司評估無重大財務影響，市場可能更關注是否被罰與是否還有更多資料外洩（推論）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>收盤</th><th>漲跌幅</th><th>期間走勢</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td class="num">2412</td><td><b>中華電</b></td><td>台股</td><td class="num">165.0（11/30）</td><td class="num down">−0.30%</td><td class="period">前收 165.5；11/25 盤中高 171 創新高</td><td>公告前收盤；資金流向電子股</td></tr>
+          <tr><td class="num">CHT</td><td><b>中華電信 ADR</b></td><td>美股</td><td class="num">未查到</td><td class="num">—</td><td class="period">11/30 美東時間交易</td><td>消息公布時美股尚未開盤</td></tr>
+          <tr><td class="num">3045</td><td><b>台灣大</b></td><td>台股</td><td class="num">124.5（11/30）</td><td class="num up">+0.81%</td><td class="period">前收 123.5</td><td>同業，未受影響</td></tr>
+          <tr><td class="num">4904</td><td><b>遠傳</b></td><td>台股</td><td class="num">105.0（11/30）</td><td class="num up">+0.96%</td><td class="period">前收 104.0</td><td>同業，未受影響</td></tr>
+          <tr><td class="num">7765</td><td><b>中華資安</b></td><td>台股</td><td class="num">308.0（11/30）</td><td class="num up">+5.66%</td><td class="period">前收 291.5；盤中高 320</td><td>大盤大漲；資安需求題材</td></tr>
+          <tr><td class="num">TAIEX</td><td><b>加權指數</b></td><td>台股</td><td class="num">41,119.55（11/30）</td><td class="num up">+4.61%</td><td class="period">11 月整月 −4,092 點</td><td>美股費半大漲帶動 AI、半導體</td></tr>
+          <tr><td class="num">2330</td><td><b>台積電</b></td><td>台股</td><td class="num">2,280（11/30）</td><td class="num up">+4.59%</td><td class="period">—</td><td>AI、半導體買盤回溫</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">收盤價為 11/30，來源：Yahoo 股市（14:30 更新）、工商時報盤後解析；11/25 歷史新高來源：ETtoday。12/1 反應截至查證時尚未發生。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<!-- 06 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 對世界的影響</div>
+      <h2>AI 讓駭客「人手變多」，全球電信業都在同一張風險地圖上</h2>
+      <p>影響沿著三條線擴散：AI 降低攻擊門檻、電信業成為情報與詐騙的共同目標、各國政府加速要求企業檢視系統。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>AI 降低攻擊門檻</h3><ul class="plain small">
+        <li>Anthropic 2025 年報告指出，AI 可完成網路攻擊 80～90% 的工作，人類只需在 4～6 個關鍵點介入。</li>
+        <li>同樣的攻擊人力，現在能同時打更多目標（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>亞洲接連傳出 AI 攻擊</h3><ul class="plain small">
+        <li>香港數字政策辦公室 11/28 表示 AI 攻擊導致多個公私營機構接連外洩，要求優先檢視存有個資的系統。</li>
+        <li>台灣、香港事件相隔兩天，是否有關聯尚無證據。</li>
+      </ul></article>
+      <article class="card"><h3>電信業是情報與詐騙的交會點</h3><ul class="plain small">
+        <li>電信資料能用於監控、冒名與 SIM 卡詐騙；中華電信 2024 年遭竊資料即含政府單位文件。</li>
+        <li>各國電信業都可能成為國家級駭客的長期目標（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>「以 AI 對抗 AI」成為防守主軸</h3><ul class="plain small">
+        <li>中華電信把 AI 用於漏洞修補與滲透測試，與全球資安業者的方向一致。</li>
+        <li>攻守雙方都用 AI，速度競賽決定誰先找到漏洞（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>揭露規範</h3><ul class="plain small">
+        <li>中華電信同日在台灣發重訊、在美國申報 6-K，顯示跨國上市公司資安事件需同步揭露。</li>
+      </ul></article>
+      <article class="card"><h3>老資料的風險</h3><ul class="plain small">
+        <li>這次外洩的是「過去年度」活動資料；全球資安界長期提醒，用不到的資料應刪除以降低風險（推論）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>以下依中華電信公告、個資法規定與過去事件整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>影響侷限在 4.6 萬筆，短期壓力可控</h3><ul class="plain small">
+        <li>鑑識確認外洩範圍不擴大，受影響客戶接到通知、詐騙案件有限。</li>
+        <li>主管機關要求改善或依個資法裁罰，金額在數十萬到數百萬元之間。</li>
+        <li>中華電股價短期小幅波動後回歸基本面。</li>
+      </ul><p class="trig">觸發條件：鑑識結果與公司初步說法一致、資料未在暗網出現。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 惡化</div><h3>資料在暗網流出、範圍擴大</h3><ul class="plain small">
+        <li>名單被販售或公開，冒名中華電信、檢警的詐騙電話增加。</li>
+        <li>鑑識發現其他系統也被入侵，或攻擊與國家級駭客有關。</li>
+        <li>認定情節重大，罰鍰最高可達 1,500 萬元，並可能出現團體求償。</li>
+      </ul><p class="trig">觸發條件：暗網出現兜售貼文、調查擴大到其他系統。</p></article>
+      <article class="card"><div class="prob">劇本 C · 緩和</div><h3>快速止血，變成產業警鐘</h3><ul class="plain small">
+        <li>確認駭客只看到部分資料、沒有下載完整名單。</li>
+        <li>電信業與大型企業加速清理舊活動資料、導入 AI 防禦，資安服務需求增加。</li>
+      </ul><p class="trig">觸發條件：鑑識結果樂觀、主管機關以改善為主。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>12 月 1 日台股開盤：</b>中華電股價是否因消息下跌，以及資安股是否出現題材買盤。</li>
+      <li><b>第三方鑑識結果：</b>入侵時間、路徑、是否真的被下載，以及攻擊者身分。</li>
+      <li><b>主管機關表態：</b>NCC、數位發展部資安署與個資會是否調查或開罰。</li>
+      <li><b>暗網動態：</b>這 4.6 萬筆資料是否出現在駭客論壇。</li>
+      <li><b>165 反詐騙統計：</b>冒名中華電信的詐騙案件是否增加。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 各產業影響</div>
+      <h2>誰受傷、誰受惠</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。標註「推論」的是本報告的分析。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>電信業</h3><span class="tag bad">利空</span></div><p>客戶信任與法規壓力上升，行銷活動蒐集個資的方式可能被要求收緊，資安投資增加（推論）。</p><div class="data">中華電 11/30 −0.30%（公告前）</div></article>
+      <article class="card"><div class="top"><h3>資安服務業</h3><span class="tag good">受惠</span></div><p>企業會檢視邊緣系統、清理舊資料、委外鑑識與滲透測試，帶動資安服務需求（推論）。</p><div class="data">中華資安 11/30 +5.66%（大盤同漲）</div></article>
+      <article class="card"><div class="top"><h3>金融業</h3><span class="tag bad">利空</span></div><p>真名加身分證加電話可能被用於冒名開戶或社交工程，銀行需加強身分核對（推論）。</p><div class="data">受影響證號已被中華電信風險註記</div></article>
+      <article class="card"><div class="top"><h3>行銷與會員活動</h3><span class="tag bad">利空</span></div><p>抽獎活動常收集身分證號，這次事件會讓企業重新思考「需要收集這麼多嗎」（推論）。</p><div class="data">外洩資料全為抽獎、贈獎資料</div></article>
+      <article class="card"><div class="top"><h3>AI 資安工具</h3><span class="tag good">受惠</span></div><p>「以 AI 對抗 AI」成為主流，AI 漏洞掃描與自動化防禦需求增加（推論）。</p><div class="data">中華電信將 AI 導入 5 項資安工作</div></article>
+      <article class="card"><div class="top"><h3>保險業（資安險）</h3><span class="tag">好壞參半</span></div><p>資安險需求可能增加，但理賠風險也上升；本案中華電信表示無保險理賠。</p><div class="data">SEC 6-K：保險理賠金額「無」</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 09 Taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 對台灣的影響</div>
+      <h2>對一般人最大的影響是詐騙，對政府則是關鍵企業的資安檢驗</h2>
+      <p>台灣每年詐騙案件居高不下，電信個資外洩直接影響詐騙的「精準度」；同時，中華電信是國家關鍵基礎設施業者，屢次遭駭也引發國安層面的關注。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>受影響客戶：</b>約 4.6 萬筆資料的當事人從 11/30 起陸續收到官方簡訊。</li>
+        <li><b>防詐措施：</b>中華電信在官網與 APP 加強防詐宣導，對受影響證號風險註記，門號申辦與異動落實 KYC（認識客戶）身分核對。</li>
+        <li><b>資安投資：</b>公司宣布「以 AI 對抗 AI」，把 AI 導入安全開發、組態檢視、漏洞修補、滲透測試與實戰演練。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>精準詐騙：</b>詐騙者能報出真名與身分證號，「假冒電信客服」「假冒檢警」的話術會更有說服力。</li>
+        <li><b>主管機關檢查：</b>中華電信 2024 年後再度出事，主管機關可能要求電信業全面盤點非核心系統與舊資料。</li>
+        <li><b>國安面：</b>若鑑識發現與國家級駭客有關，事件性質會從個資外洩升級為國安議題。</li>
+        <li><b>企業連鎖檢視：</b>其他大型企業可能跟進檢查行銷活動系統與舊會員資料。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>參加過中華電信抽獎的民眾</b></td><td><span class="tag bad">風險升高</span></td><td>姓名、身分證、電話可能外洩，要提防冒名電話與假簡訊。</td></tr>
+          <tr><td><b>一般中華電信用戶</b></td><td><span class="tag">影響有限</span></td><td>通話、上網、帳密與付款資訊未受影響；但仍可留意官方簡訊。</td></tr>
+          <tr><td><b>長輩與數位弱勢</b></td><td><span class="tag bad">需要協助</span></td><td>最容易相信「對方知道我的身分證號」的話術，家人可提醒先掛斷再查證（推論）。</td></tr>
+          <tr><td><b>中華電股東</b></td><td><span class="tag">待觀察</span></td><td>公司評估無重大財務影響；12/1 開盤反應與後續罰鍰是觀察重點。</td></tr>
+          <tr><td><b>資安從業者</b></td><td><span class="tag good">需求增加</span></td><td>企業檢視邊緣系統與導入 AI 防禦，帶動人才與服務需求（推論）。</td></tr>
+          <tr><td><b>銀行與金融業</b></td><td><span class="tag bad">核身壓力</span></td><td>外洩個資可能被用於冒名申辦，需加強身分驗證（推論）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn">截至查證時，未查到 NCC、數位發展部、資安署或個人資料保護委員會針對這次事件的公開說明；中華電信只表示已依規定完成通報。鑑識單位、入侵時間與攻擊者身分也尚未公布。</div>
+  </div>
+</section>
+
+<!-- 10 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 新聞重點比較</div>
+      <h2>同一件事，各家媒體怎麼報</h2>
+      <p>各家內容幾乎都來自同一份重大訊息，差別主要在標題用語的輕重：從「疑遭存取」到「外流」「攻破」。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>中華電信（SEC 6-K）</td><td>公司揭露</td><td>部分個資疑似遭未授權存取</td><td>無重大財務影響、保險理賠無</td></tr>
+          <tr><td>中央社（華視轉載）</td><td>財經快訊</td><td>遇駭客 AI 攻擊，4.6 萬筆抽獎個資疑遭存取</td><td>五項 AI 防禦措施</td></tr>
+          <tr><td>ETtoday</td><td>快訊</td><td>突發重訊「認 4.6 萬個資遭駭」</td><td>公司致歉、AI 自動化攻擊</td></tr>
+          <tr><td>自由財經</td><td>財經</td><td>被 AI 自動化駭客攻破</td><td>「全面導入」AI 防禦</td></tr>
+          <tr><td>鏡週刊</td><td>快訊</td><td>致歉、曝 AI 攻擊細節</td><td>標題稱有細節，內文未提供更多</td></tr>
+          <tr><td>今周刊</td><td>商業</td><td>驚傳遭駭，4.6 萬筆個資外流</td><td>防詐簡訊、以 AI 對抗 AI</td></tr>
+          <tr><td>Newtalk</td><td>趨勢</td><td>資安連環爆</td><td>近期資安問題頻傳</td></tr>
+          <tr><td>工商時報</td><td>盤勢</td><td>台股狂飆 1,811 點</td><td>未提電信股與這次事件</td></tr>
+          <tr><td>SecurityWeek（AFP）</td><td>國際（2024 年事件）</td><td>國防部：駭客竊取敏感資料</td><td>暗網兜售、政府文件</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>約 4.6 萬筆過去年度抽獎、贈獎資料疑遭未授權存取，欄位為姓名、身分證、電話。</li>
+        <li>密碼與付款資訊未涉及，核心電信服務未受影響。</li>
+        <li>公司致歉、委外鑑識、簡訊通知，並推出「以 AI 對抗 AI」。</li>
+      </ul></div>
+      <div class="card"><h4>報導差異與閱讀提醒</h4><ul class="plain small">
+        <li><b>標題比內文強：</b>「外流」「攻破」是標題用語，公司與內文說的是「疑似遭未授權存取」「尚無具體事證顯示外洩濫用」。</li>
+        <li><b>「攻擊細節」其實沒有：</b>鏡週刊標題稱曝光細節，但各家都沒有手法、路徑或攻擊者資訊。</li>
+        <li><b>別和 2024 年混淆：</b>部分國際搜尋結果是 2024 年 3 月暗網事件，與本次不同。</li>
+        <li><b>股價時間：</b>11/30 的股價都是公告前收盤，不代表市場對事件的反應。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>AI 防禦措施項目</td><td>5 項（中央社、ETtoday、自由）</td><td>3 項（今周刊）</td><td>今周刊省略組態檢視與滲透測試</td></tr>
+          <tr><td>發稿時間</td><td>17:31（ETtoday）</td><td>18:41（今周刊）</td><td>各媒體發稿時間，不是重訊送出時間</td></tr>
+          <tr><td>防禦方案用語</td><td>「全面導入」（ETtoday、自由）</td><td>「加速推動」（中央社）</td><td>轉述公司聲明的用詞不同</td></tr>
+          <tr><td>外洩程度</td><td>「外流」（今周刊標題）</td><td>「疑似遭未授權存取」（公司）</td><td>標題簡化，公司仍在鑑識</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方文件與公開報導，資料截至 2026 年 11 月 30 日。不同媒體的數字可能因時間點不同略有出入（見第 10 節）。</p>
+    </div>
+    <div class="src-group">官方資料</div>
+    <ol class="sources">
+      <li><a href="https://www.sec.gov/Archives/edgar/data/1132924/000119312526480818/cht_6k_20261130.htm" target="_blank" rel="noopener">SEC — 中華電信 6-K：部分個資疑似遭未授權存取聲明（11/30）</a></li>
+      <li><a href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener">Anthropic — 首個有紀錄的 AI 主導網路間諜行動（2025/11/13）</a></li>
+      <li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?Pcode=I0050021" target="_blank" rel="noopener">全國法規資料庫 — 個人資料保護法</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="4">
+      <li><a href="https://www.securityweek.com/hackers-stole-sensitive-data-from-taiwan-telecom-giant-ministry/" target="_blank" rel="noopener">SecurityWeek（AFP）— 國防部：駭客竊取中華電信敏感資料（2024/3/1）</a></li>
+      <li><a href="https://hk.on.cc/hk/bkn/cnt/news/20261128/bkn-20261128140456936-1128_00822_001.html" target="_blank" rel="noopener">東網 — 香港接連資料外洩，數字辦要求全面檢視（11/28）</a></li>
+    </ol>
+    <div class="src-group">台灣／中文媒體</div>
+    <ol class="sources" start="6">
+      <li><a href="https://news.cts.com.tw/cna/money/202611/202611303106933.html" target="_blank" rel="noopener">中央社（華視）— 中華電遇駭客 AI 攻擊，4.6 萬筆抽獎個資疑遭存取（11/30）</a></li>
+      <li><a href="https://www.ettoday.net/news/20261130/3281105.htm" target="_blank" rel="noopener">ETtoday — 中華電信突發重訊認 4.6 萬個資遭駭（11/30）</a></li>
+      <li><a href="https://ec.ltn.com.tw/article/breakingnews/5658633" target="_blank" rel="noopener">自由財經 — 中華電信被 AI 自動化駭客攻破（11/30）</a></li>
+      <li><a href="https://www.mnews.tw/story/mm-20261130edi029" target="_blank" rel="noopener">鏡週刊 — 中華電信突發重訊致歉（11/30）</a></li>
+      <li><a href="https://www.businesstoday.com.tw/article/category/183015/post/202611300052/" target="_blank" rel="noopener">今周刊 — 中華電信驚傳遭駭，祭以 AI 對抗 AI（11/30）</a></li>
+      <li><a href="https://newtalk.tw/news/view/2026-11-30/1074656" target="_blank" rel="noopener">新頭殼 — 資安連環爆，中華電信遭 AI 自動化攻擊（11/30）</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="12">
+      <li><a href="https://tw.stock.yahoo.com/quote/2412" target="_blank" rel="noopener">Yahoo 股市 — 中華電（2412）</a></li>
+      <li><a href="https://tw.stock.yahoo.com/quote/7765" target="_blank" rel="noopener">Yahoo 股市 — 中華資安（7765）</a></li>
+      <li><a href="https://www.ctee.com.tw/news/20261130701334-430201" target="_blank" rel="noopener">工商時報 — 盤後解析：台股狂飆 1,811 點（11/30）</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 11 月 30 日。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:"中華電 2412", s:"收 165.0 元", v:-0.30},
+    {l:"台灣大 3045", s:"收 124.5 元", v:0.81},
+    {l:"遠傳 4904", s:"收 105.0 元", v:0.96},
+    {l:"中華資安 7765", s:"收 308.0 元", v:5.66},
+    {l:"台積電 2330", s:"收 2,280 元", v:4.59},
+    {l:"加權指數", s:"收 41,119.55", v:4.61}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
