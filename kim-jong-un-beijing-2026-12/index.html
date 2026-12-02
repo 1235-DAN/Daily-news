@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>習金北京會</title>
+<meta name="description" content="2026 年 12 月 1 日金正恩國事訪問北京續報：歡迎儀式與會談經過、中朝讀稿對照、三個不會改變、無核化與協議缺席、北韓台灣措辭從原則改為政策、各國反應與市場。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#6b4bb8;
+  --accent-ink:#553a9a;
+  --accent-wash:rgba(107,75,184,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#121019;
+  --hero-ink:#f3f1f7;
+  --hero-ink-2:#a6a0b5;
+  --hero-accent:#b9a6ef;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f16;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f16;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">半島影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">國際政經解讀 · 中國與北韓 · 續報 · 資料截至 2026 年 12 月 2 日 12:00（台灣時間）</p>
+      <h1>習金北京會：習近平許下三個「不會改變」，金正恩稱中朝是「第一戰略事業」，台灣措辭從「原則」降為「政策」</h1>
+      <p class="lede">北韓領導人金正恩 12 月 1 日搭專列抵達北京，展開 1982 年以來北韓領導人首次的國事訪問。習近平在人民大會堂北大廳舉行歡迎儀式，天安門廣場鳴禮炮 21 響，兩人會談約兩小時，晚間舉行國宴。新華社讀稿中，習近平許下三個「不會改變」：傳統友好立場、支持金正恩領導的社會主義事業、維護雙方共同利益的決心；金正恩說要把發展朝中關係作為「對外關係的第一戰略事業」，並「堅定支持一個中國政策」，還稱讚中國在深圳主辦中俄美三國領導人會晤。朝中社則強調共同捍衛兩國「主權、安全與發展利益」。雙方讀稿都沒有提到無核化，也沒有簽署任何協議。值得注意的是，北韓這次對台灣的用詞是「一個中國政策」，比 6 月的「一個中國原則」和 2025 年的「反對台獨」都溫和。</p>
+    </div>
+    <div class="stmt" aria-label="會談">
+      <div class="k">12/1 習金會談</div>
+      <div class="range">≈2<small>小時</small></div>
+      <div class="was">人民大會堂 · 21 響禮炮 · 國宴</div>
+      <div class="stmt-row">
+        <div><div class="v">3 個</div><div class="l">「不會改變」</div></div>
+        <div><div class="v">0 份</div><div class="l">簽署協議</div></div>
+        <div><div class="v">0 次</div><div class="l">提及無核化</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>規格最高、內容最空：8 個重點</h2>
+      <p>懶人包：這是 11/30〈金正恩國事訪問中國〉的續報。第一天的儀式、會談、國宴都已完成，雙方強調友好與戰略合作，但沒有具體經濟協議、沒有無核化，北韓對台灣的表態反而變溫和。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>抵達北京。</b>專列 12/1 凌晨約 1 點經新鴨綠江大橋入境丹東，下午約 13:55 抵北京站，車隊駛往北韓大使館（不是釣魚台國賓館）。</div></li>
+      <li><div><b>最高規格。</b>16:30 人民大會堂北大廳歡迎儀式，習近平與彭麗媛迎接金正恩與李雪主，檢閱儀仗隊，天安門廣場鳴禮炮 21 響。</div></li>
+      <li><div><b>三個不會改變。</b>習近平：傳統友好立場、支持金正恩領導的社會主義事業、維護共同利益與良好戰略環境的決心「不會改變」。</div></li>
+      <li><div><b>第一戰略事業。</b>金正恩：把朝中關係打造成「最特殊、最鞏固和最真誠」的關係；朝中社用「戰略關係」形容。</div></li>
+      <li><div><b>經濟只有方向。</b>習近平提跨境基建、人員物資往來；金正恩提貿易、基建與觀光；沒有簽署協議。</div></li>
+      <li><div><b>無核化消失。</b>中朝雙方讀稿都未提無核化或「半島問題」，延續 2026 年整年的模式。</div></li>
+      <li><div><b>台灣措辭變溫和。</b>新華社：金正恩「堅定支持一個中國政策」；6 月是「一個中國原則」，2025 年 10 月還有「堅決反對台獨」；朝中社摘錄未見台灣字眼。</div></li>
+      <li><div><b>其他行程未明。</b>12/2～3 行程未公布；南韓國情院預估 12/3 返國；尚無其他城市訪問的報導。</div></li>
+    </ol>
+    <div class="note">延伸閱讀：<a href="../north-korea-china-2026-11/index.html">金正恩國事訪問中國（11/30 宣布）</a> · <a href="../apec-shenzhen-2026-11/index.html">深圳 APEC 與美中俄三方峰會</a></div>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼排場這麼大？中國要讓美國看見「北韓牌」</h2>
+      <p>第 1、2 點有讀稿與報導依據；第 3、4 點是分析人士與本報告的推論。</p>
+    </div>
+    <div class="note">比喻：國事訪問像一場「公開的結盟婚禮」——禮炮、儀仗、國宴都是給外人看的。真正的「嫁妝」（經濟援助）可能私下談，但公開的訊息是：北韓是中國的人，想談北韓問題要先來找中國。</div>
+    <div style="margin-top:12px">
+      <div class="reason"><div class="n">1</div><div><h3>2026 是「標誌性年份」</h3><p>習近平說 2026 年是中朝關係史上的標誌性年份：6 月訪平壤、《中朝友好合作互助條約》65 週年、這次國事訪問。</p></div><div class="ev"><span class="tag">65 週年</span><span class="tag">兩次峰會</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>以確定性應對不確定性</h3><p>習近平：「以中朝關係發展的確定性應對外部環境變化的不確定性」；朝中社加上共同捍衛「主權、安全與發展利益」。</p></div><div class="ev"><span class="tag">戰略</span><span class="tag">安全</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>G20 前的籌碼（推論）</h3><p>習近平 12/14～15 將在邁阿密 G20 與川普會面；前 CIA 分析師 Soo Kim：「時機不是巧合」，美國對北韓政策「越來越要經過中國」。</p></div><div class="ev"><span class="tag">G20</span><span class="tag">川習會</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>俄羅斯因素（推論）</h3><p>史汀生中心 Rachel Minyoung Lee：北韓與俄羅斯關係已進入「穩定期」，北韓兩邊都要；川金會短期內不太可能。</p></div><div class="ev"><span class="tag">俄羅斯</span><span class="tag">平衡</span></div></div>
+    </div>
+
+    <div class="sub-h">訪問經過</div>
+    <div class="legend"><span><i class="a"></i>官方行程</span><span><i class="g"></i>報導與預估</span><span><i></i>背景</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li><div class="date">11-30</div><div class="what">中聯部、朝中社宣布國事訪問；金正恩晚間搭專列離開平壤。</div></li>
+        <li class="geo"><div class="date">12-01 01:00</div><div class="what">專列經新鴨綠江大橋入境丹東。</div></li>
+        <li class="key"><div class="date">12-01 13:55</div><div class="what">抵北京站，前往北韓大使館。</div></li>
+        <li class="key"><div class="date">12-01 16:30</div><div class="what"><b>人民大會堂歡迎儀式</b>，鳴禮炮 21 響。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">12-01 下午</div><div class="what"><b>會談約兩小時</b>。</div></li>
+        <li class="key"><div class="date">12-01 晚間</div><div class="what">金色大廳國宴與文藝演出，蔡奇、王毅出席。</div></li>
+        <li><div class="date">12-02 06:48</div><div class="what">朝中社發布會談報導（韓國時間）。</div></li>
+        <li class="geo"><div class="date">12-02～03</div><div class="what">行程未公布；國情院預估 12/3 返國。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 peninsula -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對朝鮮半島的影響</div>
+      <h2>兩份讀稿對照：同一場會談，各自強調不同重點</h2>
+      <p>中方讀稿來自新華社與中國外交部；北方讀稿為朝中社韓文原文經韓國媒體轉引（全文未讀到）。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>議題</th><th>新華社（中方）</th><th>朝中社（北韓）</th></tr></thead>
+        <tbody>
+          <tr><td>2026 年</td><td>中朝關係史上的「標誌性年份」</td><td>「朝中關係發展史上最有意義的一年」</td></tr>
+          <tr><td>金正恩定位</td><td>「最堅定的戰略選擇和對外關係的第一戰略事業」；「最特殊、最鞏固和最真誠」</td><td>「國家對外政策的第一戰略任務」；「新時代最特殊、真誠、鞏固的<b>戰略</b>關係」</td></tr>
+          <tr><td>習近平支持</td><td>三個「不會改變」</td><td>堅定支持金正恩領導的社會主義事業</td></tr>
+          <tr><td>對外環境</td><td>「共同維護各自戰略利益和地區和平穩定」</td><td>「共同捍衛兩國<b>主權、安全</b>與發展利益」</td></tr>
+          <tr><td>經濟</td><td>跨境基建、人員物資往來；金正恩提貿易、基建、觀光</td><td>摘錄未見具體項目</td></tr>
+          <tr><td>黨際</td><td>「治國必先治黨、治黨務必從嚴」</td><td>「以社會主義為核心的朝中關係」</td></tr>
+          <tr class="hl"><td>台灣</td><td>金正恩「堅定支持一個中國政策」</td><td>摘錄未見</td></tr>
+          <tr><td>美俄</td><td>金正恩稱讚中國在深圳主辦中俄美三國領導人會晤</td><td>未提</td></tr>
+          <tr><td>核問題</td><td>未提</td><td>未提</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>隨行人員（官方媒體）</h3><ul class="plain">
+        <li>朝中社點名：趙甬元、崔善姬；照片可見李雪主、李日煥、金成男。</li>
+        <li>金與正：央視畫面可見，南韓統一部確認出席，朝中社名單未列。</li>
+        <li>金主愛：官方影像未見，是否同行不明。</li>
+      </ul></div>
+      <div class="card"><h3>南韓反應</h3><ul class="plain">
+        <li><b>統一部：</b>缺乏議程資訊，將持續觀察；支持北韓與美國對話。</li>
+        <li><b>總統府：</b>與中國保持密切溝通。</li>
+        <li><b>分析：</b>約翰霍普金斯南京中心德魯里認為南韓被邊緣化，中國角色更核心。</li>
+      </ul></div>
+    </div>
+    <div class="note warn">朝中社全文未能讀到，「朝中社未提台灣」只代表韓國媒體轉引的摘錄中沒有，尚待確認。21 響禮炮見於聯合報與新華社文字，CBS、中央日報未提。</div>
+  </div>
+</section>
+
+<!-- 04 stocks -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>市場照漲不誤：韓股看出口、台股看半導體</h2>
+      <p>12/1 沒有媒體把股市漲跌歸因於習金會。下圖為 12/1 收盤漲跌。紅漲綠跌依台灣慣例。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/1 單日漲跌幅</p>
+        <p class="chart-sub">%；收盤價</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>韓股：</b>KOSPI 收 5,284.58 點、+1.21%，連四漲；主因 11 月出口創新高（逾 1,216 億美元、半導體占 51.8%）與外資買超約 9,277 億韓元。</li>
+          <li><b>韓元：</b>小幅升值，首爾收盤 1,326.1 韓元兌 1 美元。</li>
+          <li><b>國防股：</b>LIG Nex1 +4.00%、韓華航太 +1.47%、現代 Rotem +1.20%，無報導連結到習金會。</li>
+          <li><b>台股：</b>收 41,540.04 點、+1.02%，連四漲；台積電平盤。12/2 盤中韓股續漲約 2.5%。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關標的一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>12/1 收盤</th><th>12/1</th><th>當日主因</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td class="num">KOSPI</td><td><b>韓國綜合指數</b></td><td>韓股</td><td class="num">5,284.58</td><td class="num up">+1.21%</td><td>出口創新高</td></tr>
+          <tr><td class="num">KRW</td><td><b>韓元兌美元</b></td><td>匯市</td><td class="num">1,326.1</td><td class="num up">小幅升值</td><td>外資買超</td></tr>
+          <tr><td class="num">012450</td><td><b>韓華航太</b></td><td>韓股</td><td class="num">689,000</td><td class="num up">+1.47%</td><td>未查到</td></tr>
+          <tr><td class="num">079550</td><td><b>LIG Nex1</b></td><td>韓股</td><td class="num">455,000</td><td class="num up">+4.00%</td><td>未查到</td></tr>
+          <tr><td class="num">064350</td><td><b>現代 Rotem</b></td><td>韓股</td><td class="num">67,500</td><td class="num up">+1.20%</td><td>未查到</td></tr>
+          <tr><td class="num">^TWII</td><td><b>加權指數</b></td><td>台股</td><td class="num">41,540.04</td><td class="num up">+1.02%</td><td>半導體</td></tr>
+          <tr><td class="num">2330</td><td><b>台積電</b></td><td>台股</td><td class="num">2,280</td><td class="num">0.00%</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">來源：Yahoo Finance、韓國時報、Newtalk。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<!-- 05 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>美國沉默、俄日未表態，川金會的鑰匙在習近平手上</h2>
+      <p>截至查證時，美國、日本、俄羅斯都未發表官方評論。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>美國</h3><ul class="plain small">
+        <li>白宮與國務院未表態。川普先前說見金正恩「要看習主席」；復旦大學吳心伯認為習近平帶著川普的訊息。</li>
+      </ul></article>
+      <article class="card"><h3>核問題</h3><ul class="plain small">
+        <li>CBS 引述專家：金正恩自稱北韓是「負責任的核國家」；中方讀稿不提無核化，被解讀為默認或淡化。</li>
+      </ul></article>
+      <article class="card"><h3>國際制裁</h3><ul class="plain small">
+        <li>分析人士預期中國可能恢復赴北韓觀光、接收北韓勞工，或提供糧食、肥料援助，均未證實，也可能牴觸聯合國制裁。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>以下依目前報導整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 經濟續談</div><h3>觀光、勞工、援助</h3><ul class="plain small">
+        <li>部會層級後續落實，中國觀光團恢復、邊境貿易擴大。</li>
+      </ul><p class="trig">觸發條件：12/2～3 參訪經濟設施、後續協議。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · G20 傳話</div><h3>中國牽線美朝</h3><ul class="plain small">
+        <li>習近平在 G20 向川普轉達北韓條件，2027 年出現美朝接觸。</li>
+      </ul><p class="trig">觸發條件：12/14～15 川習會談北韓。</p></article>
+      <article class="card"><div class="prob">劇本 C · 戰略同盟化</div><h3>安全合作升級</h3><ul class="plain small">
+        <li>「主權、安全」措辭落實為軍事交流，東北亞陣營對立加深。</li>
+      </ul><p class="trig">觸發條件：軍方高層互訪。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>12/2～3</b>：金正恩是否參訪工廠或其他城市、會見李強等人。</li>
+      <li><b>朝中社全文</b>：是否提到台灣。</li>
+      <li><b>台灣外交部</b>：例行記者會是否回應。</li>
+      <li><b>12/14～15</b>：邁阿密 G20 川習會。</li>
+      <li><b>12 月下旬</b>：北韓勞動黨全會。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 07 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>對產業影響有限，邊境經濟可能先動</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。標註「推論」的是本報告的分析。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>中國東北邊貿</h3><span class="tag good">受惠</span></div><p>跨境基建、人員物資往來（讀稿方向）。</p><div class="data">新鴨綠江大橋已通車</div></article>
+      <article class="card"><div class="top"><h3>觀光</h3><span class="tag good">可能受惠</span></div><p>金正恩點名觀光合作。</p><div class="data">北京—平壤航班已復航</div></article>
+      <article class="card"><div class="top"><h3>韓國國防</h3><span class="tag">觀察</span></div><p>中朝安全措辭升溫（推論）。</p><div class="data">LIG Nex1 12/1 +4.00%</div></article>
+      <article class="card"><div class="top"><h3>韓國出口</h3><span class="tag good">不受影響</span></div><p>半導體出口創新高主導股市。</p><div class="data">11 月出口逾 1,216 億美元</div></article>
+      <article class="card"><div class="top"><h3>紡織加工</h3><span class="tag">留意</span></div><p>北韓勞工赴中國可能增加（分析）。</p><div class="data">未證實</div></article>
+      <article class="card"><div class="top"><h3>台灣科技業</h3><span class="tag good">影響小</span></div><p>無直接連結。</p><div class="data">台積電 12/1 平盤</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>北韓對台灣的用詞變了：從「原則」退到「政策」，沒有「反對台獨」</h2>
+      <p>這是本次會談對台灣最值得注意的細節，但台灣與韓國媒體都還沒特別指出。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>時間</th><th>場合</th><th>北韓對台灣的表態</th></tr></thead>
+        <tbody>
+          <tr><td>2025-10</td><td>會見李強</td><td>「堅定支持一個中國<b>原則</b>，堅決反對『台獨』分裂行徑」</td></tr>
+          <tr><td>2026-04</td><td>會見王毅</td><td>支持中國在台灣等核心問題上的立場</td></tr>
+          <tr><td>2026-06</td><td>習近平訪平壤</td><td>「將始終不渝地堅持一個中國<b>原則</b>」</td></tr>
+          <tr class="hl"><td>2026-12-01</td><td>北京國事訪問</td><td>「堅定支持一個中國<b>政策</b>」（新華社）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>先例：</b>台灣外交部 6/9 曾嚴厲譴責北韓「扈從中國」，強調「中華民國台灣是主權獨立的民主國家，與中華人民共和國互不隸屬」。</li>
+        <li><b>這次：</b>截至 12/2 中午，未見外交部、陸委會回應。</li>
+        <li><b>台媒報導：</b>ETtoday、台視以「支持一中政策」「三個不會改變」為標題；自由時報、中央社聚焦川普與北韓牌。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>用詞意義：</b>「政策」比「原則」溫和，可能只是新華社摘要用語，也可能反映北韓不想在川金會前過度表態；需看朝中社全文。</li>
+        <li><b>威權合流：</b>中朝「主權、安全」合作升級，加上中俄朝互動，東亞安全環境對台灣的壓力不減。</li>
+        <li><b>G20 交易：</b>若北韓議題成為美中交換籌碼，台灣議題可能被一併討論。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 media comparison -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>中國寫儀式、北韓寫意識形態、西方寫核武、台灣寫一中</h2>
+      <p>中朝官媒各自強調不同重點；國際媒體從核武與川普切入；台灣媒體標題聚焦一中表態。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>關鍵內容</th><th>需要注意</th></tr></thead>
+        <tbody>
+          <tr><td>新華社／中國外交部</td><td>儀式與友好</td><td>三個不會改變、一中政策、深圳會晤</td><td>不提核</td></tr>
+          <tr><td>朝中社</td><td>意識形態</td><td>社會主義國家、主權安全</td><td>不提台灣、美國</td></tr>
+          <tr><td>中央社</td><td>法新社綜合</td><td>地位勝利、川習會前</td><td>—</td></tr>
+          <tr><td>聯合報</td><td>儀式細節</td><td>21 響禮炮、金與正</td><td>—</td></tr>
+          <tr><td>自由時報</td><td>美聯社</td><td>兩小時會談、對川普的槓桿</td><td>未提台灣</td></tr>
+          <tr><td>ETtoday、台視</td><td>一中</td><td>支持一中政策、三個不會改變</td><td>—</td></tr>
+          <tr><td>CBS、路透</td><td>核武</td><td>北韓鞏固核國地位、川普被晾</td><td>—</td></tr>
+          <tr><td>中央日報、韓國經濟</td><td>隨行與讀稿</td><td>友誼升級為戰略、無核化缺席</td><td>—</td></tr>
+          <tr><td>半島電視台</td><td>俄羅斯</td><td>朝俄關係進入穩定期</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>12/1 抵北京、歡迎儀式、會談、國宴。</li>
+        <li>習近平強調支持金正恩。</li>
+        <li>沒有提到無核化。</li>
+        <li>沒有簽署協議。</li>
+      </ul></div>
+      <div class="card"><h4>閱讀提醒</h4><ul class="plain small">
+        <li><b>「第三次國事訪問」：</b>星島說法有誤，是首次國事訪問、第 7 次訪中。</li>
+        <li><b>一中用詞：</b>以新華社原文為準，朝中社全文待查。</li>
+        <li><b>援助、勞工：</b>僅是分析預期。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">說法不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>台灣措辭</td><td>一中政策（新華社）</td><td>未見（朝中社摘錄）</td><td>各自報導重點</td></tr>
+          <tr><td>關係定位</td><td>戰略利益、地區和平</td><td>主權、安全的戰略關係</td><td>北韓措辭較強</td></tr>
+          <tr><td>訪中次數</td><td>第 7 次、首次國事訪問</td><td>一年多第三次國事訪問（星島）</td><td>星島有誤</td></tr>
+          <tr><td>禮炮</td><td>21 響（聯合報、新華社）</td><td>未提（CBS、中央日報）</td><td>報導詳略</td></tr>
+          <tr><td>外交部發言人</td><td>郭嘉昆（台媒）</td><td>毛寧（CBS）</td><td>報導不一</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方讀稿、報導與市場資料，資料截至 2026 年 12 月 2 日 12:00（台灣時間）。朝中社全文未能讀取，以韓國媒體轉引為準。</p>
+    </div>
+    <div class="src-group">官方與官媒</div>
+    <ol class="sources">
+      <li><a href="https://www.mfa.gov.cn/zyxw/202612/t20261201_12070971.shtml" target="_blank" rel="noopener">中國外交部 — 習近平同金正恩會談（12/1）</a></li>
+      <li><a href="https://politics.gmw.cn/2026-12/01/content_39134427.htm" target="_blank" rel="noopener">光明網 — 新華社會談全文（12/1）</a></li>
+      <li><a href="https://korean.cri.cn/2026/12/01/ARTI1796132755974661" target="_blank" rel="noopener">中國國際廣播電台韓語 — 會談報導</a></li>
+      <li><a href="https://www.hankyung.com/article/2026120232067" target="_blank" rel="noopener">韓國經濟 — 朝中社讀稿（12/2）</a></li>
+      <li><a href="https://biz.heraldcorp.com/article/10955990" target="_blank" rel="noopener">先驅經濟 — 朝中社讀稿（12/2）</a></li>
+    </ol>
+    <div class="src-group">台灣媒體</div>
+    <ol class="sources" start="6">
+      <li><a href="https://www.cna.com.tw/news/acn/202612010305.aspx" target="_blank" rel="noopener">中央社 — 習金會（12/1）</a></li>
+      <li><a href="https://udn.com/news/story/6809/9914204" target="_blank" rel="noopener">聯合報 — 歡迎儀式與禮炮（12/1）</a></li>
+      <li><a href="https://news.ltn.com.tw/news/world/paper/1780726" target="_blank" rel="noopener">自由時報 — 習近平力挺金正恩（12/2）</a></li>
+      <li><a href="https://www.chinatimes.com/realtimenews/20261201003683-260408" target="_blank" rel="noopener">中時 — 專列與隨行名單（12/1）</a></li>
+      <li><a href="https://www.ettoday.net/news/20261201/3281765.htm" target="_blank" rel="noopener">ETtoday — 支持一中政策（12/1）</a></li>
+      <li><a href="https://news.ttv.com.tw/news/11512010003700W" target="_blank" rel="noopener">台視 — 三個不會改變（12/1）</a></li>
+      <li><a href="https://www.ettoday.net/news/20260609/3180278.htm" target="_blank" rel="noopener">ETtoday — 外交部 6 月譴責（6/9）</a></li>
+      <li><a href="https://udn.com/news/story/7331/9061555" target="_blank" rel="noopener">聯合報 — 2025 年 10 月金正恩見李強</a></li>
+      <li><a href="https://newtalk.tw/news/view/2026-12-01/1074815" target="_blank" rel="noopener">Newtalk — 12/1 台股</a></li>
+    </ol>
+    <div class="src-group">國際與韓國媒體</div>
+    <ol class="sources" start="15">
+      <li><a href="https://www.cbsnews.com/news/china-kim-jong-un-state-visit-xi-jinping-north-korea-nuclear-power-status/" target="_blank" rel="noopener">CBS — 北韓核國地位（12/1）</a></li>
+      <li><a href="https://www.manilatimes.net/2026/12/02/world/xi-tells-north-koreas-kim-he-has-chinas-steadfast-support/2481550" target="_blank" rel="noopener">路透 — 習近平堅定支持（12/2）</a></li>
+      <li><a href="https://kfgo.com/2026/12/01/kim-tells-chinas-xi-north-koreas-primary-strategic-task-is-boosting-their-ties-kcna-says/" target="_blank" rel="noopener">路透 — 朝中社：第一戰略任務（12/1）</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit" target="_blank" rel="noopener">半島電視台 — 首次國事訪問（12/1）</a></li>
+      <li><a href="https://www.abc.net.au/news/2026-12-01/kim-jong-un-visits-china-for-first-state-visit/107449288" target="_blank" rel="noopener">ABC 澳洲 — 會談約兩小時（12/1）</a></li>
+      <li><a href="https://www.koreajoongangdaily.com/korea/kim-jongun-meets-xi-jinping-in-beijing-on-north-koreas-first-state-visit-in-44-years/12999949" target="_blank" rel="noopener">中央日報 — 44 年來首次國事訪問（12/1）</a></li>
+      <li><a href="https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261201/whos-on-kim-jong-uns-train-entourage-offers-clues-for-his-1st-state-visit-to-beijing" target="_blank" rel="noopener">韓國時報 — 隨行人員（12/1）</a></li>
+      <li><a href="https://www.koreatimes.co.kr/economy/20261201/kospi-extends-4-day-winning-streak-as-strong-chip-exports-lift-investor-sentiment" target="_blank" rel="noopener">韓國時報 — KOSPI 連四漲（12/1）</a></li>
+      <li><a href="https://www.singtaousa.com/2026/12/01/news/china/kim-jong-un-china-visit-talks/" target="_blank" rel="noopener">星島 — 南韓反應（12/1）</a></li>
+      <li><a href="https://www.newspim.com/news/view/20261202000018" target="_blank" rel="noopener">Newspim — 勞動新聞隨行名單（12/2）</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀，為〈金正恩國事訪問中國〉續報；訪問仍在進行，標示「推論」的內容為分析判斷。股價僅作市場背景說明，內容不構成任何投資建議。資料截至 2026 年 12 月 2 日 12:00（台灣時間）。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'KOSPI', s:'5,284.58', v:1.21},
+    {l:'韓元兌美元', s:'1,323.98（升值）', v:0.56},
+    {l:'韓華航太', s:'012450 · 689,000', v:1.47},
+    {l:'LIG Nex1', s:'079550 · 455,000', v:4.00},
+    {l:'現代 Rotem', s:'064350 · 67,500', v:1.20},
+    {l:'加權指數', s:'41,540.04', v:1.02},
+    {l:'台積電', s:'2330 · 2,280', v:0.00}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
