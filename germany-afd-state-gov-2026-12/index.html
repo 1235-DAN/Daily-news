@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>德國 AfD 首度執政一州解讀</title>
+<meta name="description" content="德國薩克森－安哈特邦 12 月 8 日選出 AfD 邦總理：投票經過、防火牆破功、禁黨程序、市場反應與台積電德國廠的意涵。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#6b4bb8;
+  --accent-ink:#553a9a;
+  --accent-wash:rgba(107,75,184,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#121019;
+  --hero-ink:#f3f1f7;
+  --hero-ink-2:#a6a0b5;
+  --hero-accent:#b9a6ef;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f16;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f16;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">歐洲政局 · 德國 · 資料截至 2026 年 12 月 15 日</p>
+      <h1>極右翼另類選擇黨首度執政一州：薩克森－安哈特選出 AfD 州長，「防火牆」倒了</h1>
+      <p class="lede">德國東部薩克森－安哈特邦議會 12 月 8 日以秘密投票、第二輪 44 票選出另類選擇黨（AfD）的西格蒙德（Ulrich Siegmund）為邦總理，這是二戰後德國第一個由極右翼領導的州政府。AfD 只有 39 席，至少 5 名他黨議員跨黨投票，主流政黨「不與 AfD 合作」的防火牆因此破功。12 月 18 日聯邦參議院將表決是否成立小組研議 AfD 違憲禁黨。</p>
+    </div>
+    <div class="stmt" aria-label="第二輪得票">
+      <div class="k">第二輪得票（共 83 席，過半 42）</div>
+      <div class="range">44 票<small>AfD 只有 39 席</small></div>
+      <div class="was">第一輪 41 票差 1 票 · 12/8 馬德堡邦議會</div>
+      <div class="stmt-row">
+        <div><div class="v">5+</div><div class="l">他黨議員跨黨支持</div></div>
+        <div><div class="v">43.8%</div><div class="l">AfD 9 月得票率</div></div>
+        <div><div class="v">8 人</div><div class="l">內閣閣員（全為男性）</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>AfD 首度執政的 8 個重點</h2>
+      <p>一句話：被德國情報機關列為「確定極右翼」的政黨，靠秘密投票拿下一州政權，德國政壇的禁忌被打破。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>二戰後第一個極右翼州政府。</b>12/8 薩克森－安哈特邦議會選出 36 歲的 AfD 政治人物西格蒙德為邦總理，當天宣誓，8 名閣員當天下午就職。</div></li>
+      <li><div><b>第二輪 44 票當選。</b>第一輪 41 票差 1 票未過半；第二輪 44 票，對手基民盟（CDU）候選人 25 票、左翼黨 9 票、5 票棄權。</div></li>
+      <li><div><b>至少 5 名他黨議員跨黨支持。</b>AfD 只有 39 席，代表至少 5 人倒戈；秘密投票無法得知是誰。BSW（瓦根克內希特聯盟）事前說要棄權，總理梅爾茨說「沒有證據」顯示是基民盟議員。</div></li>
+      <li><div><b>沒有聯合政府，也沒有少數政府協議。</b>AfD 等於以 39／83 席單獨執政，預算與法案都要逐案找票。</div></li>
+      <li><div><b>主流政黨強烈反彈。</b>梅爾茨稱這是「我國的深刻轉折」；總統史坦麥爾發公開信強調「基本法適用於所有邦」；基民盟啟動開除出任財政次長的前黨員莫林。</div></li>
+      <li><div><b>禁黨程序可能加速。</b>聯邦憲法保衛局 2025 年 5 月已把 AfD 全黨列為「確定極右翼」；10 個邦支持 12/18 在聯邦參議院成立工作小組，蒐證到約 2027 年 11 月。</div></li>
+      <li><div><b>市場幾乎沒反應。</b>12/8 德國 DAX 指數 −0.16%，dpa-AFX 當天盤中報導完全沒提到 AfD；該邦經濟規模小，選舉結果 9 月就已可預期。</div></li>
+      <li><div><b>台灣：台積電德勒斯登廠在隔壁的薩克森邦。</b>薩克森仍由基民盟執政，政策面不受直接影響，但東德極右勢力壯大可能影響外籍工程師的意願（推論）。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼 AfD 能在東德拿下政權？4 個原因</h2>
+      <p>原因 1、2 來自選舉數據與民調；原因 3、4 來自學者與媒體分析。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>9 月大選拿下 43.8%</h3><p>9/6 邦議會選舉 AfD 得票 43.8%、39 席，第二名基民盟只有 17.2%；投票率 77.8% 是 1990 年以來最高，顯示選民動員強烈。</p></div><div class="ev"><span class="tag">AfD 43.8%</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>聯邦政府不受歡迎</h3><p>EUobserver 指出梅爾茨聯邦政府施政不得人心，AfD 全國民調領先基民盟；西格蒙德騎東德老牌機車 Simson 跑造勢的親民形象也加分。</p></div><div class="ev"><span class="tag">全國民調領先</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>主流政黨向右靠</h3><p>曼海姆大學學者分析，基民盟採納類似 AfD 的移民立場，反而讓極端右翼主張「正常化」。</p></div><div class="ev"><span class="tag">立場正常化</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>秘密投票讓「防火牆」失效</h3><p>主流政黨承諾不與 AfD 合作，但秘密投票讓個別議員可以不具名支持；學者艾希霍恩說這個「斷裂」將持續迴盪。</p></div><div class="ev"><span class="tag">至少 5 票倒戈</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>選舉與組閣</span><span><i class="g"></i>反彈與禁黨</span><span><i></i>其他</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="geo"><div class="date">2023</div><div class="what">薩克森－安哈特邦憲法保衛局把 AfD 該邦黨部列為「確定極右翼」。</div></li>
+        <li class="geo"><div class="date">2025-05-02</div><div class="what">聯邦憲法保衛局把 AfD 全黨列為「確定極右翼」，AfD 提告。</div></li>
+        <li><div class="date">2025-07</div><div class="what">英特爾取消馬德堡晶圓廠計畫（原補助近 100 億歐元）。</div></li>
+        <li><div class="date">2026-09-06</div><div class="what"><b>邦議會選舉 AfD 43.8%</b>、39 席，差 3 席過半。</div></li>
+        <li><div class="date">2026-10-06</div><div class="what">德國工業聯合會（BDI）警告 AfD 政府將嚇跑投資。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-12-08</div><div class="what"><b>西格蒙德第二輪 44 票當選邦總理</b>，內閣就職；約 2,000 人抗議。</div></li>
+        <li class="geo"><div class="date">2026-12-09</div><div class="what">梅爾茨在聯邦議院呼籲「防衛型民主」，多邦表態研議禁黨。</div></li>
+        <li class="geo"><div class="date">2026-12-11</div><div class="what">基民盟凍結莫林黨員權利，開除程序交黨內法庭。</div></li>
+        <li class="geo key"><div class="date">2026-12-18</div><div class="what"><b>聯邦參議院表決禁黨蒐證工作小組</b>。</div></li>
+        <li class="geo"><div class="date">2027-11 前後</div><div class="what">工作小組預定提出報告，之後才可能向憲法法院聲請禁黨。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對發生地與相關國家的影響</div>
+      <h2>新政府的第一批政策：退出公共廣電協定、收緊庇護</h2>
+      <p>影響集中在薩克森－安哈特邦的治理、德國聯邦政局，以及歐盟、以色列與企業的觀感。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">邦議會席次</div><div class="v">83 席</div><div class="d">AfD 39、CDU 15、SPD／綠黨／左翼各 8、BSW 5</div></div>
+      <div class="tile"><div class="l">對手得票</div><div class="v">25 票</div><div class="d">CDU 候選人（SPD、綠黨支持）</div></div>
+      <div class="tile"><div class="l">抗議人數</div><div class="v">約 2,000</div><div class="d">警方估計，大教堂廣場</div></div>
+      <div class="tile"><div class="l">歐盟基金</div><div class="v">€29.5 億</div><div class="d">2021–27 年分配給該邦</div></div>
+      <div class="tile"><div class="l">支持禁黨小組的邦</div><div class="v">10 個</div><div class="d">共 16 邦</div></div>
+      <div class="tile"><div class="l">邦總理年齡</div><div class="v">36 歲</div><div class="d">西格蒙德</div></div>
+      <div class="tile"><div class="l">9 月投票率</div><div class="v">77.8%</div><div class="d">1990 年以來最高</div></div>
+      <div class="tile"><div class="l">前英特爾廠址</div><div class="v">約 450 公頃</div><div class="d">2025 年計畫取消後閒置</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>薩克森－安哈特與德國</h3><ul class="plain">
+        <li>AfD 黨魁魏德爾說第一項措施是退出公共廣電協定；也要求庇護申請者工作、不再安置於私人公寓。</li>
+        <li>新任內政部長可能撤回邦憲法保衛局對 AfD 的極右翼認定，等於由被監控的政黨掌管監控機關。</li>
+        <li>dpa 報導，部分新閣員被指過去與極右翼團體有關聯。</li>
+        <li>基民盟內部對禁黨意見分歧：北威州長武斯特主張開放研議，黑森州長萊因認為「沒有幫助」，基社盟與聯邦內政部長也持保留。</li>
+      </ul></div>
+      <div class="card"><h3>歐盟、以色列與企業</h3><ul class="plain">
+        <li>歐盟執委會 10 月表示目前不考慮凍結該邦歐盟資金，只有違反與預算相關的法治原則時才適用。</li>
+        <li>以色列政府不與 AfD 往來；歐洲猶太人大會表示「深感憂慮」。</li>
+        <li>BDI 總裁格納說「AfD 不是經濟黨」；選後當地商會表示「不給信任預支，但願意對話」。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>市場幾乎無感：一個小邦的政權更替撼動不了 DAX</h2>
+      <p>12/8 德股小跌、歐元反而上漲；之後台股、台積電、英特爾下跌是 AI 與科技股賣壓，找不到任何來源把它們連結到 AfD。紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/8（投票當天）漲跌幅</p>
+        <p class="chart-sub">收盤漲跌（%），基準 12/7 收盤</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>德股：</b>dpa-AFX 12/8 盤中報導提到的因素是等待聯準會決策、博通財報與 AI 資本支出疑慮、蒂森克虜伯（−10.4%）與 Dürr（−13.5%）下修財測，完全沒提 AfD。</li>
+          <li><b>為什麼沒反應：</b>該邦經濟規模小、邦政府沒有財政與貨幣主權、9 月選後結果已可預期，而且沒有 DAX 成分股總部設在當地。</li>
+          <li><b>歐元：</b>12/8 歐元兌美元 +0.45%，之後下跌與聯準會升息、美元走強有關。</li>
+          <li><b>台股：</b>12/8 加權指數 +0.23%；12/11 起重挫與 AI、半導體有關。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>收盤（12/8）</th><th>漲跌幅</th><th>期間走勢</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">^GDAXI</td><td><b>德國 DAX</b></td><td>德股</td><td class="num">25,758.99</td><td class="num down">−0.16%</td><td class="period">至 12/15 −1.99%</td><td>等待聯準會、AI 疑慮、個股財測下修</td></tr>
+          <tr><td class="num">^MDAXI</td><td><b>德國 MDAX</b></td><td>德股</td><td class="num">30,131.96</td><td class="num down">−0.86%</td><td class="period">至 12/15 −0.30%</td><td>中型股受個股財測拖累</td></tr>
+          <tr><td class="num">^STOXX50E</td><td><b>歐洲斯托克 50</b></td><td>歐股</td><td class="num">6,173.87</td><td class="num down">−0.23%</td><td class="period">至 12/15 −2.24%</td><td>大盤走勢</td></tr>
+          <tr><td class="num">EURUSD</td><td><b>歐元兌美元</b></td><td>匯市</td><td class="num">1.0871</td><td class="num up">+0.45%</td><td class="period">至 12/15 −0.80%</td><td>之後隨聯準會升息走弱</td></tr>
+          <tr><td class="num">SIE.DE</td><td><b>西門子</b></td><td>德股</td><td class="num">€264.95</td><td class="num down">−0.04%</td><td class="period">至 12/15 −3.28%</td><td>未見與 AfD 相關消息</td></tr>
+          <tr><td class="num">ENR.DE</td><td><b>西門子能源</b></td><td>德股</td><td class="num">€126.48</td><td class="num down">−0.09%</td><td class="period">至 12/15 −2.37%</td><td>曾於 9 月警告 AfD 風險，股價未反應</td></tr>
+          <tr><td class="num">INTC</td><td><b>英特爾</b></td><td>美股</td><td class="num">55.35 美元</td><td class="num down">−0.52%</td><td class="period">至 12/14 −6.79%</td><td>馬德堡廠 2025 年已取消，下跌與科技股賣壓有關</td></tr>
+          <tr><td class="num">2330</td><td><b>台積電</b></td><td>台股</td><td class="num">2,130</td><td class="num down">−0.47%</td><td class="period">至 12/15 −6.54%</td><td>AI 與半導體情緒，與 AfD 無關</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">收盤價為 2026/12/8（當地交易日），基準為 12/7；期間走勢至 12/15（歐股為擷取時價格）；來源：Yahoo 財經、德意志交易所／dpa-AFX。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<!-- 05 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>歐洲最大經濟體的政治禁忌鬆動，影響投資、歐盟與極右翼版圖</h2>
+      <p>影響透過投資環境、歐盟法治機制與歐洲極右翼勢力三條路徑擴散。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>投資與人才</h3><ul class="plain small">
+        <li>BDI 警告外籍技術人員可能不覺得受歡迎 → 企業對該邦大型工業用地卻步。</li>
+        <li>哈勒經濟研究所（IWH）認為國際大企業不太可能在 AfD 政府下設點。</li>
+        <li>當地商會則希望務實合作，看法分歧。</li>
+      </ul></article>
+      <article class="card"><h3>歐盟法治機制</h3><ul class="plain small">
+        <li>若出現違反法治且涉及預算的情況，可能啟動條件機制，影響 29.5 億歐元歐盟基金。</li>
+        <li>綠黨歐洲議員主張違反歐盟價值就扣款，但執委會目前沒有計畫。</li>
+      </ul></article>
+      <article class="card"><h3>歐洲極右翼版圖</h3><ul class="plain small">
+        <li>德國「防火牆」破功，可能鼓舞其他東德邦與歐洲極右政黨。</li>
+        <li>右派媒體把它描述為「主權派里程碑」，主流媒體則強調戰後禁忌被打破。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>以下依《柏林日報》、Volksstimme 情境分析、IWH、BDI 與猶太大眾報／dpa 報導整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>不穩定的逐案找票政府</h3><ul class="plain small">
+        <li>39 席的 AfD 政府每項預算、法案都要向 BSW 或他黨議員拉票。</li>
+        <li>若重要法案屢次失敗，可能走向提前改選。</li>
+      </ul><p class="trig">觸發條件：2027 年邦預算能否通過。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 惡化</div><h3>聯邦與邦正面衝突、禁黨程序啟動</h3><ul class="plain small">
+        <li>12/18 聯邦參議院成立蒐證小組，2027 年 11 月前後提出報告；魏德爾預期 2027 年會有禁黨聲請。</li>
+        <li>參考新納粹 NPD 案，憲法法院程序約需 3 年。</li>
+      </ul><p class="trig">觸發條件：AfD 政府撤回極右翼認定、退出廣電協定等引發憲政爭議。</p></article>
+      <article class="card"><div class="prob">劇本 C · 緩和</div><h3>務實治理、經濟界保持對話</h3><ul class="plain small">
+        <li>商會希望務實、穩定、可預期；若新政府避開極端政策，投資衝擊有限。</li>
+      </ul><p class="trig">觸發條件：新政府優先處理經濟議題、不與聯邦正面衝突。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>12/18 聯邦參議院</b>：是否通過禁黨蒐證工作小組。</li>
+      <li><b>邦內政部的第一個動作</b>：是否撤回對 AfD 的極右翼認定。</li>
+      <li><b>2027 年邦預算</b>：能否找到足夠票數。</li>
+      <li><b>基民盟黨內法庭</b>：莫林開除案的結果。</li>
+      <li><b>其他東德邦</b>：AfD 是否在梅克倫堡－前波美拉尼亞等邦複製模式。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 07 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>誰受傷、誰受惠</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。標註「推論」的是本報告的分析。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>東德招商與工業區</h3><span class="tag bad">利空</span></div><p>BDI、IWH 都警告外資與人才卻步，大型工業用地更難招商。</p><div class="data">前英特爾廠址約 450 公頃</div></article>
+      <article class="card"><div class="top"><h3>需要外籍勞工的產業</h3><span class="tag bad">利空</span></div><p>當地商會曾估計若移民收緊，7–8 年內可能少掉約 10 萬名勞工（單一來源，未證實）。</p><div class="data">照護、製造、物流</div></article>
+      <article class="card"><div class="top"><h3>公共廣電</h3><span class="tag bad">利空</span></div><p>AfD 首要政策是退出公共廣電協定，影響德國中部廣播公司（MDR）的經費與運作。</p><div class="data">魏德爾點名的第一項措施</div></article>
+      <article class="card"><div class="top"><h3>半導體（薩克森）</h3><span class="tag">需留意</span></div><p>台積電德勒斯登廠在隔壁薩克森邦，政策不受直接影響，但東德整體形象可能影響招募（推論）。</p><div class="data">德勒斯登預期 2030 年前增加 1.5–2 萬名勞工</div></article>
+      <article class="card"><div class="top"><h3>能源業</h3><span class="tag">好壞參半</span></div><p>BSW 願在俄羅斯與能源議題合作，未來邦能源政策可能較親化石能源（推論）。</p><div class="data">西門子能源 12/8 −0.09%</div></article>
+      <article class="card"><div class="top"><h3>德國大型企業</h3><span class="tag">影響有限</span></div><p>總部多在西德，營收全球化，股價沒有反應。</p><div class="data">DAX 12/8 −0.16%</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>台灣最該關心的是台積電德國廠的人才環境，以及 AfD 的親中路線</h2>
+      <p>台灣在德國最大的投資是台積電德勒斯登廠；AfD 整體立場偏向中國，但也有議員訪台。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>台積電德勒斯登廠（ESMC）：</b>位在薩克森邦而非薩克森－安哈特；9/14 上樑，來自 106 國約 2,000 名工人參與，預計 2027 下半年進機，約 600 名台積電工程師與眷屬 2027 年赴德。</li>
+        <li><b>薩克森邦政府：</b>仍由基民盟的克雷奇默領導，AfD 不在執政。</li>
+        <li><b>英特爾馬德堡廠：</b>2025 年已取消，台灣供應商在該邦沒有曝險。</li>
+        <li>台灣外交部、經濟部未發表回應（未查到）。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>人才與生活環境：</b>AfD 在薩克森同樣強勢，東德排外氣氛若升高，可能影響台籍工程師與眷屬赴德意願。</li>
+        <li><b>AfD 的中國立場：</b>共同黨魁克魯帕拉 2026 年 1 月訪問上海、北京、香港，深化與中共往來；但 AfD 議員克拉夫特 5 月隨聯邦議院跨黨團訪台，以台積電德勒斯登廠為例支持台德合作。</li>
+        <li><b>德國對台政策：</b>邦政府不管外交，短期影響有限；但若 AfD 在聯邦層級持續壯大，德國對中政策可能更分歧。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>赴德台籍工程師與眷屬</b></td><td><span class="tag">需留意</span></td><td>東德政治氣氛可能影響生活與安全感（推論）。</td></tr>
+          <tr><td><b>台積電與供應鏈</b></td><td><span class="tag">影響有限</span></td><td>工廠所在的薩克森邦政策不變，進度按計畫。</td></tr>
+          <tr><td><b>台灣外交</b></td><td><span class="tag">需留意</span></td><td>AfD 整體親中，但個別議員友台，需分別經營（推論）。</td></tr>
+          <tr><td><b>台股投資人</b></td><td><span class="tag">影響有限</span></td><td>同期台股下跌與 AfD 無關。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 09 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>同一件事，各家媒體怎麼報</h2>
+      <p>德國媒體看議場混亂與基民盟內鬥，國際媒體看戰後禁忌與猶太社群憂慮，右派媒體則稱之為里程碑。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>dpa（經半島、Qatar Tribune 轉載）</td><td>事實與歷史</td><td>納粹時代後極右翼首度在德國一州掌權</td><td>防火牆「轟然倒塌」</td></tr>
+          <tr><td>半島電視台</td><td>歷史對照與學者批評</td><td>AfD 將領導二戰後首個極右翼州政府</td><td>1932 年納粹在該區掌權、猶太團體憂慮</td></tr>
+          <tr><td>EUobserver</td><td>人物側寫</td><td>秘密投票讓 AfD 掌權，打破戰後禁忌</td><td>西格蒙德形象、BSW 棄權</td></tr>
+          <tr><td>JNS（猶太媒體）</td><td>猶太與親以色列圈警訊</td><td>強硬右翼贏得州長職位</td><td>以色列政府不與 AfD 往來</td></tr>
+          <tr><td>ZDF、Volksstimme</td><td>議場與黨內後續</td><td>西格蒙德第一輪失利、第二輪當選</td><td>火警疏散、議員離席、莫林遭開除</td></tr>
+          <tr><td>聯合報</td><td>解釋性報導</td><td>極右翼驚歐 德另類選擇黨邦議會勝選</td><td>「防火牆」、BSW 關鍵少數</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>12/8 第二輪 44 票當選，是二戰後首位極右翼州政府首長。</li>
+        <li>至少 5 名非 AfD 議員投票支持，身分不明。</li>
+      </ul></div>
+      <div class="card"><h4>報導差異與閱讀提醒</h4><ul class="plain small">
+        <li><b>兩種「極右翼認定」別混淆：</b>邦憲法保衛局 2023 年認定該邦黨部，聯邦憲法保衛局 2025 年 5 月認定全黨，部分媒體混為一談。</li>
+        <li><b>倒戈者身分是推測：</b>BSW 或基民盟議員都只是猜測，沒有證據。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>第二輪票數</td><td>44 票（ZDF、dpa、Volksstimme）</td><td>41 票（斯圖加特日報早期圖說）</td><td>後者把第一輪數字誤植為第二輪</td></tr>
+          <tr><td>邦級極右認定時間</td><td>2023 年 10 月（部分媒體）</td><td>2023 年 11 月（dpa）</td><td>來源說法不一</td></tr>
+          <tr><td>認定機關</td><td>聯邦憲法保衛局「去年」（部分媒體）</td><td>邦憲法保衛局 2023 年</td><td>混淆聯邦與邦兩次認定</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下公開報導，資料截至 2026 年 12 月 15 日；未取得邦議會官方新聞稿，票數以 dpa、ZDF、Volksstimme 一致的報導為準。</p>
+    </div>
+    <div class="src-group">官方與公共媒體</div>
+    <ol class="sources">
+      <li><a href="https://zdfheute.de/politik/deutschland/sachsen-anhalt-wahl-ministerpraesident-siegmund-afd-100.html" target="_blank" rel="noopener">ZDFheute — Ulrich Siegmund zum Ministerpräsidenten gewählt（12/8）</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/sachsen-anhalt-afd-regierung-kabinett-100.html" target="_blank" rel="noopener">ZDFheute — Diese Minister beruft Ulrich Siegmund（12/8）</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/mike-mohring-ausschluss-cdu-afd-100.html" target="_blank" rel="noopener">ZDFheute — 基民盟開除莫林（12/11）</a></li>
+      <li><a href="https://www.zdfheute.de/politik/deutschland/industrieverband-warnung-afd-regierung-sachsen-anhalt-100.html" target="_blank" rel="noopener">ZDFheute — BDI 警告 AfD 政府（10/6）</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="5">
+      <li><a href="https://www.volksstimme.de/deutschland-und-welt/deutschland/siegmund-scheitert-im-ersten-wahlgang-4369897" target="_blank" rel="noopener">Volksstimme — Siegmund scheitert im ersten Wahlgang（12/8）</a></li>
+      <li><a href="https://www.tt.com/artikel/30948768/acht-afd-minister-wollen-unter-regierungschef-siegmund-sachsen-anhalt-umgestalten" target="_blank" rel="noopener">Tiroler Tageszeitung（dpa／AFP）— 八名 AfD 閣員（12/9）</a></li>
+      <li><a href="https://euobserver.com/254363/secret-ballot-hands-far-right-afd-party-power-in-saxony-anhalt-breaking-germanys-post-ww2-taboo/" target="_blank" rel="noopener">EUobserver — Secret ballot hands AfD power in Saxony-Anhalt（12/8）</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/8/far-right-afds-ulrich-siegmund-elected-premier-in-germanys-saxony-anhalt" target="_blank" rel="noopener">Al Jazeera／dpa — AfD to lead first far-right state government since WWII（12/8）</a></li>
+      <li><a href="https://www.qatar-tribune.com/article/268690/world/far-right-takes-power-in-german-state-for-1st-time-since-nazi-era" target="_blank" rel="noopener">Qatar Tribune／dpa — Far right takes power in German state（12/9）</a></li>
+      <li><a href="https://jns.org/news/world/hard-right-german-party-wins-state-premiership-raising-alarm-bells-in-jewish-pro-israel-circles" target="_blank" rel="noopener">JNS — Hard-right German party wins state premiership（12/9）</a></li>
+      <li><a href="https://www.juedische-allgemeine.de/politik/rueckt-ein-afd-verbotsverfahren-naeher/" target="_blank" rel="noopener">Jüdische Allgemeine／dpa — Rückt ein AfD-Verbotsverfahren näher?（12/9）</a></li>
+      <li><a href="https://www.berliner-zeitung.de/article/sachsen-anhalts-wirtschaft-fordert-pragmatismus-von-siegmund-10683741" target="_blank" rel="noopener">Berliner Zeitung — 經濟界要求務實（12/10）</a></li>
+      <li><a href="https://euronews.com/2026/10/01/is-the-eu-planning-to-freeze-funds-to-german-states-that-voted-for-the-afd" target="_blank" rel="noopener">Euronews — Is the EU planning to freeze funds?（10/1）</a></li>
+      <li><a href="https://live.deutsche-boerse.com/nachrichten/Aktien-Frankfurt-Dax-gibt-Gewinne-ab---Weitere-Erholung-steht-auf-der-Kippe-e0aa3099-87cb-438b-8764-9eb645c20b4f" target="_blank" rel="noopener">德意志交易所／dpa-AFX — Dax gibt Gewinne ab（12/8）</a></li>
+      <li><a href="https://www.yahoo.com/news/articles/germanys-afd-co-leader-plans-164328589.html" target="_blank" rel="noopener">dpa（Yahoo）— AfD co-leader plans to deepen China ties（1/12）</a></li>
+    </ol>
+    <div class="src-group">台灣／中文媒體</div>
+    <ol class="sources" start="16">
+      <li><a href="https://udn.com/news/story/6809/9740387" target="_blank" rel="noopener">聯合報 — 極右翼驚歐 德另類選擇黨邦議會勝選（9/8）</a></li>
+      <li><a href="https://cna.com.tw/news/aopl/202609070002.aspx" target="_blank" rel="noopener">中央社 — 出口民調：德國另類選擇黨德東邦議會選舉勝出（9/7）</a></li>
+      <li><a href="https://udn.com/news/story/6809/9530828" target="_blank" rel="noopener">聯合報（德國之聲）— 德議員訪台遭中國反對（5/28）</a></li>
+      <li><a href="https://focustaiwan.tw/business/202609150007" target="_blank" rel="noopener">Focus Taiwan（中央社）— 台積電德勒斯登廠上樑（9/15）</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="20">
+      <li><a href="https://finance.yahoo.com/quote/%5EGDAXI/" target="_blank" rel="noopener">Yahoo 財經 — DAX、MDAX、歐洲斯托克 50、歐元、西門子、西門子能源、英特爾、台積電</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 15 日。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'德國 DAX', s:'25,759（12/8）', v:-0.16},
+    {l:'德國 MDAX', s:'30,132', v:-0.86},
+    {l:'歐洲斯托克 50', s:'6,174', v:-0.23},
+    {l:'歐元兌美元', s:'1.0871', v:0.45},
+    {l:'西門子', s:'€264.95', v:-0.04},
+    {l:'西門子能源', s:'€126.48', v:-0.09},
+    {l:'英特爾', s:'55.35 美元', v:-0.52},
+    {l:'台積電', s:'2,130 元', v:-0.47}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

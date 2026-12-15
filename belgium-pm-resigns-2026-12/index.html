@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比利時總理請辭解讀</title>
+<meta name="description" content="比利時總理德威弗 12 月 12 日因預算僵局請辭獲准：財政赤字、公債利差、歐盟與俄羅斯資產，以及對台灣的意涵。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#6b4bb8;
+  --accent-ink:#553a9a;
+  --accent-wash:rgba(107,75,184,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#121019;
+  --hero-ink:#f3f1f7;
+  --hero-ink-2:#a6a0b5;
+  --hero-accent:#b9a6ef;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f16;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f16;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">歐洲政局 · 比利時 · 資料截至 2026 年 12 月 15 日</p>
+      <h1>比利時總理德威弗請辭獲准：100 億歐元刪赤字談不攏，歐盟總部所在國陷入看守期</h1>
+      <p class="lede">比利時總理德威弗 12 月 12 日向國王菲利普遞辭呈，國王接受，五黨「亞利桑那」聯盟政府改為看守。聯盟為了 2029 年前刪減 100 億歐元赤字吵了一年多，左派的 Vooruit 與右派的 MR 最後都不肯讓步。比利時公債利差隨即擴大，年底前若沒有預算，2027 年將以「暫行十二分之一」方式運作。</p>
+    </div>
+    <div class="stmt" aria-label="比利時財政赤字">
+      <div class="k">財政赤字占 GDP（2025 年）</div>
+      <div class="range">5.2%<small>歐元區最高</small></div>
+      <div class="was">不處理 2027 年恐達 5.9% · 歐盟上限 3%</div>
+      <div class="stmt-row">
+        <div><div class="v">€100 億</div><div class="l">2029 年前刪減目標</div></div>
+        <div><div class="v">113.4%</div><div class="l">2027 年債務占 GDP</div></div>
+        <div><div class="v">95bp</div><div class="l">比德 10 年利差（12/14）</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>比利時政府垮台的 8 個重點</h2>
+      <p>一句話：比利時欠太多錢、又談不攏怎麼還，政府垮了，市場開始要求更高的利息。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>12/12 請辭獲准，政府改為看守。</b>德威弗當天約 13:00 進王宮、停留近兩小時；王室聲明國王接受辭呈，要求政府處理日常事務。</div></li>
+      <li><div><b>一個月內第二次請辭。</b>11/2 他首度請辭，國王 11/6 拒絕並要求重啟談判；12/11 最後一次框架協議仍被 Vooruit 與 MR 否決。</div></li>
+      <li><div><b>核心爭議：100 億歐元怎麼刪。</b>聯盟目標是 2029 年前刪減 100 億歐元赤字；路透與新華社引述德威弗說，因利率與通膨上升，現在需要 130 億歐元。</div></li>
+      <li><div><b>左右路線對立。</b>右派 MR 反對加稅、反對調高加值稅；左派 Vooruit 主張富人多負擔，反對刪減健保與衝擊中產家庭；工會今年已發動 4 次全國抗議。</div></li>
+      <li><div><b>財政數字亮紅燈。</b>2025 年赤字 5.2% 為歐元區最高，歐盟執委會預估 2027 年債務占 GDP 113.4%；比利時 2024 年 7 月起被納入歐盟「超額赤字程序」，2029 年前須降到 3% 以下。</div></li>
+      <li><div><b>評等早已被調降。</b>穆迪 4 月調降至 A1、標普調降至 AA-，惠譽 11 月維持 A+；三家展望都是穩定，請辭後尚無新動作。</div></li>
+      <li><div><b>市場：利差擴大、比股落後。</b>12/14 比德 10 年期公債利差擴大約 7 個基點到 95 個基點；比利時 BEL 20 指數跌 0.99%，歐洲斯托克 50 持平，歐元幾乎沒動。</div></li>
+      <li><div><b>台灣直接影響小。</b>台股同期下跌與比利時無關；台灣外交部未發表回應（未查到）。需要留意的是：首度在執政協議寫入友台文字的聯盟已經瓦解（推論）。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼談了一年多還是破局？4 個原因</h2>
+      <p>原因 1、2 來自德威弗與各黨說法；原因 3、4 來自評等機構與媒體分析。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>五黨橫跨左右、語言區</h3><p>「亞利桑那」聯盟包括法蘭德斯民族主義的 N-VA、法語自由派 MR、法蘭德斯社會黨 Vooruit、基民黨 CD&amp;V 與中間派 Les Engagés，政治光譜與語言區都不同；光是組閣就花了 7 個月，國會席次只有 150 席中的 76 席（單一來源）。</p></div><div class="ev"><span class="tag">76 / 150 席</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>要刪的錢愈來愈多</h3><p>利息支出上升、加上增加國防預算的目標，原本 100 億歐元的刪減目標被德威弗調高到 130 億。他警告會出現「雪球效應」：借錢來付利息。</p></div><div class="ev"><span class="tag">€100 億 → €130 億</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>歐盟期限壓頂</h3><p>比利時 2024 年 7 月被納入超額赤字程序，2029 年前要把赤字降到 3% 以下；不改善就可能面臨歐盟處分與評等再降。</p></div><div class="ev"><span class="tag">2029 年期限</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>社會抗議與工會壓力</h3><p>工會反對修改薪資自動指數化、調高加值稅與新工時制度，今年已舉行 4 次全國大罷工，讓左派政黨更難讓步。</p></div><div class="ev"><span class="tag">4 次全國抗議</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>政局與談判</span><span><i class="g"></i>財政與市場</span><span><i></i>其他</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="geo"><div class="date">2024-07</div><div class="what">歐盟對比利時啟動超額赤字程序，期限 2029 年。</div></li>
+        <li><div class="date">2025-02</div><div class="what">德威弗政府歷經 7 個月組閣後就職。</div></li>
+        <li><div class="date">2025-11-24</div><div class="what">前一輪預算僵局後達成 92 億歐元協議。</div></li>
+        <li class="geo"><div class="date">2026-04</div><div class="what">穆迪調降至 A1、標普調降至 AA-。</div></li>
+        <li><div class="date">2026-11-02</div><div class="what">談判破局，德威弗<b>首度請辭</b>；11/6 國王拒絕。</div></li>
+        <li class="geo"><div class="date">2026-11 下旬</div><div class="what">惠譽維持 A+，警告債務偏高。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li><div class="date">2026-12-10</div><div class="what">歐盟 12 月峰會的長期預算與烏克蘭資金討論延到 1 月。</div></li>
+        <li><div class="date">2026-12-11</div><div class="what">最後一次框架協議，Vooruit 與 MR 不同意。</div></li>
+        <li class="key"><div class="date">2026-12-12</div><div class="what"><b>德威弗請辭獲准，政府改為看守</b>。</div></li>
+        <li class="geo key"><div class="date">2026-12-14</div><div class="what">比德利差擴大約 7 個基點至 95 個基點，BEL 20 跌 0.99%。</div></li>
+        <li><div class="date">2026-12-31</div><div class="what">2027 年預算期限；沒有預算就改採「暫行十二分之一」。</div></li>
+        <li><div class="date">2027-01 下旬</div><div class="what">歐盟峰會討論 2028–34 年長期預算與烏克蘭資金（預定）。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對發生地與相關國家的影響</div>
+      <h2>比利時可能帶著沒有預算的政府進入 2027 年</h2>
+      <p>影響比利時財政與民生，也牽動歐盟決策與凍結的俄羅斯資產。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">10 年期公債殖利率</div><div class="v">約 4.00%</div><div class="d">12/11；半年前約 3.5%</div></div>
+      <div class="tile"><div class="l">比德利差</div><div class="v">95bp</div><div class="d">12/14 擴大約 7bp</div></div>
+      <div class="tile"><div class="l">債務占 GDP</div><div class="v">110–111%</div><div class="d">2026 年，歐盟執委會</div></div>
+      <div class="tile"><div class="l">無政府紀錄</div><div class="v">541 天</div><div class="d">2010–11 年</div></div>
+      <div class="tile"><div class="l">穆迪</div><div class="v">A1</div><div class="d">2026/4 調降</div></div>
+      <div class="tile"><div class="l">標普</div><div class="v">AA-</div><div class="d">2026/4 調降</div></div>
+      <div class="tile"><div class="l">惠譽</div><div class="v">A+</div><div class="d">2026/11 維持</div></div>
+      <div class="tile"><div class="l">Euroclear 俄資產</div><div class="v">約 €2,000 億</div><div class="d">各媒體 €1,850–2,100 億</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>比利時國內</h3><ul class="plain">
+        <li>看守政府權力有限；若年底前無預算，2027 年每月支出依前一年度的十二分之一執行，新公共投資凍結。</li>
+        <li>德威弗：「我們面臨的政治危機十分嚴重，而且發生在最糟糕的時刻。」</li>
+        <li>反對黨 PS 黨魁馬涅特：「浪費時間、浪費金錢，真丟臉。」</li>
+        <li>比利時債務管理局主管警告，若提前大選，比國 10 年期殖利率可能向法國（約高 35bp）靠攏。</li>
+      </ul></div>
+      <div class="card"><h3>歐盟與俄羅斯資產</h3><ul class="plain">
+        <li>路透引述比國官員：辭職不影響歐盟長期預算談判時程，看守政府維持既有立場。</li>
+        <li>總部在布魯塞爾的 Euroclear 保管最多被凍結的俄羅斯央行資產；德威弗曾阻擋歐盟動用約 2,000 億歐元的「賠償貸款」方案。</li>
+        <li>西班牙首相桑傑士 11/29 敗選、法國 2027 年 4 月總統大選，歐盟同時有多國政局不穩。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>市場給比利時「政治折價」，但沒有擴散到歐元與全球</h2>
+      <p>請辭在週六，第一個反應日是 12/14：比國公債與銀行保險股走弱，歐股大盤持平。台股同期波動與比利時無關。紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/14（請辭後首個交易日）漲跌幅</p>
+        <p class="chart-sub">收盤漲跌（%），基準 12/11 收盤</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>比國公債：</b>12/14 整條殖利率曲線上升 4–6.5 個基點，10 年期在 4% 附近，比德利差擴大到 95bp；同日德國 10 年期降到 3.109%，比國走勢與多數歐洲國家相反。</li>
+          <li><b>比國股市：</b>BEL 20 跌 0.99%，大型銀行 KBC 跌 1.26%、保險 Ageas 跌 1.20%，兩者都持有大量比國公債（推論）。</li>
+          <li><b>歐元：</b>歐元兌美元 12/14 +0.21%，沒有受影響；12/11 的下跌發生在請辭前，與聯準會升息、美國 CPI 有關。</li>
+          <li><b>台股：</b>12/11 重挫 5.31% 在請辭前一天，原因是美國晶片股、AI 疑慮與聯準會。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>收盤（12/14）</th><th>漲跌幅</th><th>期間走勢</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">^BFX</td><td><b>BEL 20</b></td><td>比股</td><td class="num">6,108.40</td><td class="num down">−0.99%</td><td class="period">12/15 盤中約 −1.26%</td><td>落後歐股大盤，反映比國政治折價（推論）</td></tr>
+          <tr><td class="num">KBC.BR</td><td><b>KBC 集團</b></td><td>比股</td><td class="num">€105.50</td><td class="num down">−1.26%</td><td class="period">12/15 盤中約 −2.25%</td><td>比國最大銀行，持有大量本國公債（推論）</td></tr>
+          <tr><td class="num">AGS.BR</td><td><b>Ageas</b></td><td>比股</td><td class="num">€73.95</td><td class="num down">−1.20%</td><td class="period">12/15 盤中持平</td><td>保險業，同樣受公債評價影響（推論）</td></tr>
+          <tr><td class="num">UCB.BR</td><td><b>UCB</b></td><td>比股</td><td class="num">€295.40</td><td class="num down">−1.76%</td><td class="period">—</td><td>未查到個別原因</td></tr>
+          <tr><td class="num">ABI.BR</td><td><b>百威英博</b></td><td>比股</td><td class="num">€71.50</td><td class="num down">−0.42%</td><td class="period">—</td><td>跨國企業，受比國政局影響小</td></tr>
+          <tr><td class="num">^STOXX50E</td><td><b>歐洲斯托克 50</b></td><td>歐股</td><td class="num">6,075.15</td><td class="num">0.00%</td><td class="period">—</td><td>比較基準：大盤持平</td></tr>
+          <tr><td class="num">EURUSD</td><td><b>歐元兌美元</b></td><td>匯市</td><td class="num">1.0785</td><td class="num up">+0.21%</td><td class="period">—</td><td>未受比國政局影響</td></tr>
+          <tr><td class="num">^TWII</td><td><b>加權指數</b></td><td>台股</td><td class="num">37,028.17</td><td class="num up">+0.58%</td><td class="period">12/15 收 −2.50%</td><td>與比利時無關，受 AI 與半導體情緒主導</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">收盤價為 2026/12/14（當地交易日），基準為 12/11；12/15 歐股為盤中價；公債數字來自路透（經 Rane 轉述）與 IndexBox；來源：Yahoo 財經。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<!-- 05 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>比利時是歐盟的「家」，它的空轉讓歐盟決策更慢</h2>
+      <p>影響透過歐盟預算、烏克蘭資金、俄羅斯凍結資產與歐元區債市擴散。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>歐盟預算與烏克蘭</h3><ul class="plain small">
+        <li>2028–34 年長期預算與 2027 年烏克蘭資金（額外 450 億歐元，基輔需要約 700 億）延到 1 月峰會。</li>
+        <li>比利時、西班牙看守，法國將大選，歐盟同時缺少多個穩定政府，談判更難收斂（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>俄羅斯凍結資產</h3><ul class="plain small">
+        <li>看守政府難以改變比利時對 Euroclear 資產的立場。</li>
+        <li>俄國官媒聲稱比國各黨都反對動用資產，換政府也不會改變（官媒說法，未經獨立證實）。</li>
+      </ul></article>
+      <article class="card"><h3>歐元區債市</h3><ul class="plain small">
+        <li>預算失敗 → 2027 年無法減赤 → 赤字往 5.9% 走 → 評等壓力 → 利差擴大 → 利息更重。</li>
+        <li>市場預期歐洲央行 12/17 升息一碼，高負債國借錢成本再上升。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>以下依政治學者西納戴（Dave Sinardet）、ING 經濟學家勒當（Philippe Ledent）、比國債務管理局與媒體報導整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>原班人馬重組「德威弗二號」政府</h3><ul class="plain small">
+        <li>多數聯盟夥伴期待重新出發，但 Vooruit 黨魁魯索質疑若訴求不被接受、重組沒有意義。</li>
+        <li>2027 年初可能先以暫行預算運作。</li>
+      </ul><p class="trig">觸發條件：Vooruit 與 MR 在稅與健保刪減上各退一步。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 惡化</div><h3>春季提前大選、組閣曠日廢時</h3><ul class="plain small">
+        <li>ING 勒當：「春季大選的可能性升高了。」</li>
+        <li>比國 10 年期殖利率可能向法國靠攏（約高 35bp），評等再降風險上升。</li>
+      </ul><p class="trig">觸發條件：國會找不到替代多數，國王解散國會。</p></article>
+      <article class="card"><div class="prob">劇本 C · 緩和</div><h3>不經選舉組成替代多數</h3><ul class="plain small">
+        <li>西納戴指出國會必須在「替代多數」與「提前選舉」間選擇。</li>
+        <li>若快速組成，市場利差可望收斂。</li>
+      </ul><p class="trig">觸發條件：其他政黨願意加入或支持新聯盟。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>國王的下一步</b>：諮詢政黨、指派調查人（informateur），時間表尚未公布。</li>
+      <li><b>12/17 歐洲央行</b>：升息將加重高負債國負擔。</li>
+      <li><b>12/31</b>：是否趕在年底前通過 2027 年預算。</li>
+      <li><b>評等機構</b>：穆迪、標普、惠譽是否因政府垮台調整展望。</li>
+      <li><b>比德利差</b>：11 月曾一度超過 100bp（未證實），是否再突破。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 07 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>誰受傷、誰受惠</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。標註「推論」的是本報告的分析。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>比利時銀行</h3><span class="tag bad">利空</span></div><p>持有大量本國公債，利差擴大會壓低債券評價（推論）。</p><div class="data">KBC 12/14 −1.26%</div></article>
+      <article class="card"><div class="top"><h3>比利時保險</h3><span class="tag bad">利空</span></div><p>同樣持有公債，評價受利差影響（推論）。</p><div class="data">Ageas 12/14 −1.20%</div></article>
+      <article class="card"><div class="top"><h3>公共工程與營建</h3><span class="tag bad">利空</span></div><p>暫行預算下新公共投資凍結，政府標案延後。</p><div class="data">暫行十二分之一制度</div></article>
+      <article class="card"><div class="top"><h3>國防產業</h3><span class="tag bad">利空</span></div><p>政府原本要增加國防支出，預算卡關使採購時程延後（推論）。</p><div class="data">國防支出是財政壓力來源之一</div></article>
+      <article class="card"><div class="top"><h3>跨國企業</h3><span class="tag">影響有限</span></div><p>營收多在海外，受國內政局影響小。</p><div class="data">百威英博 12/14 −0.42%</div></article>
+      <article class="card"><div class="top"><h3>金融基礎設施（Euroclear）</h3><span class="tag">好壞參半</span></div><p>比國立場延續，動用俄資產的法律風險暫時不會轉嫁到 Euroclear（推論）。</p><div class="data">未上市，無股價</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>經濟影響很小，政治上要留意友台聯盟瓦解與歐盟決策放慢</h2>
+      <p>台灣最關心三件事：雙邊經貿、比利時國會的友台立場，以及歐盟對台相關議題的進度。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li>台灣外交部、駐歐盟兼駐比利時代表處未發表回應（未查到）。</li>
+        <li>台比貿易約 34.6 億美元（2023 年，比利時是台灣第 28 大貿易夥伴；代表處網頁摘要，未完整讀取）。</li>
+        <li>外交部政務次長吳志中 9/21 接見比國眾議員訪團，稱比利時是「理念相近的夥伴」；中央社報導，2025 年比國聯邦執政協議首度寫入友台文字。</li>
+        <li>歐元兌美元幾乎沒動，台灣出口商的歐元收入不受影響。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>友台文字能否延續：</b>寫入友台文字的「亞利桑那」聯盟已瓦解，新聯盟是否保留要觀察。</li>
+        <li><b>半導體合作：</b>比利時微電子研究中心 imec 與台積電、國科會合作多年；imec 主要由法蘭德斯地區政府出資，聯邦政府看守對它影響有限。</li>
+        <li><b>歐盟議題放慢：</b>《晶片法 2.0》、經濟安全工具、台歐投資議程可能因多國政局不穩而延後。</li>
+        <li><b>制裁範本：</b>俄羅斯凍結資產的處理方式，是台灣觀察「若中國對台動武，西方能否制裁」的參考（編輯觀點）。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>對歐出口廠商</b></td><td><span class="tag">影響有限</span></td><td>歐元穩定，比利時市場規模不大。</td></tr>
+          <tr><td><b>半導體與研發合作</b></td><td><span class="tag">影響有限</span></td><td>imec 主要由地區政府支持（推論）。</td></tr>
+          <tr><td><b>外交工作</b></td><td><span class="tag">需留意</span></td><td>友台聯盟瓦解，需與下一個執政聯盟重新經營（推論）。</td></tr>
+          <tr><td><b>持有歐洲債券的投資人</b></td><td><span class="tag bad">波動加大</span></td><td>比國與歐元區高負債國利差可能擴大。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 09 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>同一件事，各家媒體怎麼報</h2>
+      <p>美聯社看債務，路透看市場與歐盟，法新社看政治戲劇與烏克蘭，台灣媒體以轉述外電為主。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>美聯社</td><td>財政與債務</td><td>比利時總理因預算僵局辭職</td><td>€100 億、債務 111%、語言區背景</td></tr>
+          <tr><td>路透社</td><td>市場與歐盟</td><td>比利時陷入危機，政府因預算爭議垮台</td><td>利差 +7bp、€130 億、歐盟時程不受影響</td></tr>
+          <tr><td>法新社</td><td>政治戲劇與烏克蘭</td><td>聯盟因 €100 億撙節預算瓦解</td><td>「火藥船」比喻、阻擋動用俄資產</td></tr>
+          <tr><td>半島電視台</td><td>社會抗議</td><td>國王接受總理辭職</td><td>罷工、富人稅；說期限由國王設定</td></tr>
+          <tr><td>Brussels Times／Belga</td><td>程序細節</td><td>德威弗下午向國王請辭</td><td>王宮時間、拒絕的政黨</td></tr>
+          <tr><td>新華社、HK01</td><td>中性事實</td><td>一個月內第二次請辭</td><td>€130 億、541 天紀錄</td></tr>
+          <tr><td>中央社、聯合報、風傳媒</td><td>轉述外電</td><td>比利時總理請辭加劇政局危機</td><td>€130 億、債務 113.4%、告別演說</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>12/12 德威弗請辭獲准，政府看守。</li>
+        <li>主因是聯盟無法就刪減赤字的預算達成共識。</li>
+      </ul></div>
+      <div class="card"><h4>報導差異與閱讀提醒</h4><ul class="plain small">
+        <li><b>人名翻譯：</b>台灣寫「德威弗」，中港寫「德韋弗」「德韦佛」。</li>
+        <li><b>辭職日期：</b>少數網站寫成 12/14，那是請辭後第一個交易日，實際是 12/12。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>刪減目標</td><td>€100 億（美聯社、法新社）</td><td>€130 億（路透、新華社）</td><td>前者是原聯盟目標，後者是德威弗更新的估計</td></tr>
+          <tr><td>債務占 GDP</td><td>110%（Euronews）／111%（美聯社）</td><td>113.4%（中央社）</td><td>2026 年數字四捨五入不同；113.4% 是 2027 年預估</td></tr>
+          <tr><td>利差</td><td>95bp（+7bp，路透）</td><td>94bp（+5bp）</td><td>擷取時點不同</td></tr>
+          <tr><td>年底期限由誰設定</td><td>國王（半島）</td><td>德威弗自己（美聯社、Euronews）</td><td>說法不同，但期限都是 12/31</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方說法與公開報導，資料截至 2026 年 12 月 15 日。王室聲明經美聯社、Euronews、中央社轉述。</p>
+    </div>
+    <div class="src-group">官方資料</div>
+    <ol class="sources">
+      <li><a href="https://policy.trade.ec.europa.eu/news/eu-and-taiwan-hold-fourth-trade-and-investment-dialogue-2025-12-12_en" target="_blank" rel="noopener">歐盟執委會貿易總署 — EU and Taiwan hold fourth Trade and Investment Dialogue（2025/12/12）</a></li>
+      <li><a href="https://roc-taiwan.org/be_en/post/145.html" target="_blank" rel="noopener">駐歐盟兼駐比利時代表處 — 台比貿易</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="3">
+      <li><a href="https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/12/belgian-prime-minister-bart-de-wever-resigns-after-failing-to-break-budget-deadlock" target="_blank" rel="noopener">AP — Belgian PM De Wever resigns after failing to break budget deadlock（12/12）</a></li>
+      <li><a href="https://www.euronews.com/2026/12/12/belgian-government-collapses-as-king-accepts-pm-bart-de-wevers-resignation" target="_blank" rel="noopener">Euronews — Belgian government collapses as King accepts resignation（12/12）</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/12/belgian-prime-minister-to-resubmit-resignation-to-king" target="_blank" rel="noopener">Al Jazeera — Belgian government collapses（12/12）</a></li>
+      <li><a href="https://kyivpost.com/post/92820" target="_blank" rel="noopener">AFP（Kyiv Post 轉載）— De Wever resigns after coalition collapses（12/13）</a></li>
+      <li><a href="https://www.brusselstimes.com/belgium/2447161/de-wever-offers-resignation-to-king-in-the-afternoon" target="_blank" rel="noopener">Brussels Times／Belga — De Wever offers resignation to King（12/12）</a></li>
+      <li><a href="https://www.euronews.com/2026/11/06/belgian-king-refuses-pm-bart-de-wevers-resignation-and-asks-him-to-restart-budget-talks" target="_blank" rel="noopener">Euronews — Belgian King refuses resignation（11/6）</a></li>
+      <li><a href="https://www.vrt.be/vrtnws/en/2026/11/02/prime-minister-de-wever-offers-resignation-to-king-filip.consumer/" target="_blank" rel="noopener">VRT NWS — De Wever offers resignation（11/2）</a></li>
+      <li><a href="https://worldview.ranenetwork.com/content/situational-report/2026-12-14/belgium-prime-minister-resigns-after-coalition-fails-to-agree-on-budget-bond-spread-widens/b76580a8de153fc1" target="_blank" rel="noopener">Rane Worldview（引述路透）— Bond spread widens（12/14）</a></li>
+      <li><a href="https://www.indexbox.io/blog/treasury-yields-fall-as-2s10s-spread-holds-near-two-year-low-bunds-drop-belgian-yields-rise/" target="_blank" rel="noopener">IndexBox — Bunds drop, Belgian yields rise（12/14）</a></li>
+      <li><a href="https://www.brusselstimes.com/belgium/2084505/moodys-downgrades-belgiums-financial-rating" target="_blank" rel="noopener">Brussels Times — Moody's downgrades Belgium（4/17）</a></li>
+      <li><a href="https://www.brusselstimes.com/belgium/2096805/sp-lowers-belgian-credit-rating/" target="_blank" rel="noopener">Brussels Times — S&amp;P lowers Belgian credit rating（4/24）</a></li>
+      <li><a href="https://newunionpost.eu/2026/12/10/eu-budget-ukraine-european-council-2027/" target="_blank" rel="noopener">New Union Post — European Council postponed to January（12/10）</a></li>
+      <li><a href="https://www.latintimes.com/belgium-de-wever-resigns-coalition-budget-deadlock-600898" target="_blank" rel="noopener">Latin Times — Belgium budget deadlock background（11/4）</a></li>
+    </ol>
+    <div class="src-group">台灣／中文媒體</div>
+    <ol class="sources" start="16">
+      <li><a href="https://www.cna.com.tw/news/aopl/202612130008.aspx" target="_blank" rel="noopener">中央社 — 比利時總理請辭加劇政局危機 預算協商仍陷僵局（12/13）</a></li>
+      <li><a href="https://www.cna.com.tw/news/aopl/202611020315.aspx" target="_blank" rel="noopener">中央社 — 比利時總理請辭 國王暫緩裁決（11/2）</a></li>
+      <li><a href="https://udn.com/news/story/6809/9937015" target="_blank" rel="noopener">聯合報 — 預算案談判破局 比利時總理請辭（12/13）</a></li>
+      <li><a href="https://www.storm.mg/article/11190387" target="_blank" rel="noopener">風傳媒 — 比利時總理請辭獲准 德威弗發表離別演說（12/12）</a></li>
+      <li><a href="https://cna.com.tw/news/aipl/202609220130.aspx" target="_blank" rel="noopener">中央社 — 吳志中：與比利時交流動能良好（9/22）</a></li>
+      <li><a href="https://ec.ltn.com.tw/article/breakingnews/5669744" target="_blank" rel="noopener">自由時報 — 台股狂洩逾 2,000 點（12/11）</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="22">
+      <li><a href="https://finance.yahoo.com/quote/%5EBFX/" target="_blank" rel="noopener">Yahoo 財經 — BEL 20、KBC、Ageas、UCB、百威英博、歐洲斯托克 50、歐元匯率、加權指數</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 15 日。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'BEL 20', s:'6,108.40', v:-0.99},
+    {l:'KBC 集團', s:'€105.50', v:-1.26},
+    {l:'Ageas', s:'€73.95', v:-1.20},
+    {l:'UCB', s:'€295.40', v:-1.76},
+    {l:'百威英博', s:'€71.50', v:-0.42},
+    {l:'歐洲斯托克 50', s:'6,075.15', v:0.00},
+    {l:'歐元兌美元', s:'1.0785', v:0.21},
+    {l:'加權指數', s:'37,028', v:0.58}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本食品消費稅降至 1% 解讀</title>
+<meta name="description" content="日本參議院 12 月 14 日通過食品消費稅從 8% 降至 1%：財源、減稅效果、日圓與日債，以及對台灣旅客的影響。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#1f7a5a;
+  --accent-ink:#17614a;
+  --accent-wash:rgba(31,122,90,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#0e1311;
+  --hero-ink:#f3f4f0;
+  --hero-ink-2:#9fa8a2;
+  --hero-accent:#6fd0a6;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#43b58a; --accent-ink:#6fd0a6; --accent-wash:rgba(67,181,138,.14);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#101513;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#43b58a; --accent-ink:#6fd0a6; --accent-wash:rgba(67,181,138,.14);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#101513;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">財政・稅制 · 日本 · 資料截至 2026 年 12 月 15 日</p>
+      <h1>日本食品消費稅從 8% 降到 1%：1989 年開徵以來首次減稅，錢從哪裡來？</h1>
+      <p class="lede">日本參議院 12 月 14 日以 126 比 117 通過消費稅減稅法，2027 年 4 月起兩年內食品與無酒精飲料稅率降到 1%，每年少收約 4.3 兆日圓。這是首相高市早苗的選舉承諾，也是參院 47 年來首次在委員會否決後由院會「逆轉通過」。專家擔心廠商先漲價、減稅效果打折，財源細節則要等年底預算。</p>
+    </div>
+    <div class="stmt" aria-label="食品消費稅率">
+      <div class="k">食品・無酒精飲料消費稅率</div>
+      <div class="range">1%<small>原本 8%</small></div>
+      <div class="was">2027/4/1 至 2029/3/31 · 內用與酒類維持 10%</div>
+      <div class="stmt-row">
+        <div><div class="v">126 票</div><div class="l">參院贊成（反對 117）</div></div>
+        <div><div class="v">4.3 兆</div><div class="l">每年減少稅收（日圓）</div></div>
+        <div><div class="v">47 年</div><div class="l">參院首次逆轉通過</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>日本消費稅減稅的 8 個重點</h2>
+      <p>一句話：日本用兩年、每年 4.3 兆日圓換取減輕物價負擔，但效果與財源都還有疑問。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>食品稅率 8% → 1%，為期兩年。</b>2027 年 4 月 1 日到 2029 年 3 月 31 日，食品與無酒精飲料（含外帶）適用 1%，內用與酒類維持 10%；這是消費稅 1989 年開徵以來第一次調降。</div></li>
+      <li><div><b>參院 126 比 117 逆轉通過。</b>參院特別委員會 12/11 以 19 比 20 否決，院會 12/14 仍通過，是 1979 年以來 47 年首見；贊成為自民黨、維新會等，立憲民主、國民民主、公明、參政黨反對。</div></li>
+      <li><div><b>每年少收約 4.3 兆日圓。</b>日經、OANDA 的數字含中央與地方；路透寫「約 4 兆日圓」，日本年度預算約 125 兆日圓。</div></li>
+      <li><div><b>剩下的 1% 用來發「就業者負擔減輕支援金」。</b>每年約 6,000 億日圓，年收約 56 萬至 480 萬日圓的勞工每人最多約 10 萬日圓，約 3,400 萬人（約 6 成勞工）可領。</div></li>
+      <li><div><b>財源：不發赤字國債。</b>高市說靠超收稅收、「日本版 DOGE」刪減支出（財務大臣片山說逾 1 兆日圓）與外匯特別會計盈餘；細節年底隨 2027 年度預算公布。</div></li>
+      <li><div><b>減稅效果可能打折。</b>帝國數據銀行統計 2027 年 1–3 月將有 3,674 項食品漲價，是去年同期約 2.5 倍；日經調查 68% 經濟學家認為食品價格不會下降。</div></li>
+      <li><div><b>市場已提前反映。</b>眾院 11/6 就已通過，12/14 日經指數漲 1.94% 是因美國半導體股與油價下跌；日圓約 161.4–161.8 兌 1 美元，日本央行 12/17–18 預計升息到 1.5%。</div></li>
+      <li><div><b>對台灣旅客：在日本吃東西變便宜，免稅退稅的好處變小。</b>一個 500 日圓便當從 540 降到 505 日圓；但日本 11/1 起改為出境退稅制，食品退稅只剩 1%。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼現在減稅？3 個原因</h2>
+      <p>原因 1、2 來自日本政府與首相說法；原因 3 是政治分析。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>物價上漲壓低所得家庭</h3><p>高市在 X 上說：「近年的物價上漲對低所得家庭負擔更大」「負擔 8% 還是 1% 差別很大」。財務大臣估計每人每年可省約 3.6 萬日圓（約新台幣 7,200 元）。</p></div><div class="ev"><span class="tag">每人省 ¥3.6 萬</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>2 月大選的承諾</h3><p>高市原本主張 0%，但跨黨派「社會保障國民會議」認為收銀機改成 0% 要一年、改成 1% 只要半年，最後定為 1%。</p></div><div class="ev"><span class="tag">0% → 1%</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>參院少數，需要拉票</h3><p>執政陣營在參院只有 119 席，需要再多 4 票；最後靠維新會、日本保守黨與無黨籍議員過關。2027 年 4 月有統一地方選舉，減稅被視為高市的政治勝利。</p></div><div class="ev"><span class="tag">過半需 122 票</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>立法進程</span><span><i class="g"></i>市場與財政</span><span><i></i>其他</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="geo"><div class="date">2026-01</div><div class="what">標普與摩根大通警告減稅可能讓日本債信惡化。</div></li>
+        <li><div class="date">2026-02</div><div class="what">眾院大選，自民黨承諾食品減稅。</div></li>
+        <li><div class="date">2026-09-15</div><div class="what">內閣通過稅改大綱：2027 年 4 月起 1%、為期兩年。</div></li>
+        <li><div class="date">2026-10-09</div><div class="what">法案送國會；10/19 高市不排除發債，日圓貶到約 163。</div></li>
+        <li><div class="date">2026-11-01</div><div class="what">日本免稅購物改為出境退稅制。</div></li>
+        <li><div class="date">2026-11-06</div><div class="what">眾院通過。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="geo"><div class="date">2026-12-11</div><div class="what">參院特別委員會 19 比 20 否決。</div></li>
+        <li class="key"><div class="date">2026-12-14</div><div class="what"><b>參院院會 126 比 117 逆轉通過</b>，法案成立。</div></li>
+        <li class="geo"><div class="date">2026-12-17–18</div><div class="what">日本央行利率會議，預期升息至 1.5%。</div></li>
+        <li><div class="date">2026-12 底</div><div class="what">編列 2027 年度預算，公布財源細節。</div></li>
+        <li class="key"><div class="date">2027-04-01</div><div class="what"><b>減稅開始</b>；同月舉行統一地方選舉。</div></li>
+        <li><div class="date">2029-03-31</div><div class="what">減稅結束，稅率回到 8%。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對發生地與相關國家的影響</div>
+      <h2>日本家庭每年省數萬日圓，但財政缺口更大、兩年後要漲回去</h2>
+      <p>影響對象是日本消費者、零售與餐飲業，以及日本財政與國債市場。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">支援金上限</div><div class="v">約 ¥10 萬</div><div class="d">每人；每名子女另約 ¥4 萬</div></div>
+      <div class="tile"><div class="l">雙薪兩孩家庭</div><div class="v">最多 ¥28 萬</div><div class="d">首相 12/7 說明</div></div>
+      <div class="tile"><div class="l">預計漲價品項</div><div class="v">3,674 項</div><div class="d">2027 年 1–3 月，帝國數據銀行</div></div>
+      <div class="tile"><div class="l">認為不會降價</div><div class="v">68%</div><div class="d">日經調查 50 位經濟學家</div></div>
+      <div class="tile"><div class="l">核心 CPI 影響</div><div class="v">−1.3 點</div><div class="d">若完全反映，日本央行估</div></div>
+      <div class="tile"><div class="l">10 年期日債</div><div class="v">2.586%</div><div class="d">12/11；11/16 一度 2.927%</div></div>
+      <div class="tile"><div class="l">30 年期日債</div><div class="v">3.895%</div><div class="d">12/11</div></div>
+      <div class="tile"><div class="l">餐廳補貼</div><div class="v">約 7%</div><div class="d">發放消費金額約 7% 的優惠券</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>日本家庭與企業</h3><ul class="plain">
+        <li>東大名譽教授渡邊努估計約 6 成減稅會反映到價格：2027 年 4 月物價降約 4%，2029 年 4 月稅率恢復時跳漲約 7%，批評「成本效益極差」。</li>
+        <li>內用 10%、外帶 1%，差距從 2 個百分點擴大到 9 個，有利超商、超市熟食與外帶（推論）。</li>
+        <li>收銀機需要改程式，政府用預備費補助。</li>
+      </ul></div>
+      <div class="card"><h3>日本財政與政治</h3><ul class="plain">
+        <li>官房長官木原說兩年後「一定」回到 8%，法律沒有延長條款；經團連會長筒井也要求遵守兩年期限。</li>
+        <li>首爾經濟日報指出消費稅收已比社會保障支出少約 13 兆日圓。</li>
+        <li>2028 年參院選舉、2030 年前眾院選舉，稅率能否如期恢復存疑。</li>
+        <li>國民民主黨批評委員會否決後院會強行表決「不尋常」。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>減稅早在眾院通過時就已反映，這兩天的行情由 AI 股主導</h2>
+      <p>12/14 日經指數大漲、12/15 台股大跌，原因都是半導體與 AI 情緒，不是日本減稅；零售股幾乎沒動。紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/11（表決前）到 12/15 累計漲跌幅</p>
+        <p class="chart-sub">收盤漲跌（%）；當地交易日</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>日股：</b>日經 12/14 漲 1.94% 至 58,683.56 點，Fisco 歸因美國半導體股上漲與油價下跌，成交量是 8 個月最低。</li>
+          <li><b>零售股：</b>7&i 控股兩天僅 +0.54%；永旺 12/14 漲 3.67%，但查無新聞連結到減稅。</li>
+          <li><b>日圓與日債：</b>美元兌日圓約 161.4–161.9，日圓仍弱；市場更關注 12/17–18 日本央行升息。12/14–15 日債殖利率未查到。</li>
+          <li><b>台股：</b>12/15 跌 2.50%（−926 點），主因 AI 變現疑慮與 PCB 載板股重挫；華航、長榮航 12/14 大漲後 12/15 回落，原因未查到。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>收盤</th><th>漲跌幅</th><th>期間走勢</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">^N225</td><td><b>日經 225</b></td><td>日股</td><td class="num">58,198.21</td><td class="num down">−0.83%</td><td class="period">12/11 起 +1.10%</td><td>12/14 美國半導體股、油價下跌帶動反彈</td></tr>
+          <tr><td class="num">3382.T</td><td><b>7&amp;i 控股</b></td><td>日股</td><td class="num">¥2,214</td><td class="num up">+0.09%</td><td class="period">12/11 起 +0.54%</td><td>幾乎不動，未查到相關消息</td></tr>
+          <tr><td class="num">8267.T</td><td><b>永旺</b></td><td>日股</td><td class="num">¥1,171.5</td><td class="num down">−1.31%</td><td class="period">12/11 起 +2.31%</td><td>12/14 +3.67%，原因未查到，不宜歸因於減稅</td></tr>
+          <tr><td class="num">8306.T</td><td><b>三菱日聯金融</b></td><td>日股</td><td class="num">¥2,960.5</td><td class="num down">−2.33%</td><td class="period">12/11 起 −3.22%</td><td>原因未查到</td></tr>
+          <tr><td class="num">JPY=X</td><td><b>美元兌日圓</b></td><td>匯市</td><td class="num">161.85</td><td class="num up">+0.27%</td><td class="period">12/11 起 +0.18%</td><td>日圓微貶；市場等待日本央行升息</td></tr>
+          <tr><td class="num">2618</td><td><b>長榮航</b></td><td>台股</td><td class="num">43.35</td><td class="num down">−3.34%</td><td class="period">12/11 起 +1.52%</td><td>12/14 +5.04%，未查到與日本相關原因</td></tr>
+          <tr><td class="num">2610</td><td><b>華航</b></td><td>台股</td><td class="num">21.50</td><td class="num down">−3.15%</td><td class="period">12/11 起 +4.12%</td><td>12/14 +7.51%，原因未查到</td></tr>
+          <tr><td class="num">^TWII</td><td><b>加權指數</b></td><td>台股</td><td class="num">36,102.06</td><td class="num down">−2.50%</td><td class="period">12/11 起 −1.93%</td><td>AI 變現疑慮、PCB 載板股重挫</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">收盤價為 2026/12/15（當地交易日），基準為表決前最後交易日 12/11；來源：Yahoo 財經、みんかぶ／フィスコ、經濟日報。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<!-- 05 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>全球關注的是日本財政紀律：減稅 → 債信 → 日圓</h2>
+      <p>日本是全球最大債權國之一，日債與日圓的波動會傳到全球債市與匯市。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>財政與債信</h3><ul class="plain small">
+        <li>每年 4.3 兆日圓缺口財源未定，標普 1 月警告可能「長期侵蝕稅收」，摩根大通說可能引發主權評等調降。</li>
+        <li>12 月尚未查到評等機構新表態。</li>
+      </ul></div>
+      <article class="card"><h3>日圓與干預能力</h3><ul class="plain small">
+        <li>挪用外匯特別會計盈餘，等於動用日本干預匯市的「彈藥」。</li>
+        <li>美元兌日圓在 161–163 徘徊，未來若要護日圓，空間可能變小（推論）。</li>
+      </ul></div>
+      <article class="card"><h3>日本央行與全球利率</h3><ul class="plain small">
+        <li>市場預期 12/18 升息至 1.5%，為 1995 年以來最高。</li>
+        <li>減稅讓 2027 年 CPI 暫時下降，可能影響央行升息節奏，日圓套利交易也會受牽動（推論）。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>以下依東大渡邊努、日經經濟學家調查、標普、摩根大通與日本政府說法整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>只有部分減稅反映到價格</h3><ul class="plain small">
+        <li>約 6 成反映，2027 年 4 月食品價格降約 4%，2029 年恢復時跳漲約 7%。</li>
+        <li>廠商提前漲價吃掉部分效果，民眾感受有限。</li>
+      </ul><p class="trig">觸發條件：原物料與中東能源成本持續偏高。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 惡化</div><h3>財源不足、延長減稅，債信受壓</h3><ul class="plain small">
+        <li>補缺口仍靠發債，或 2028 年參院選前延長減稅。</li>
+        <li>評等調降風險升高、日債殖利率走高、日圓更弱。</li>
+      </ul><p class="trig">觸發條件：年底預算新發國債明顯增加，或執政黨提出延長。</p></article>
+      <article class="card"><div class="prob">劇本 C · 緩和</div><h3>財源到位、央行升息穩住日圓</h3><ul class="plain small">
+        <li>2027 年度新發國債維持約 40 兆日圓，用外匯特會、刪減支出與超收稅收補足。</li>
+        <li>日本央行升至 1.5%，日圓止貶。</li>
+      </ul><p class="trig">觸發條件：12 月底預算案財源清楚、12/18 如期升息。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>12/17–18 日本央行</b>：是否升息至 1.5%，植田總裁對減稅與物價的看法。</li>
+      <li><b>12 月底 2027 年度預算</b>：新發國債規模與財源細節。</li>
+      <li><b>評等機構</b>：標普、穆迪、惠譽是否發表評論。</li>
+      <li><b>2027 年 1–3 月食品漲價</b>：3,674 項漲價是否吃掉減稅效果。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 07 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>誰受傷、誰受惠</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。標註「推論」的是本報告的分析。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>超市、超商、外帶</h3><span class="tag good">受惠</span></div><p>外帶與內用稅差擴大到 9 個百分點，消費可能從餐廳移往超商與外帶（推論）。</p><div class="data">外帶 1% vs 內用 10%</div></article>
+      <article class="card"><div class="top"><h3>內用餐廳</h3><span class="tag bad">利空</span></div><p>相對價格變貴；政府發放約 7% 優惠券試圖彌補。</p><div class="data">內用維持 10%</div></article>
+      <article class="card"><div class="top"><h3>食品製造商</h3><span class="tag">好壞參半</span></div><p>減稅可能刺激需求，但零售商要求 4 月不漲價，成本壓力仍在。</p><div class="data">1–3 月 3,674 項漲價</div></article>
+      <article class="card"><div class="top"><h3>收銀與 POS 系統</h3><span class="tag good">受惠</span></div><p>全國收銀機要改稅率設定，兩年後還要再改一次（推論）。</p><div class="data">改 1% 約需半年</div></article>
+      <article class="card"><div class="top"><h3>日本銀行業</h3><span class="tag">好壞參半</span></div><p>央行升息有利利差，但財政風險推升長天期殖利率時，持有日債的評價受壓（推論）。</p><div class="data">三菱日聯 12/11 起 −3.22%</div></article>
+      <article class="card"><div class="top"><h3>觀光與免稅店</h3><span class="tag">好壞參半</span></div><p>外國遊客在日本吃喝變便宜，但食品免稅退稅的吸引力下降。</p><div class="data">食品退稅從 8% 降為 1%</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>台灣旅客在日本吃得更便宜，但「免稅掃貨」零食的好處變小</h2>
+      <p>台灣人是日本最大的旅客來源之一，影響最直接的是旅遊荷包；日圓匯率對台灣出口業的影響比減稅本身更大。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>在日本吃東西：</b>減稅不分國籍，一個 500 日圓便當從 540 降到 505 日圓；每天花 2,000 日圓吃喝、玩 5 天約省 700 日圓（自由時報）。</li>
+        <li><b>免稅退稅：</b>日本 11/1 起改為先付稅、出境時退稅；2027 年 4 月後食品只剩 1% 可退，零食伴手禮的退稅好處幾乎消失，藥妝與一般商品不受影響。</li>
+        <li><b>台灣旅客規模：</b>帝國數據銀行統計台灣人在日本 107 個主要景點中 67 處居外國旅客之首（自由時報 11/19）。</li>
+        <li>台灣政府未針對此事發表回應（未查到）。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>日圓才是關鍵：</b>新台幣兌日圓約 4.88，日圓弱勢讓赴日旅遊便宜，這比減稅影響更大；日本央行升息可能讓日圓回升。</li>
+        <li><b>出口競爭：</b>日圓弱勢讓台灣工具機、石化、鋼鐵在國際市場面臨日本產品價格競爭。</li>
+        <li><b>航空與旅行社：</b>2027 年 4 月後若赴日更划算，可能進一步推升需求。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>赴日旅客</b></td><td><span class="tag good">相對有利</span></td><td>在日本吃喝省 7 個百分點的稅，但食品免稅退稅變少。</td></tr>
+          <tr><td><b>代購業者</b></td><td><span class="tag bad">利潤變薄</span></td><td>食品零食的退稅價差縮小（推論）。</td></tr>
+          <tr><td><b>航空、旅行社</b></td><td><span class="tag good">相對有利</span></td><td>赴日需求維持強勁（推論）。</td></tr>
+          <tr><td><b>與日本競爭的出口業</b></td><td><span class="tag">需留意</span></td><td>日圓走勢比減稅更關鍵。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 09 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>同一件事，各家媒體怎麼報</h2>
+      <p>日本媒體看程序與財源，外電看高市的政治勝利，台灣媒體一派看旅遊荷包、一派看減稅效果。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>路透社</td><td>政治勝利</td><td>日本通過兩年食品減稅，高市勝利</td><td>財源、日債市場平靜、約 4 兆日圓</td></tr>
+          <tr><td>彭博</td><td>政治與發債</td><td>減稅案獲國會通過，助高市一臂之力</td><td>內文未能讀取</td></tr>
+          <tr><td>時事通信</td><td>歷史與程序</td><td>首次調降、參院 47 年首見逆轉可決</td><td>高市夙願、4 月地方選舉</td></tr>
+          <tr><td>日經</td><td>政策細節</td><td>兩年限定食品 1%，首相：減輕物價負擔</td><td>4.3 兆日圓、支援金、財源模糊</td></tr>
+          <tr><td>首爾經濟日報</td><td>財政缺口</td><td>日本食品消費稅降至 1%</td><td>社保支出缺口約 13 兆日圓</td></tr>
+          <tr><td>中央社／聯合報</td><td>效果存疑</td><td>調降前掀漲價潮，專家估效果有限</td><td>3,674 項漲價、68% 經濟學家看不降價</td></tr>
+          <tr><td>自由時報、民視</td><td>台灣旅客</td><td>旅日達人曝對旅客影響</td><td>便當試算、免稅退稅變化</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>12/14 參院 126 比 117 通過，食品稅率 8% → 1%，為期兩年。</li>
+        <li>財源細節要等年底預算。</li>
+      </ul></div>
+      <div class="card"><h4>報導差異與閱讀提醒</h4><ul class="plain small">
+        <li><b>減稅不等於降價：</b>廠商可能提前漲價，實際反映多少要到 2027 年 4 月才知道。</li>
+        <li><b>表決日期：</b>少數網站寫成「週四」，實際是 12/14 週一。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>每年稅收減少</td><td>約 4.3 兆日圓（日經、OANDA）</td><td>約 4 兆日圓（路透）</td><td>是否含地方稅，或四捨五入</td></tr>
+          <tr><td>表決日</td><td>12/14 週一（時事、NHK、路透）</td><td>「週四」（Archyde）</td><td>後者錯誤</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方資料與公開報導，資料截至 2026 年 12 月 15 日。不同媒體的數字可能因時間點不同略有出入（見第 9 節）。</p>
+    </div>
+    <div class="src-group">官方資料</div>
+    <ol class="sources">
+      <li><a href="https://www.sangiin.go.jp/japanese/joho1/kousei/koho/222/keika/ke2700442.htm" target="_blank" rel="noopener">参議院 — 法案審議經過</a></li>
+      <li><a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener">観光庁 — 免稅制度（出境退稅制）說明</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="3">
+      <li><a href="https://www.jiji.com/jc/article?k=2026121400701&amp;g=pol" target="_blank" rel="noopener">時事通信 — 消費税減税法が成立 初の引き下げ（12/14）</a></li>
+      <li><a href="https://www.nikkei.com/article/DGXZQOUA141E60U6A211C2000000/" target="_blank" rel="noopener">日本経済新聞 — 消費税減税法が成立、2年限定で食品1%（12/14）</a></li>
+      <li><a href="https://news.web.nhk/newsweb/na/nd-20261214de91070" target="_blank" rel="noopener">NHK — 消費税減税関連法 参議院本会議で可決・成立（12/14）</a></li>
+      <li><a href="https://www.investing.com/news/economy-news/japan-upper-house-passes-bill-for-temporary-sales-tax-cut-on-food-items-5084307" target="_blank" rel="noopener">Reuters（Investing.com 轉載）— Japan passes two-year food tax cut（12/14）</a></li>
+      <li><a href="https://www.bloomberg.com/news/articles/2026-12-14/japan-sales-tax-cut-plan-approved-by-parliament-aiding-takaichi" target="_blank" rel="noopener">Bloomberg — Japan Sales Tax Cut Plan Approved by Parliament（12/14，僅標題）</a></li>
+      <li><a href="https://www.oanda.jp/lab-education/market_news/20261214_food_tax_law_enacted/" target="_blank" rel="noopener">OANDA 証券 — 食料品の消費税1%法が成立（12/14）</a></li>
+      <li><a href="https://www.oanda.jp/lab-education/market_news/20261211_food_tax_senate_vote/" target="_blank" rel="noopener">OANDA 証券 — 参院特別委で否決（12/11）</a></li>
+      <li><a href="https://en.sedaily.com/world/2026/12/15/japan-cuts-food-sales-tax-to-1-percent-in-first-ever" target="_blank" rel="noopener">Seoul Economic Daily — Japan cuts food sales tax to 1%（12/15）</a></li>
+      <li><a href="https://minkabu.jp/news/4684403" target="_blank" rel="noopener">みんかぶ／フィスコ — 日経平均は大幅反発（12/14）</a></li>
+      <li><a href="https://news.bloombergtax.com/daily-tax-report-international/s-p-sees-risk-of-japans-sales-tax-cut-worsening-fiscal-position" target="_blank" rel="noopener">Bloomberg Tax — S&amp;P sees risk of Japan's sales tax cut worsening fiscal position（1/21）</a></li>
+    </ol>
+    <div class="src-group">台灣／中文媒體</div>
+    <ol class="sources" start="13">
+      <li><a href="https://udn.com/news/story/6812/9939650" target="_blank" rel="noopener">中央社（聯合新聞網）— 日本消費稅調降前掀漲價潮 專家估減稅效果有限（12/14）</a></li>
+      <li><a href="https://news.ltn.com.tw/news/life/breakingnews/5673388" target="_blank" rel="noopener">自由時報 — 日本食品消費稅明年降至 1% 旅日達人曝對旅客影響（12/15）</a></li>
+      <li><a href="https://ec.ltn.com.tw/article/breakingnews/5645738" target="_blank" rel="noopener">自由時報 — 67 處景點台灣客居冠（11/19）</a></li>
+      <li><a href="https://cna.com.tw/news/aopl/202609150196.aspx" target="_blank" rel="noopener">中央社 — 日本敲定稅制改革 食品消費稅率將降至 1%（9/15）</a></li>
+      <li><a href="https://news.mingpao.com/ins/%E5%9C%8B%E9%9A%9B/article/20261214/s00005/1797248060382/" target="_blank" rel="noopener">明報 — 日參院通過減食品消費稅 專家質疑作用有限（12/14）</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="18">
+      <li><a href="https://finance.yahoo.com/quote/%5EN225/" target="_blank" rel="noopener">Yahoo 財經 — 日經 225、7&amp;i、永旺、三菱日聯、日圓匯率、長榮航、華航、加權指數</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 15 日。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'日經 225', s:'58,198（12/15）', v:1.10},
+    {l:'7&i 控股', s:'¥2,214', v:0.54},
+    {l:'永旺', s:'¥1,171.5', v:2.31},
+    {l:'三菱日聯', s:'¥2,960.5', v:-3.22},
+    {l:'美元兌日圓', s:'161.85', v:0.18},
+    {l:'長榮航', s:'43.35 元', v:1.52},
+    {l:'華航', s:'21.50 元', v:4.12},
+    {l:'加權指數', s:'36,102', v:-1.93}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

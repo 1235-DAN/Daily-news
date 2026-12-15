@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>塞爾維亞炸藥廠爆炸解讀</title>
+<meta name="description" content="塞爾維亞國營炸藥廠 Prva Iskra 12 月 12 日連環爆炸 14 死：事發經過、破壞疑雲、歐洲彈藥供應與對台灣的借鏡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#a8620c;
+  --accent-ink:#8a4f08;
+  --accent-wash:rgba(168,98,12,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#14110d;
+  --hero-ink:#f4f1ea;
+  --hero-ink-2:#a9a192;
+  --hero-accent:#e8a64c;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#e0a04a; --accent-ink:#ecb86e; --accent-wash:rgba(224,160,74,.14);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f0c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#e0a04a; --accent-ink:#ecb86e; --accent-wash:rgba(224,160,74,.14);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f0c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">工安・國防產業 · 塞爾維亞 · 資料截至 2026 年 12 月 15 日</p>
+      <h1>塞爾維亞國營炸藥廠連環爆炸 14 死逾 1,700 傷：意外還是破壞？</h1>
+      <p class="lede">12 月 12 日凌晨，貝爾格勒西南方巴里奇（Barič）的國營炸藥廠「Prva Iskra」在 15 分鐘內連爆 10 多次，14 人死亡、1,727 人就醫、約 6,000 人撤離。這家工廠供應塞爾維亞砲彈廠原料，部分彈藥被指經第三國流向烏克蘭，官方不排除人為破壞。事發時塞爾維亞正處於政權交接期，12 月 27 日將舉行總統選舉。</p>
+    </div>
+    <div class="stmt" aria-label="死亡人數">
+      <div class="k">死亡人數（12/13 內政部）</div>
+      <div class="range">14 人<small>7 → 11 → 13 → 14</small></div>
+      <div class="was">12/12 凌晨約 3:30（當地時間）· 台灣時間同日上午約 10:30</div>
+      <div class="stmt-row">
+        <div><div class="v">1,727</div><div class="l">就醫人數</div></div>
+        <div><div class="v">10+</div><div class="l">15 分鐘內爆炸次數</div></div>
+        <div><div class="v">6,000</div><div class="l">撤離居民</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>巴里奇爆炸的 8 個重點</h2>
+      <p>一句話：歐洲軍火供應鏈上的一座國營炸藥廠被夷平，原因未明，政治與地緣解讀同時湧現。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>15 分鐘內連爆 10 多次。</b>12/12 凌晨約 3:30，存放或烘乾炸藥的廠區先爆，引發連鎖爆炸；地震儀記錄到相當於規模 2.8 的震動，200 公里外都偵測到聲波。</div></li>
+      <li><div><b>死亡 14 人，「1,700 多人受傷」是指就醫人數。</b>死亡數從 7 人一路升到 14 人（12/13 內政部長達契奇）；衛生部統計 1,727 人就醫，但真正住院的是 118 至約 240 人，其中 41 名兒童。</div></li>
+      <li><div><b>工廠是有 88 年歷史的國營軍工廠。</b>Prva Iskra 創立於 1938 年，生產炸藥與化學品，供應國內砲彈廠 Krušik 與 Sloboda；整個廠區幾乎全毀，周邊數百棟房屋受損。</div></li>
+      <li><div><b>原因未明，官方不排除破壞。</b>代理國防部長加希奇說「不排除任何可能，包括破壞」；組織犯罪檢察署聯合警方、軍方與軍事安全局調查，至今沒有人被捕。</div></li>
+      <li><div><b>武契奇已不是總統。</b>他 9/27 辭去總統，10/25 國會改選由學生運動支持的「學生名單」勝出；現由國會議長丘皮奇代理總統，看守政府處理善後，12/27 舉行總統選舉。武契奇以前總統身分稱爆炸「非常可疑」。</div></li>
+      <li><div><b>外國人也受害。</b>中國大使館說附近兩家中資企業 20 多名員工受傷、無生命危險；一具在鄰近工廠發現的遺體疑為印尼籍。</div></li>
+      <li><div><b>歐盟、俄羅斯都表態。</b>歐盟執委會主席范德賴恩表示提供協助，羅馬尼亞、保加利亞、匈牙利願派援；俄羅斯外交部發言人扎哈羅娃表達「與塞爾維亞人民團結」。12/13–15 全國哀悼 3 天。</div></li>
+      <li><div><b>市場反應小，台灣沒有直接影響。</b>塞爾維亞軍工企業都未上市；歐洲國防股 12/14 小跌約 1%、12/15 回升，萊茵金屬 12/11 以來 +1.73%。塞國不承認台灣，外交部未發表慰問（未查到）。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼這場爆炸格外敏感？4 條背景線交會</h2>
+      <p>爆炸原因官方尚未公布；以下是報導與分析人士提出的背景，「破壞說」目前屬未證實的推測。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>危險品大量集中、緊鄰民宅</h3><p>工廠總經理初步說法是「A 區」存放或烘乾大量炸藥的建築先爆，再連鎖引爆其他區；巴里奇鎮人口約 6,000 人，就在廠區旁。這座廠 2006 年也曾爆炸造成 3 名工人死亡。</p></div><div class="ev"><span class="tag">2006 年曾爆炸 3 死</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>塞爾維亞彈藥被指流向烏克蘭</h3><p>2025 年 5 月，俄羅斯對外情報局指控 Krušik、Sloboda 經捷克、波蘭、保加利亞把彈藥轉給烏克蘭；英國《金融時報》估計約 8 億歐元的塞國彈藥經中間商流入烏克蘭。塞國官方否認直接出口給交戰雙方。</p></div><div class="ev"><span class="tag">FT 估 €8 億</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>歐洲軍工廠破壞事件增加</h3><p>烏克蘭媒體 UNITED24 引述國際戰略研究所（IISS）報告，2025 年 10 月到 2026 年 9 月，歐洲與俄羅斯有關的破壞事件約增加一倍。前捷克特使科佩茨尼認為爆炸是「提醒新政府留在俄羅斯勢力範圍內的訊號」，屬個人推測。</p></div><div class="ev"><span class="tag">破壞事件約倍增</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>政權交接中的權力真空</h3><p>2024 年諾維薩德車站雨棚倒塌 16 死，引爆長達兩年的反貪腐學運；2026 年 10 月學運支持的「學生名單」勝選，舊執政黨進步黨下台。爆炸發生在看守政府期間、總統選舉前兩週，各方解讀都帶有政治色彩。</p></div><div class="ev"><span class="tag">12/27 總統選舉</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>爆炸與調查</span><span><i class="g"></i>政治與地緣</span><span><i></i>背景</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="geo"><div class="date">2024-11-01</div><div class="what">諾維薩德車站雨棚倒塌 16 死，反貪腐學運開始。</div></li>
+        <li class="geo"><div class="date">2025-05</div><div class="what">俄方指控塞國砲彈廠經第三國供彈給烏克蘭；6 月武契奇宣布暫停彈藥出口，之後據報恢復。</div></li>
+        <li class="geo"><div class="date">2026-09-27</div><div class="what">武契奇辭去總統，準備參選總理。</div></li>
+        <li class="geo"><div class="date">2026-10-25</div><div class="what"><b>「學生名單」國會選舉勝出</b>，武契奇承認落敗。</div></li>
+        <li><div class="date">2026-12-07</div><div class="what">蘇博蒂察檢方起訴 7 人走私俄國炸藥與無人機進入歐盟（與本案無已知關聯）。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-12-12 03:30</div><div class="what"><b>Prva Iskra 廠連環爆炸</b>，奧布雷諾瓦茨宣布緊急狀態。</div></li>
+        <li><div class="date">12-12 白天</div><div class="what">死亡 7 → 11 人；同日清晨克拉古耶瓦茨一處軍車廠閒置區失火，無人受傷，與本案是否相關未證實。</div></li>
+        <li class="key"><div class="date">12-13</div><div class="what">死亡升至 <b>14 人</b>；國家安全會議召開，代理總統下令提高軍工設施警戒。</div></li>
+        <li><div class="date">12-13 至 12-15</div><div class="what">全國哀悼 3 天。</div></li>
+        <li class="geo"><div class="date">2026-12-27</div><div class="what">總統選舉（下一個關鍵日期，未見延期消息）。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對發生地與相關國家的影響</div>
+      <h2>小鎮變災區，新政府還沒上任就面臨第一場大危機</h2>
+      <p>受災最重的是巴里奇鎮；影響延伸到塞爾維亞軍工出口、歐盟關係與國內政局。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">死亡</div><div class="v">14 人</div><div class="d">含 1 名消防員、1 名憲兵</div></div>
+      <div class="tile"><div class="l">就醫／住院</div><div class="v">1,727 / 約 240</div><div class="d">就醫為衛生部數字，住院為 12/13</div></div>
+      <div class="tile"><div class="l">撤離</div><div class="v">約 6,000 人</div><div class="d">國際紅十字會數字</div></div>
+      <div class="tile"><div class="l">捐血</div><div class="v">1,640 袋</div><div class="d">12/13 前，另補足破傷風疫苗</div></div>
+      <div class="tile"><div class="l">軍工出口營收</div><div class="v">逾 €9.25 億</div><div class="d">7 家主要國營軍工廠，2025 年</div></div>
+      <div class="tile"><div class="l">出口比重</div><div class="v">90%+</div><div class="d">軍工營收來自外銷</div></div>
+      <div class="tile"><div class="l">受傷兒童</div><div class="v">41 人</div><div class="d">1 人在加護病房</div></div>
+      <div class="tile"><div class="l">工廠創立</div><div class="v">1938 年</div><div class="d">國營炸藥與化學品廠</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>塞爾維亞</h3><ul class="plain">
+        <li>巴里奇飲用水受污染，空氣與輻射檢測正常；350 名居民暫住奧布雷諾瓦茨 3 所學校。</li>
+        <li>看守政府內政部長達契奇說局勢「相對受控」，但火勢未完全撲滅，居民暫時不能返家。</li>
+        <li>學生名單議員要求啟動歐盟民防機制請求支援，N1 報導政府 12/13 決定啟動。</li>
+        <li>新政府上台後將面對類似諾維薩德事件的問責壓力：國營企業安全監管是否失職（推論）。</li>
+      </ul></div>
+      <div class="card"><h3>歐洲、俄羅斯與烏克蘭</h3><ul class="plain">
+        <li>歐盟：范德賴恩、梅措拉表達慰問，羅、保、匈提供援助；英國外相也致哀。</li>
+        <li>俄羅斯：扎哈羅娃表達團結；俄方過去指控塞國彈藥流向烏克蘭。</li>
+        <li>烏克蘭媒體強調工廠與供烏彈藥的關聯，並懷疑俄方破壞。</li>
+        <li>中國：使館協助 20 多名受傷的中資企業員工；印尼約 40 人在附近工廠工作。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>市場沒有把它當成「彈藥斷供」事件，歐洲國防股小跌後回升</h2>
+      <p>爆炸在週六，第一個反應交易日是 12/14（週一）；查無新聞把下列股價變動歸因於這次爆炸。紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/11（爆炸前）到 12/15 累計漲跌幅</p>
+        <p class="chart-sub">收盤漲跌（%）；12/15 歐股與台股為最新價</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>歐洲國防股：</b>萊茵金屬、Saab、Leonardo 12/14 跌約 1%，12/15 漲 2% 多，走勢像一般類股波動，不像供應短缺題材。</li>
+          <li><b>捷克 CSG：</b>彈藥大廠 CSG 12/14 跌 4.41%，但查無與爆炸相關的報導，且該股 2026 年整年走弱，不宜直接連結。</li>
+          <li><b>塞爾維亞：</b>主要軍工廠都是國營、未上市；貝爾格勒股市指數 BELEX15 未查到可靠數據。</li>
+          <li><b>台股：</b>漢翔 12/14 漲 3.59%，但台股走勢由 AI 與電子股主導，與塞國爆炸無關。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>收盤</th><th>漲跌幅</th><th>期間走勢</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">RHM.DE</td><td><b>萊茵金屬</b></td><td>德股</td><td class="num">€825.0</td><td class="num up">+2.95%</td><td class="period">12/11 起 +1.73%</td><td>12/14 −1.18% 後回升，屬類股一般波動</td></tr>
+          <tr><td class="num">SAAB-B.ST</td><td><b>Saab</b></td><td>瑞典</td><td class="num">727.2 克朗</td><td class="num up">+2.15%</td><td class="period">12/11 起 +1.15%</td><td>類股一般波動</td></tr>
+          <tr><td class="num">LDO.MI</td><td><b>Leonardo</b></td><td>義大利</td><td class="num">€57.64</td><td class="num up">+2.14%</td><td class="period">12/11 起 +1.37%</td><td>類股一般波動</td></tr>
+          <tr><td class="num">CSG.AS</td><td><b>Czechoslovak Group</b></td><td>荷蘭上市</td><td class="num">€8.057</td><td class="num down">−0.64%</td><td class="period">12/11 起 −5.02%</td><td>12/14 −4.41%，原因未查到；全年走弱</td></tr>
+          <tr><td class="num">KOG.OL</td><td><b>Kongsberg</b></td><td>挪威</td><td class="num">400.3 克朗</td><td class="num up">+0.91%</td><td class="period">12/11 起 +3.22%</td><td>類股一般波動</td></tr>
+          <tr><td class="num">^STOXX50E</td><td><b>歐洲斯托克 50</b></td><td>歐股</td><td class="num">6,050.63</td><td class="num down">−0.40%</td><td class="period">12/11 起 −0.41%</td><td>大盤平穩</td></tr>
+          <tr><td class="num">2634.TW</td><td><b>漢翔</b></td><td>台股</td><td class="num">52.3</td><td class="num up">+0.58%</td><td class="period">12/11 起 +4.18%</td><td>與本事件無已知關聯</td></tr>
+          <tr><td class="num">^TWII</td><td><b>加權指數</b></td><td>台股</td><td class="num">36,102.06</td><td class="num down">−2.50%</td><td class="period">12/11 起 −1.93%</td><td>AI 與電子股走弱，與本事件無關</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">基準為爆炸前最後交易日 12/11；12/15 歐股為擷取時最新價、可能非收盤；來源：Yahoo 財經。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<!-- 05 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>影響透過三條線外溢：歐洲彈藥供應、混合戰疑慮、巴爾幹政局</h2>
+      <p>單一工廠規模不大，但它位在歐洲彈藥供應最吃緊的環節上。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>彈藥供應鏈</h3><ul class="plain small">
+        <li>炸藥廠停擺 → Krušik、Sloboda 砲彈產量受限 → 經第三國流出的 155 公厘、122 公厘砲彈減少。</li>
+        <li>歐盟「彈藥生產支援法」（ASAP）的擴產本來就受限於炸藥與火藥產能，缺口可能擴大（推論）。</li>
+        <li>具體減產數字未查到。</li>
+      </ul></article>
+      <article class="card"><h3>混合戰與工廠保安</h3><ul class="plain small">
+        <li>若證實是破壞，將成為俄羅斯「混合戰」攻擊歐洲軍工設施的新案例。</li>
+        <li>歐洲彈藥廠的保全、保險成本可能上升；塞國已提高軍工設施警戒。</li>
+        <li>若是意外，焦點則轉向老舊國營軍工廠的安全管理。</li>
+      </ul></article>
+      <article class="card"><h3>巴爾幹與歐盟</h3><ul class="plain small">
+        <li>塞爾維亞是歐盟候選國，新政府被視為較親歐；危機處理表現會影響入盟進程與對俄關係。</li>
+        <li>武契奇陣營稱「可疑」、看守政府呼籲勿臆測，12/27 總統選舉前爆炸可能被政治化（推論）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>以下依官方調查方向、報導中的分析人士意見整理，屬情境推論；未查到機構分析師的正式情境預測。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>調查認定為意外或管理疏失</h3><ul class="plain small">
+        <li>焦點轉向國營軍工廠的安全監管，主管與廠方被追責，類似諾維薩德事件的問責。</li>
+        <li>新政府趁機檢討國營企業治理。</li>
+      </ul><p class="trig">觸發條件：檢方公布儲存或烘乾作業疏失的證據。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 惡化</div><h3>證實是外力破壞</h3><ul class="plain small">
+        <li>歐洲軍工設施全面升級保安，北約與歐盟加強情報合作。</li>
+        <li>若指向俄方，塞俄關係將受衝擊，新政府面臨能源（塞國天然氣依賴俄國）與外交兩難。</li>
+      </ul><p class="trig">觸發條件：軍事安全局或檢方公布破壞證據、逮捕嫌犯。</p></article>
+      <article class="card"><div class="prob">劇本 C · 模糊</div><h3>原因長期未明，成為選戰議題</h3><ul class="plain small">
+        <li>各陣營各自解讀，12/27 總統選舉氣氛更對立。</li>
+        <li>彈藥出口政策（是否繼續間接供烏）成為新政府要表態的議題。</li>
+      </ul><p class="trig">觸發條件：選前調查沒有結論。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>檢方與軍事安全局的初步調查結果</b>：決定是意外還是破壞。</li>
+      <li><b>是否有人被捕</b>：截至 12/13 沒有。</li>
+      <li><b>12/27 總統選舉</b>：選前是否延期、爆炸如何影響選情。</li>
+      <li><b>Krušik、Sloboda 產能</b>：是否因原料中斷減產。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 07 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>誰受傷、誰受惠</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。標註「推論」的是本報告的分析。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>塞爾維亞軍工業</h3><span class="tag bad">利空</span></div><p>上游炸藥廠全毀，下游砲彈廠原料受限，出口訂單可能延遲（推論）。</p><div class="data">7 家主要軍工廠 2025 年營收逾 €9.25 億</div></article>
+      <article class="card"><div class="top"><h3>歐洲其他彈藥與炸藥廠</h3><span class="tag good">受惠</span></div><p>若塞國產能中斷，訂單可能轉向其他歐洲供應商；但多數廠本已滿載，短期受惠有限（推論）。</p><div class="data">Kongsberg 12/11 起 +3.22%、萊茵金屬 +1.73%</div></article>
+      <article class="card"><div class="top"><h3>工業保安與保險</h3><span class="tag good">受惠</span></div><p>歐洲軍工廠遭破壞事件增加，保全、監控與特殊保險需求上升（推論）。</p><div class="data">IISS：一年內破壞事件約倍增</div></article>
+      <article class="card"><div class="top"><h3>烏克蘭前線彈藥</h3><span class="tag bad">利空</span></div><p>經中間商流入的塞國彈藥可能減少，烏軍砲彈來源更吃緊（推論）。</p><div class="data">FT 估累計約 €8 億塞國彈藥流入烏克蘭</div></article>
+      <article class="card"><div class="top"><h3>當地中資與外資工廠</h3><span class="tag">好壞參半</span></div><p>附近兩家中資企業 20 多人受傷，廠區受損程度未公布；區域工業用地安全規劃可能被檢討（推論）。</p><div class="data">約 40 名印尼人在附近工廠工作</div></article>
+      <article class="card"><div class="top"><h3>化學與危險品管理</h3><span class="tag">好壞參半</span></div><p>各國可能再檢視危險品廠與住宅區的距離規範，帶來合規成本（推論）。</p><div class="data">廠區旁巴里奇鎮約 6,000 人</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>台灣沒有直接損失，但工安與彈藥供應兩件事值得借鏡</h2>
+      <p>台灣最該關心的是：危險品工廠與民宅的距離、消防員安全，以及全球彈藥短缺對軍購的影響。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li>沒有國人傷亡報導；塞爾維亞不承認台灣，2024 年 5 月外交部曾批評塞國「台灣是中國一部分」的說法，這次未查到外交部慰問。</li>
+        <li>台股與台灣國防股走勢與此事無關；台灣軍用彈藥主要來自軍備局兵工廠與中科院，與塞國沒有直接供應關係。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>和 2023 屏東明揚大火相比：</b>明揚工廠 2023 年 9 月 22 日起火爆炸，10 人死亡（含 4 名消防員）、111 人受傷；兩案都有消防人員殉職、死傷數字一路上修，凸顯危險品儲存資訊揭露的重要。</li>
+        <li><b>全球炸藥短缺：</b>歐洲炸藥與 155 公厘砲彈產能吃緊，可能拉長台灣對外採購彈藥的交期。</li>
+        <li><b>混合戰風險：</b>若證實是破壞，台灣的軍工與關鍵基礎設施防護也值得檢視。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>消防與工安單位</b></td><td><span class="tag bad">提高警覺</span></td><td>危險品工廠的申報與現場資訊，是消防員能否安全救災的關鍵（推論）。</td></tr>
+          <tr><td><b>國防採購</b></td><td><span class="tag">需留意</span></td><td>全球彈藥供應吃緊時，交期與價格可能受影響（推論）。</td></tr>
+          <tr><td><b>台股投資人</b></td><td><span class="tag">影響有限</span></td><td>台灣國防股與此事無直接連結。</td></tr>
+          <tr><td><b>工業區周邊居民</b></td><td><span class="tag">需留意</span></td><td>危險品廠與住宅區的距離規範，是各地共同課題（推論）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 09 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>同一件事，各家媒體怎麼報</h2>
+      <p>西方媒體看規模與政局，烏克蘭媒體看彈藥與破壞，中國官媒看本國公民，塞國媒體依政治立場分歧。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>美聯社（AP）</td><td>災情規模與政局</td><td>巨大爆炸夷平炸藥廠，至少 11 死、逾 1,770 傷</td><td>稱武契奇為「前總統」，交代政權交接背景</td></tr>
+          <tr><td>路透社</td><td>死亡上修與找原因</td><td>死亡升至 13 人，政府追查原因</td><td>軍工出口營收數據</td></tr>
+          <tr><td>半島電視台</td><td>哀悼與混合戰</td><td>塞爾維亞哀悼，死亡升至 13（內文 14）</td><td>連結俄羅斯在歐洲的破壞行動</td></tr>
+          <tr><td>N1（塞國獨立媒體）</td><td>官方細節</td><td>達契奇：死亡升至 14 人</td><td>醫院分布、要求啟動歐盟民防機制</td></tr>
+          <tr><td>Novosti（親前執政黨）</td><td>武契奇表態</td><td>武契奇「負責任的聲明」</td><td>呼籲勿將悲劇政治化</td></tr>
+          <tr><td>UNITED24、Liga（烏克蘭）</td><td>彈藥與俄方破壞</td><td>工廠與被俄指控供烏的企業有關</td><td>IISS 數據、科佩茨尼的「訊號說」</td></tr>
+          <tr><td>光明網、HK01（中文）</td><td>中國公民安全</td><td>14 名中國公民受傷留院</td><td>使館協助、中資企業員工無生命危險</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>12/12 凌晨巴里奇國營炸藥廠連環爆炸，死亡最終為 14 人。</li>
+        <li>原因未明，官方不排除破壞；全國哀悼 3 天。</li>
+      </ul></div>
+      <div class="card"><h4>報導差異與閱讀提醒</h4><ul class="plain small">
+        <li><b>「1,700 多人受傷」不等於重傷：</b>這是就醫總數，住院的只有 118 至約 240 人。</li>
+        <li><b>「破壞說」目前只是推測：</b>出自官員「不排除」、前總統「可疑」與分析人士意見，沒有證據公布。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>死亡人數</td><td>11 人（AP，12/12）</td><td>14 人（N1、半島，12/13）</td><td>搜救期間持續上修</td></tr>
+          <tr><td>受傷人數</td><td>1,727 人（衛生部）</td><td>1,770+（AP）／1,772（看守總理）</td><td>統計時間不同；皆為就醫人數</td></tr>
+          <tr><td>住院人數</td><td>118 人（12/12 中午）</td><td>約 240 人（12/13）</td><td>定義與時間點不同</td></tr>
+          <tr><td>半島標題 vs 內文</td><td>標題 13 人</td><td>內文 14 人</td><td>報導發出後更新</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方說法與公開報導，資料截至 2026 年 12 月 15 日。不同媒體的數字可能因時間點不同略有出入（見第 9 節）。</p>
+    </div>
+    <div class="src-group">官方資料（經媒體轉述）</div>
+    <ol class="sources">
+      <li><a href="https://n1info.rs/vesti/dacic-broj-smrtno-stradalih-u-baricu-porastao-na-14/" target="_blank" rel="noopener">N1 — 內政部長達契奇：巴里奇死亡人數升至 14（12/13）</a></li>
+      <li><a href="https://n1info.rs/english/news/prosecutors-secure-baric-blast-site-as-118-remain-hospitalised-across-belgrade" target="_blank" rel="noopener">N1 — Prosecutors secure Baric blast site as 118 remain hospitalised（12/12）</a></li>
+      <li><a href="https://n1info.rs/english/news/international-leaders-send-condolences-and-offer-aid-following-baric-factory-explosion/" target="_blank" rel="noopener">N1 — International leaders send condolences and offer aid（12/13）</a></li>
+      <li><a href="https://n1info.rs/english/news/serbian-parliament-speaker-cupic-calls-presidential-election-for-december-27/" target="_blank" rel="noopener">N1 — Čupić calls presidential election for December 27（11/26）</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="5">
+      <li><a href="https://abcnews4.com/news/nation-world/huge-blast-levels-serbian-explosives-factory-killing-at-least-11-and-injuring-over-1770" target="_blank" rel="noopener">AP — Huge blast levels Serbian explosives factory（12/12）</a></li>
+      <li><a href="https://www.ctvnews.ca/world/article/a-serbian-police-official-says-at-least-7-dead-over-1300-injured-at-explosives-factory/" target="_blank" rel="noopener">CTV／AP — At least 7 dead, over 1,300 injured（12/12）</a></li>
+      <li><a href="https://aljazeera.com/news/2026/12/13/serbia-mourns-as-factory-explosions-death-toll-rises-to-13" target="_blank" rel="noopener">Al Jazeera — Serbia mourns as factory explosions death toll rises（12/13）</a></li>
+      <li><a href="https://www.ibtimes.co.uk/serbia-defence-plant-explosions-baric-death-toll-1838441" target="_blank" rel="noopener">IBTimes UK（引述路透）— Death toll rises to 14（12/13）</a></li>
+      <li><a href="https://www.dailymaverick.co.za/article/2026-12-13-corrected-update-6-death-toll-from-serbian-blasts-rises-to-13-government-seeks-cause.md" target="_blank" rel="noopener">Reuters（Daily Maverick 轉載）— Death toll rises to 13, government seeks cause（12/13）</a></li>
+      <li><a href="https://united24media.com/world/deadly-blasts-rock-serbian-explosives-plant-linked-to-firms-russia-accused-of-arming-ukraine-25174" target="_blank" rel="noopener">UNITED24 — Blasts at plant linked to firms Russia accused of arming Ukraine（12/12）</a></li>
+      <li><a href="https://news.liga.net/en/war/news/explosions-in-serbia-are-a-signal-to-belgrade-to-remain-within-russias-sphere-of-influence-says-security-expert" target="_blank" rel="noopener">Liga.net — 科佩茨尼「訊號說」（12/13）</a></li>
+      <li><a href="https://eadaily.com/en/ampnews/2026/12/12/with-mathematical-precision-vucic-called-the-explosions-at-prva-iskra-suspicious" target="_blank" rel="noopener">EADaily — 武契奇稱爆炸「可疑」（12/12）</a></li>
+      <li><a href="https://www.euronews.com/2026/10/25/vucic-concedes-defeat-in-pivotal-serbian-elections-says-student-movement-has-won" target="_blank" rel="noopener">Euronews — Vučić concedes defeat（10/25）</a></li>
+      <li><a href="https://www.rferl.org/amp/serbia-arms-exports-ukraine-russia-vucic/33453578.html" target="_blank" rel="noopener">RFE/RL — Vučić halts ammunition exports（2025/6）</a></li>
+    </ol>
+    <div class="src-group">台灣／中文媒體</div>
+    <ol class="sources" start="15">
+      <li><a href="https://m.gmw.cn/2026-12/13/content_1304594546.htm" target="_blank" rel="noopener">光明網 — 20 餘名受傷中方人員均無生命危險（12/13）</a></li>
+      <li><a href="https://global.hk01.com/即时中国/60421212/塞尔维亚军工厂爆炸-14名中国公民受伤留院治疗" target="_blank" rel="noopener">HK01 — 塞爾維亞軍工廠爆炸 14 名中國公民受傷（12/12）</a></li>
+      <li><a href="https://www.cna.com.tw/news/aopl/202405090180.aspx" target="_blank" rel="noopener">中央社 — 塞爾維亞稱台灣是中國一部分 外交部批（2024/5/9）</a></li>
+      <li><a href="https://www.cna.com.tw/news/acn/202306060320.aspx" target="_blank" rel="noopener">中央社 — 塞爾維亞間接提供彈藥援助烏克蘭（2023/6/6）</a></li>
+      <li><a href="https://cna.com.tw/news/asoc/202309235004.aspx" target="_blank" rel="noopener">中央社 — 屏東明揚工廠爆炸事故時序（2023/9/23）</a></li>
+      <li><a href="https://www.twreporter.org/a/pingtung-launch-tech-explosion" target="_blank" rel="noopener">報導者 — 屏東明揚工廠爆炸 24 小時（2023/9）</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="21">
+      <li><a href="https://finance.yahoo.com/quote/RHM.DE/" target="_blank" rel="noopener">Yahoo 財經 — 萊茵金屬、Saab、Leonardo、CSG、Kongsberg、歐洲斯托克 50、漢翔、加權指數</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 15 日。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'萊茵金屬', s:'€825.0', v:1.73},
+    {l:'Saab', s:'727.2 克朗', v:1.15},
+    {l:'Leonardo', s:'€57.64', v:1.37},
+    {l:'CSG', s:'€8.057', v:-5.02},
+    {l:'Kongsberg', s:'400.3 克朗', v:3.22},
+    {l:'歐洲斯托克 50', s:'6,050.63', v:-0.41},
+    {l:'漢翔', s:'52.3 元', v:4.18},
+    {l:'加權指數', s:'36,102', v:-1.93}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

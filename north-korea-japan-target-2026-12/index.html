@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北韓點名日本為核武目標解讀</title>
+<meta name="description" content="北韓 12 月 9–10 日連射彈道飛彈、點名日本長程武器部署地為主要目標、年底修改核武目標：經過、原因、市場反應與對台灣的意涵。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#a8620c;
+  --accent-ink:#8a4f08;
+  --accent-wash:rgba(168,98,12,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#14110d;
+  --hero-ink:#f4f1ea;
+  --hero-ink-2:#a9a192;
+  --hero-accent:#e8a64c;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#e0a04a; --accent-ink:#ecb86e; --accent-wash:rgba(224,160,74,.14);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f0c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#e0a04a; --accent-ink:#ecb86e; --accent-wash:rgba(224,160,74,.14);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f0c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">東北亞安全 · 北韓 · 資料截至 2026 年 12 月 15 日</p>
+      <h1>北韓連兩天射彈道飛彈、點名日本為核武打擊目標，年底黨大會將修改核武擴張計畫</h1>
+      <p class="lede">北韓 12 月 9、10 日連續發射短程彈道飛彈，最遠飛行逾 900 公里；金與正宣布擁核地位「永遠不變」。日本 12/11 在北海道部署 25 式高速滑翔彈後，北韓 12/12 揚言把日本長程武器部署地列為「主要目標」；12/15 再宣布金正恩視察核武基地，年底勞動黨全會將修改並加速核武目標。原本傳出的「金正恩與普丁峰會」查證後是 2023 年的舊聞，12 月並未發生。</p>
+    </div>
+    <div class="stmt" aria-label="飛彈發射">
+      <div class="k">12/10 彈道飛彈飛行距離</div>
+      <div class="range">900+ 公里<small>今年第 20 輪發射</small></div>
+      <div class="was">12/9 約 800 公里（日本測得逾 870 公里）· 落在日本經濟海域外</div>
+      <div class="stmt-row">
+        <div><div class="v">~100</div><div class="l">IAEA 估計核彈頭（枚）</div></div>
+        <div><div class="v">3 次</div><div class="l">一週內批評美韓核諮商</div></div>
+        <div><div class="v">−5.97%</div><div class="l">韓股 12/8→12/15</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>北韓一週升級的 8 個重點</h2>
+      <p>一句話：北韓用飛彈和聲明告訴世界「非核化免談」，並第一次把日本的特定軍事部署寫進核武打擊名單。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>查證：12 月沒有金普峰會。</b>「歷史性會晤」的報導是美國之音 2023 年 9 月 14 日的舊文；金正恩 12 月出訪的是中國，12/1 在北京與習近平會談。</div></li>
+      <li><div><b>連兩天射飛彈。</b>12/9 下午從平壤附近發射多枚短程彈道飛彈，南韓軍方說飛約 800 公里；12/10 約 16:00 再射，飛逾 900 公里。這是約 40 天來首次彈道飛彈發射、今年第 20 輪。</div></li>
+      <li><div><b>擁核「永遠不變」。</b>金與正 12/10 代表國家元首宣布擁核決心「在任何情況下都不會逆轉」；外務省 12/11 說「非核化違反我國憲法，是我們的敵人」。</div></li>
+      <li><div><b>日本部署 25 式高速滑翔彈。</b>12/11 部署到北海道上富良野駐屯地，是繼 3 月靜岡富士之後第 2 處；第 3 處九州宮崎蝦野預計 2027 年 3 月前部署。</div></li>
+      <li><div><b>點名日本為「主要目標」。</b>勞動黨中央委員會第一副部長金正植 12/12 說，日本自衛隊長程攻擊武器部署地將列入戰略武器打擊座標，並在「今年稍後的重要會議」通過。</div></li>
+      <li><div><b>年底修改核武目標。</b>金正植 12/15 說金正恩 12/14 視察「主要核武基地」，核武領域是年底黨中央全會的重點議題；並駁斥國際原子能總署「接近 100 枚彈頭」的估計「遠遠不足」。</div></li>
+      <li><div><b>市場：跌勢主因是 AI，不是北韓。</b>12/9 發射當天韓股 −1.27%；12/11 韓股重挫 5.36%、台股 5.31%，原因是 AI 融資疑慮與聯準會升息。日本三菱重工逆勢小漲。</div></li>
+      <li><div><b>台灣：中俄朝同步對日施壓值得注意。</b>台灣政府未就此表態（未查到）。日本的長程打擊部署也與台海情勢相關，北韓點名日本等於替日本增加「第二條戰線」壓力（推論）。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼北韓選在這一週升級？4 個原因</h2>
+      <p>原因 1、2 來自北韓官方聲明；原因 3、4 來自南韓統一部與媒體分析。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>美韓核諮商重申非核化</h3><p>第 7 次美韓「核諮商小組」（NCG）12/7–8 在華府開會，重申朝鮮半島非核化目標；北韓一週內 3 度批評，稱它是「核戰爭機制」，並說它「為加速核活動提供了動力」。</p></div><div class="ev"><span class="tag">NCG 12/7–8</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>日本部署長程反擊武器</h3><p>日本 12/11 在北海道部署 25 式高速滑翔彈，射程數百公里、目標延伸到約 2,000 公里；同日首相高市早苗公布新 5 年國防計畫，2032 年前國防支出拚到 GDP 3%。</p></div><div class="ev"><span class="tag">北海道部署</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>搶在川習會前表態</h3><p>飛彈發射在 G20 邁阿密峰會與川習會前幾天；南韓統一部官員認為聲明時間點與勞動新聞未刊登，顯示訊息主要對外。</p></div><div class="ev"><span class="tag">G20 前</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>中俄撐腰、籌碼增加</h3><p>金正恩 12/1 首度國事訪問中國（北韓領導人 44 年來首次），聯合聲明沒提「非核化」；加上 2024 年與俄國簽的全面戰略夥伴條約，北韓談判籌碼上升（推論）。</p></div><div class="ev"><span class="tag">訪中 12/1</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>北韓行動</span><span><i class="g"></i>日美韓與其他國家</span><span><i></i>其他</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li><div class="date">2023-09-13</div><div class="what">金普在俄國東方太空發射場會面（「歷史性會晤」舊聞來源）。</div></li>
+        <li><div class="date">2024-06-19</div><div class="what">普丁訪平壤，簽全面戰略夥伴條約。</div></li>
+        <li class="geo"><div class="date">2026-03</div><div class="what">日本首處 25 式高速滑翔彈部署於靜岡富士。</div></li>
+        <li class="key"><div class="date">2026-11-25</div><div class="what">金正恩視察核材料生產設施。</div></li>
+        <li class="key"><div class="date">2026-12-01</div><div class="what">金正恩訪中，與習近平會談。</div></li>
+        <li class="geo"><div class="date">2026-12-07～08</div><div class="what">第 7 次美韓核諮商小組會議。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-12-09～10</div><div class="what"><b>連兩天發射短程彈道飛彈</b>，逾 900 公里。</div></li>
+        <li class="key"><div class="date">2026-12-10～11</div><div class="what">金與正、外務省宣布擁核「永遠不變」。</div></li>
+        <li class="geo"><div class="date">2026-12-11</div><div class="what">日本在北海道部署 25 式；高市公布國防支出計畫。</div></li>
+        <li class="key"><div class="date">2026-12-12</div><div class="what"><b>北韓點名日本長程武器部署地為主要目標</b>。</div></li>
+        <li class="key"><div class="date">2026-12-14～15</div><div class="what">金正恩視察核武基地；北韓宣布年底修改核武目標。</div></li>
+        <li class="key"><div class="date">2026-12 下旬</div><div class="what">勞動黨中央全會，預定通過對日目標與新核武目標。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對發生地與相關國家的影響</div>
+      <h2>日本首次被明確寫進北韓核武打擊名單</h2>
+      <p>影響集中在日本、南韓、美國，以及與北韓同步批評日本的中國與俄國。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">12/9 飛行距離</div><div class="v">約 800 公里</div><div class="d">日本測得 1 枚逾 870 公里</div></div>
+      <div class="tile"><div class="l">12/10 飛行距離</div><div class="v">900+ 公里</div><div class="d">南韓聯參</div></div>
+      <div class="tile"><div class="l">今年發射輪數</div><div class="v">第 20 輪</div><div class="d">韓聯社統計</div></div>
+      <div class="tile"><div class="l">核彈頭估計</div><div class="v">近 100 枚</div><div class="d">IAEA 秘書長格羅西</div></div>
+      <div class="tile"><div class="l">日本 25 式部署</div><div class="v">第 2 處</div><div class="d">第 3 處 2027/3 前</div></div>
+      <div class="tile"><div class="l">25 式射程目標</div><div class="v">約 2,000 公里</div><div class="d">目前數百公里</div></div>
+      <div class="tile"><div class="l">日本國防支出</div><div class="v">GDP 3%</div><div class="d">2032 年前目標</div></div>
+      <div class="tile"><div class="l">韓元</div><div class="v">1,340.5</div><div class="d">12/8 起貶 2.2%</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>日本與南韓</h3><ul class="plain">
+        <li>日本抗議飛彈違反聯合國安理會決議；防衛大臣小泉進次郎說部署是為了「強化嚇阻」。北海道居民擔心成為目標，當地團體 12/5 曾抗議。</li>
+        <li>南韓國家安保室稱發射是「破壞半島和平的嚴重行為」；美韓日 12/10 電話協商。</li>
+        <li>南韓總統李在明 12/13 對 CNBC 說川普與金正恩「都覺得有必要見面」，主張先凍結核武作為過渡。</li>
+        <li>美韓 12/10 同意重啟核動力潛艦會談。</li>
+      </ul></div>
+      <div class="card"><h3>中國與俄國</h3><ul class="plain">
+        <li>中國對日本「軍事化」表示「高度關切」，說部署超出日本「專守防衛」政策。</li>
+        <li>俄國抗議北海道部署是「直接、嚴重的威脅」，並揚言反制。</li>
+        <li>中、俄、北韓一週內都批評日本部署，立場趨同。</li>
+        <li>英國國防參謀長警告俄中伊朝合作加深、同步行動風險升高（僅讀到標題）。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>北韓沒撼動市場：韓股大跌是 AI 融資恐慌，日本軍工股逆勢上漲</h2>
+      <p>基準是飛彈發射前的 12/8 收盤。12/11 亞股重挫的原因是 AI 融資疑慮與聯準會升息，沒有媒體把它歸因於北韓。紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/8 收盤 → 12/15 漲跌幅</p>
+        <p class="chart-sub">各市場當地收盤（%），美股至 12/14</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>發射當天（12/9）：</b>韓股 −1.27%、日經 −1.10%、台股 −0.88%，沒有媒體歸因於飛彈。</li>
+          <li><b>12/11 亞股重挫：</b>韓股 −5.36% 並觸發賣方程式交易暫停機制、日經 −3.76%、台股 −5.31%，原因是 AI 融資疑慮、聯準會升息與美股賣壓。</li>
+          <li><b>韓元：</b>12/8 起貶 2.2% 到 1,340.5，與外資撤出韓股有關。</li>
+          <li><b>三菱重工：</b>12/8 起 +0.76%，表現優於日經；與日本國防預算、北韓點名日本的時間點一致，但沒有媒體明確歸因。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>收盤（12/15）</th><th>單日漲跌</th><th>12/8→12/15</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">^KS11</td><td><b>韓國 KOSPI</b></td><td>韓股</td><td class="num">5,010.04</td><td class="num down">−2.36%</td><td class="num down">−5.97%</td><td>AI 融資與聯準會賣壓，未歸因北韓</td></tr>
+          <tr><td class="num">012450</td><td><b>韓華航太</b></td><td>韓股</td><td class="num">₩675,000</td><td class="num down">−3.30%</td><td class="num down">−5.73%</td><td>12/9 持平、12/10 +0.84%，之後隨大盤下跌</td></tr>
+          <tr><td class="num">064350</td><td><b>現代 Rotem</b></td><td>韓股</td><td class="num">₩69,000</td><td class="num down">−3.77%</td><td class="num up">+0.15%</td><td>12/14 曾漲 5.75%，原因未查到</td></tr>
+          <tr><td class="num">^N225</td><td><b>日經 225</b></td><td>日股</td><td class="num">58,198.21</td><td class="num down">−0.83%</td><td class="num down">−3.02%</td><td>12/11 全球科技股賣壓</td></tr>
+          <tr><td class="num">7011</td><td><b>三菱重工</b></td><td>日股</td><td class="num">¥3,030</td><td class="num up">+0.83%</td><td class="num up">+0.76%</td><td>優於大盤，國防題材（未經媒體歸因）</td></tr>
+          <tr><td class="num">KRW=X</td><td><b>美元兌韓元</b></td><td>匯市</td><td class="num">1,340.51</td><td class="num up">+1.30%</td><td class="num up">+2.20%</td><td>外資撤出韓股，韓元走貶</td></tr>
+          <tr><td class="num">^TWII</td><td><b>加權指數</b></td><td>台股</td><td class="num">36,102.06</td><td class="num down">−2.50%</td><td class="num down">−7.38%</td><td>AI 融資疑慮，未歸因北韓</td></tr>
+          <tr><td class="num">LMT</td><td><b>洛克希德馬丁</b></td><td>美股</td><td class="num">610.31 美元</td><td class="num">0.00%</td><td class="num down">−2.04%</td><td>沒有與北韓相關的變動</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">收盤價為 2026/12/15（美股為 12/14），基準為 12/8；美元兌韓元上漲代表韓元貶值；來源：Yahoo 財經、韓聯社、UPI。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<!-- 05 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>東北亞軍備競賽升溫，中俄朝對日立場合流</h2>
+      <p>影響透過日本反擊能力、北韓核擴張與大國陣營化三條路徑擴散。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>日本反擊能力</h3><ul class="plain small">
+        <li>日本部署長程反擊武器 → 北韓點名為目標 → 強化高市「GDP 3%」國防預算的理由。</li>
+        <li>但也增加部署地居民的反對壓力，沖繩知事反對未經地方同意擴大部署。</li>
+      </ul></article>
+      <article class="card"><h3>北韓核擴張</h3><ul class="plain small">
+        <li>年底全會可能加速核材料生產或部署戰術核武。</li>
+        <li>IAEA 警告豐溪里第 7 次核試仍有可能。</li>
+        <li>南韓推動核動力潛艦，日本出現非核三原則的討論（單一來源）。</li>
+      </ul></article>
+      <article class="card"><h3>陣營化</h3><ul class="plain small">
+        <li>中國接待金正恩且不提非核化，俄國與北韓有互助條約，三國同步批評日本。</li>
+        <li>中國官媒把日本描述為破壞區域和平的一方。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>以下依北韓官方聲明、南韓統一部、IAEA、美聯社與 CBS 引述學者整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card alt"><div class="prob">劇本 A · 基本情境（惡化）</div><h3>年底全會把升級寫成政策</h3><ul class="plain small">
+        <li>正式通過對日目標與新核武目標，可能再試射高超音速滑翔彈頭版本的 KN-23。</li>
+        <li>IAEA 警告可能進行第 7 次核試。</li>
+      </ul><p class="trig">觸發條件：全會通過新核武目標、日本續推第 3 處部署。</p></article>
+      <article class="card"><div class="prob">劇本 B · 緩和</div><h3>經中國牽線恢復美朝對話</h3><ul class="plain small">
+        <li>分析人士認為北京可能居中協調；李在明說雙方「都覺得有必要見面」，主張先凍結。</li>
+        <li>復旦大學吳心伯：若美國堅持非核化「不會有結果」。</li>
+      </ul><p class="trig">觸發條件：美國接受「凍結」而非「非核化」作為起點。</p></article>
+      <article class="card"><div class="prob">劇本 C · 僵持</div><h3>凍結對峙、事實上承認擁核</h3><ul class="plain small">
+        <li>前美國國務院官員卡林：「北韓是擁核國家已是既成事實。」</li>
+        <li>韓國學者安燦一：發射主要是外交上博取關注，不是技術突破。</li>
+      </ul><p class="trig">觸發條件：雙方都不讓步，也不進一步升級。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>12 月下旬勞動黨中央全會</b>：對日目標與核武目標的正式文字。</li>
+      <li><b>北韓下一次試射</b>：是否試射高超音速或中長程飛彈。</li>
+      <li><b>日本 2027 年 3 月前</b>：九州蝦野第 3 處 25 式部署。</li>
+      <li><b>南韓國防部長訪美</b>：與美國國防部長赫格塞斯會談。</li>
+      <li><b>川習會後</b>：中國是否扮演美朝中間人。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 07 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>誰受傷、誰受惠</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。標註「推論」的是本報告的分析。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>日本國防工業</h3><span class="tag good">利多</span></div><p>國防預算拉高到 GDP 3%，飛彈與防空需求增加（推論）。</p><div class="data">三菱重工 12/8→12/15 +0.76%</div></article>
+      <article class="card"><div class="top"><h3>南韓國防工業</h3><span class="tag good">利多</span></div><p>北韓威脅與核動力潛艦計畫支撐長期需求，但短期隨大盤下跌。</p><div class="data">韓華航太 −5.73%</div></article>
+      <article class="card"><div class="top"><h3>南韓整體股市</h3><span class="tag bad">利空</span></div><p>地緣風險是「韓國折價」的原因之一，但本週主因是 AI 賣壓。</p><div class="data">KOSPI −5.97%</div></article>
+      <article class="card"><div class="top"><h3>日本海航運與航空</h3><span class="tag">影響有限</span></div><p>飛彈落在日本經濟海域外，航行警告限於日本海。</p><div class="data">未見航線調整報導</div></article>
+      <article class="card"><div class="top"><h3>北海道地方經濟</h3><span class="tag">需留意</span></div><p>居民擔心成為打擊目標，可能影響觀光與地方觀感（推論）。</p><div class="data">上富良野駐屯地</div></article>
+      <article class="card"><div class="top"><h3>美國國防工業</h3><span class="tag">影響有限</span></div><p>股價沒有與北韓相關的變動。</p><div class="data">洛克希德馬丁 −2.04%</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>北韓點名日本，等於在台海之外替日本多開一條戰線</h2>
+      <p>台灣最該關心的不是飛彈本身，而是日本反擊能力受到牽制，以及中俄朝立場越來越一致。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li>台灣外交部、陸委會、國防部未就這次發射或北韓對日聲明表態（未查到）。</li>
+        <li>金正恩 12/1 訪中時，台灣媒體關注他表態支持「一個中國原則」。</li>
+        <li>經濟日報、自由時報、公視、民視 12/15 都以「日本成重要目標」為標題。</li>
+        <li>台股 12/8 起跌 7.38%、台積電跌 6.10%，新聞歸因於 AI 融資賣壓，北韓因素很小。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>日本的「第二條戰線」：</b>九州、北海道的長程打擊部署也與台海有事相關，北韓把它們列為目標，等於牽制日本在台海的角色。</li>
+        <li><b>陣營化：</b>中國的「最特殊」關係、俄國的抗議、北韓的威脅，讓台灣安全規劃要面對更緊密的中俄朝集團。</li>
+        <li><b>同時危機：</b>南韓《每日經濟》報導美國專家警告朝鮮半島與台海可能同時出事（僅讀到標題）。</li>
+        <li><b>日常生活：</b>沒有發現直接影響，航行警告限於日本海。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>國防與外交決策</b></td><td><span class="tag">需留意</span></td><td>中俄朝合流與日本受牽制（推論）。</td></tr>
+          <tr><td><b>赴日、赴韓旅客</b></td><td><span class="tag">影響有限</span></td><td>飛彈落在海上，未見航線調整。</td></tr>
+          <tr><td><b>台股投資人</b></td><td><span class="tag">影響有限</span></td><td>同期下跌由 AI 融資疑慮主導。</td></tr>
+          <tr><td><b>對韓出口廠商</b></td><td><span class="tag">需留意</span></td><td>韓元走貶可能影響報價（推論）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 09 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>同一件事，各家媒體怎麼報</h2>
+      <p>路透強調「點名日本」，韓聯社強調美韓核諮商，美聯社把飛彈放進川習會的外交脈絡，中國官媒則把日本描述為破壞者。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>路透社</td><td>政策轉向</td><td>北韓將修改核武擴張計畫，點名日本為目標</td><td>日本 25 式是觸發點</td></tr>
+          <tr><td>美聯社</td><td>外交時機</td><td>金正恩訪中後幾天恢復試射</td><td>川習會前發射</td></tr>
+          <tr><td>韓聯社</td><td>美韓同盟</td><td>北韓稱美韓核諮商是核武擴張的「動力」</td><td>統一部的解讀</td></tr>
+          <tr><td>半島電視台</td><td>違抗非核化</td><td>北韓設定核武目標，無視非核化呼籲</td><td>IAEA、中國「高度關切」</td></tr>
+          <tr><td>中央日報（韓）</td><td>日本部署細節</td><td>北韓威脅打擊日本長程飛彈部署地</td><td>中俄同步抗議</td></tr>
+          <tr><td>中國日報、CGTN</td><td>批評日本</td><td>日本軍備擴張損害區域和平</td><td>日本是破壞者</td></tr>
+          <tr><td>經濟日報、自由時報、公視</td><td>日本成目標</td><td>北韓年底擬調整核計畫 警告日本成重要目標</td><td>沿用路透角度</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>12/9、12/10 連兩天發射短程彈道飛彈。</li>
+        <li>北韓把日本長程武器部署地列為主要目標，年底全會將修改核武目標。</li>
+      </ul></div>
+      <div class="card"><h4>報導差異與閱讀提醒</h4><ul class="plain small">
+        <li><b>「金普峰會」是舊聞：</b>網路上流傳的「歷史性會晤」報導是 2023 年 9 月的文章，網頁顯示的日期只是瀏覽當下的時間。</li>
+        <li><b>飛彈型號未證實：</b>南韓軍方消息說可能是增程版 KN-23，北韓官媒至 12/11 都沒報導發射。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>12/9 飛行距離</td><td>約 800 公里（南韓聯參）</td><td>逾 870 公里（日本防衛省）</td><td>追蹤單位不同，日本測得不規則軌跡</td></tr>
+          <tr><td>距離單位</td><td>800 公里</td><td>500 英里（CBS）</td><td>同一數字的英制換算</td></tr>
+          <tr><td>金正植職稱</td><td>黨中央委員會第一副部長（韓聯社）</td><td>軍需工業部第一副部長（中央日報）</td><td>翻譯與資料來源不同</td></tr>
+          <tr><td>日本部署日</td><td>12/11 週五</td><td>「週五 12/12」（部分媒體）</td><td>12/12 是週六，後者有誤</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方說法與公開報導，資料截至 2026 年 12 月 15 日。北韓官方說法經韓聯社、路透轉述；部分台灣媒體與路透報導僅讀到標題，已在內文註明。</p>
+    </div>
+    <div class="src-group">官方資料</div>
+    <ol class="sources">
+      <li><a href="https://www.mfa.gov.cn/eng/wjb/zzjg_663340/yzs_663350/xwlb_663352/202612/t20261203_12072595.html" target="_blank" rel="noopener">中國外交部 — 習近平與金正恩會談新聞稿（12/3）</a></li>
+      <li><a href="https://www.voachinese.com/a/7267776.html" target="_blank" rel="noopener">美國之音中文 — 2023 年金普會報導（「歷史性會晤」原文，2023/9/14）</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="3">
+      <li><a href="https://en.yna.co.kr/view/AEN20261215000752315" target="_blank" rel="noopener">韓聯社 — N. Korea cites NCG talks as 'impetus' for nuclear buildup（12/15）</a></li>
+      <li><a href="https://en.yna.co.kr/view/AEN20261210009953315" target="_blank" rel="noopener">韓聯社 — N. Korea fires multiple SRBMs ahead of G20（12/10）</a></li>
+      <li><a href="https://en.yna.co.kr/view/AEN20261210012100315" target="_blank" rel="noopener">韓聯社 — Nuclear status 'will remain unchanged forever'（12/10）</a></li>
+      <li><a href="https://en.yna.co.kr/view/AEN20261211000651315" target="_blank" rel="noopener">韓聯社 — N. Korea calls 'denuclearization' its enemy（12/11）</a></li>
+      <li><a href="https://en.yna.co.kr/view/AEN20261214002651315" target="_blank" rel="noopener">韓聯社 — Lee says both Trump, Kim feel need for talks（12/14）</a></li>
+      <li><a href="https://www.thestar.com.my/news/world/2026/12/13/north-korea-warns-japan039s-missile-deployments-will-become-targets-for-its-strategic-weapons" target="_blank" rel="noopener">路透（The Star 轉載）— Japan's missile deployments will become targets（12/13）</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/15/north-korea-sets-nuclear-programme-goals-defying-calls-to-denuclearise" target="_blank" rel="noopener">Al Jazeera — North Korea sets nuclear programme goals（12/15）</a></li>
+      <li><a href="https://www.koreajoongangdaily.com/korea/north-korea-threatens-to-target-japans-longrange-missile-deployment-sites/13020527" target="_blank" rel="noopener">Korea JoongAng Daily — Threatens to target Japan's deployment sites（12/13）</a></li>
+      <li><a href="https://thedefensepost.com/2026/12/13/north-korea-threatens-to-aim-strategic-weapons-at-japans-glide-missile-bases/" target="_blank" rel="noopener">The Defense Post — Strategic weapons at Japan's glide missile bases（12/13）</a></li>
+      <li><a href="https://www.cp24.com/news/world/2026/12/10/north-korea-fires-ballistic-missiles-into-sea-for-second-straight-day/" target="_blank" rel="noopener">AP（CP24 轉載）— Missiles for second straight day（12/10）</a></li>
+      <li><a href="https://www.cbsnews.com/news/north-korea-donald-trump-xi-summit-ballistic-missiles-florida/" target="_blank" rel="noopener">CBS News — Missiles ahead of Trump-Xi summit（12/9）</a></li>
+      <li><a href="https://www.aerotime.aero/articles/north-korea-ballistic-missile-launches-december-2026" target="_blank" rel="noopener">AeroTime — Missiles for second consecutive day（日本防衛省數據，12/10）</a></li>
+      <li><a href="https://aljazeera.com/news/2026/12/2/n-koreas-kim-pledges-most-special-ties-with-china-in-talks-with-xi" target="_blank" rel="noopener">Al Jazeera — Kim pledges 'most special' ties with China（12/2）</a></li>
+    </ol>
+    <div class="src-group">台灣媒體</div>
+    <ol class="sources" start="16">
+      <li><a href="https://money.udn.com/" target="_blank" rel="noopener">經濟日報 — 北韓年底擬調整核計畫 警告日本成重要目標（12/15，僅讀標題）</a></li>
+      <li><a href="https://news.ltn.com.tw/" target="_blank" rel="noopener">自由時報 — 金正恩視察核武基地！北韓點名日本（12/15，僅讀標題）</a></li>
+      <li><a href="https://www.cna.com.tw/" target="_blank" rel="noopener">中央社 — 高市揭日本新 5 年國防支出計畫（12/11）、習金會迴避北韓無核化（12/4，僅讀標題）</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="19">
+      <li><a href="https://finance.yahoo.com/quote/%5EKS11/" target="_blank" rel="noopener">Yahoo 財經 — KOSPI、韓華航太、現代 Rotem、日經 225、三菱重工、韓元、加權指數、洛克希德馬丁</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 15 日。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'韓國 KOSPI', s:'5,010（12/15）', v:-5.97},
+    {l:'韓華航太', s:'₩675,000', v:-5.73},
+    {l:'現代 Rotem', s:'₩69,000', v:0.15},
+    {l:'日經 225', s:'58,198', v:-3.02},
+    {l:'三菱重工', s:'¥3,030', v:0.76},
+    {l:'美元兌韓元', s:'1,340.5', v:2.20},
+    {l:'加權指數', s:'36,102', v:-7.38},
+    {l:'洛克希德馬丁', s:'610.31 美元', v:-2.04}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

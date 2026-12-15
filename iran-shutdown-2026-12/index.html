@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>伊朗全國停班與石油出口歸零解讀</title>
+<meta name="description" content="伊朗 12 月 9 日、12 日兩度全國停班：流感、缺氣與美國海上封鎖，油價、市場反應與對台灣油價的影響。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#a8620c;
+  --accent-ink:#8a4f08;
+  --accent-wash:rgba(168,98,12,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#14110d;
+  --hero-ink:#f4f1ea;
+  --hero-ink-2:#a9a192;
+  --hero-accent:#e8a64c;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#e0a04a; --accent-ink:#ecb86e; --accent-wash:rgba(224,160,74,.14);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f0c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#e0a04a; --accent-ink:#ecb86e; --accent-wash:rgba(224,160,74,.14);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f0c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">能源・地緣政治 · 伊朗 · 資料截至 2026 年 12 月 15 日</p>
+      <h1>伊朗一週兩度全國停班：流感加缺氣，美國封鎖讓石油出口歸零</h1>
+      <p class="lede">伊朗政府 12 月 9 日、12 日兩度下令全國公家機關與公共場所停班，學校改線上到 12 月 21 日。官方說主因是流感、其次是省燃料；背後是戰爭炸壞的天然氣田、冬季供氣缺口，以及美國自 7 月重啟的海上封鎖。美國財長貝森特 12 日宣稱封鎖「實際上切斷」伊朗對中國的石油出口。</p>
+    </div>
+    <div class="stmt" aria-label="伊朗石油出口">
+      <div class="k">伊朗原油出口（IMF、Kpler）</div>
+      <div class="range">約 0<small>戰前每日約 180 萬桶</small></div>
+      <div class="was">9 月起歸零 · 美國 7/14 重啟海上封鎖</div>
+      <div class="stmt-row">
+        <div><div class="v">430</div><div class="l">冬季供氣缺口（百萬立方公尺／日）</div></div>
+        <div><div class="v">300 萬+</div><div class="l">里亞爾兌 1 美元（歷史低點）</div></div>
+        <div><div class="v">80%+</div><div class="l">通膨率（IMF）</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>伊朗停擺的 8 個重點</h2>
+      <p>一句話：伊朗冬天缺氣、缺錢、又遇流感，停班是症狀；石油出口歸零才是美國施壓的核心戰果。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>一週兩度全國停班。</b>政府發言人莫哈傑拉尼 12/8 宣布 12/9（週三）全國放假，12/11 再宣布 12/12（週六）停班；德黑蘭與多數省分學校線上授課到 12/21，體育場館 12/8–10 關閉。</div></li>
+      <li><div><b>官方理由：流感為主、省燃料為輔。</b>流感檢體陽性率 44.8%、至少 11 人死亡；半島電視台引述官方說流感是主要原因，阿聯《The National》則同時強調供暖危機。</div></li>
+      <li><div><b>冬季天然氣缺口約每日 4.3 億立方公尺。</b>政府 11 月預估冬季尖峰缺口約 430 百萬立方公尺／日；3 月南帕斯氣田遭空襲，損失 28% 產能（約 230），目前約修復 100。</div></li>
+      <li><div><b>美國海上封鎖讓石油出口歸零。</b>美國 4/13 首度封鎖伊朗港口、6/18 解除，和解備忘錄破局後 7/14 重啟；伊朗原油出口從戰前每日約 180 萬桶降到 9 月起幾乎為 0。</div></li>
+      <li><div><b>貝森特：「封鎖已切斷伊朗對中國的石油出口」。</b>他 12/12 在 X 發文；美軍中央司令部說 7 月中以來已讓伊朗少賺逾 350 億美元。伊朗代理石油部長稱這是華府的「吹牛比賽」。</div></li>
+      <li><div><b>里亞爾跌破 300 萬兌 1 美元。</b>12 月初創歷史低點，12/9 約 293 萬；IMF 估通膨連續數月超過 80%，工資只夠支付家庭基本開銷約四分之一。</div></li>
+      <li><div><b>油價反而下跌。</b>布蘭特原油從 12/8 的 90.75 美元跌到 12/14 的 84.78 美元（−6.6%），12/11 單日跌約 6%，市場把伊朗困境解讀為「談判壓力上升」。</div></li>
+      <li><div><b>台灣直接影響小。</b>台灣不買伊朗原油；中油 12/7–13 汽柴油價格連續凍漲（92 無鉛每公升 31.2 元），自 2/28 起穩價機制累計吸收約 370.7 億元。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼伊朗會缺氣到停班？4 個原因</h2>
+      <p>原因 1、2 來自伊朗官方與國營天然氣公司；3、4 來自美方說法與分析師。德黑蘭大學學者阿瑪迪安認為缺能是多年老問題，與戰爭和封鎖關係不大，看法並不一致。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>戰爭炸壞南帕斯氣田</h3><p>美以 2/28 開戰後，3 月南帕斯處理廠遭空襲，損失約 28% 的天然氣產能（約每日 2.3 億立方公尺），至今只修復約 1 億，全面修復可能要到 2028 年。</p></div><div class="ev"><span class="tag">產能 −28%</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>冬季用氣暴增</h3><p>伊朗約 70% 能源靠天然氣。12/7 家庭與商業用氣達每日 5.57 億立方公尺，寒流下尖峰可能到 6.5 億；國營天然氣公司要求用量減 10%，政府要求公家機關減 20%、辦公室溫度維持 18 度。</p></div><div class="ev"><span class="tag">用氣 557 → 650</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>海上封鎖斷了石油收入與零件</h3><p>美國封鎖伊朗港口並撤銷石油、銀行豁免，石油收入歸零，外匯短缺，連修復氣田的設備都難進口。貝森特形容這是「軍事行動、海上封鎖與經濟攻勢」三管齊下。</p></div><div class="ev"><span class="tag">少賺 $350 億+</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>流感高峰撞上能源危機</h3><p>停班同時能減少群聚與省下供暖用氣。衛生部副部長預估流感還會延續 3–4 週，因此停班可能再發生。</p></div><div class="ev"><span class="tag">陽性率 44.8%</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>能源與停班</span><span><i class="g"></i>戰爭與封鎖</span><span><i></i>其他</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="geo"><div class="date">2026-02-28</div><div class="what">美國與以色列對伊朗開戰。</div></li>
+        <li class="geo"><div class="date">2026-03-17/18</div><div class="what">南帕斯氣田處理廠遭炸，產能損失 28%。</div></li>
+        <li class="geo"><div class="date">2026-04-13</div><div class="what">美國首度海上封鎖伊朗港口。</div></li>
+        <li><div class="date">2026-06-18</div><div class="what">停火與和解備忘錄，封鎖暫停。</div></li>
+        <li class="geo key"><div class="date">2026-07-14</div><div class="what"><b>備忘錄破局，美國重啟封鎖</b>，撤銷石油與銀行豁免。</div></li>
+        <li class="geo"><div class="date">2026-09 至 10 月</div><div class="what">伊朗原油出口歸零；10 月中最後一批貨在中國卸完。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li><div class="date">2026-11-16</div><div class="what">政府預估冬季缺氣每日 4.3 億立方公尺；11/22 起輪流停電。</div></li>
+        <li class="key"><div class="date">2026-12-09</div><div class="what"><b>第一次全國停班</b>（12/8 宣布）。</div></li>
+        <li><div class="date">2026-12-11</div><div class="what">宣布第二次停班；德黑蘭大學學生抗議宿舍與校園關閉；國際油價單日跌約 6%。</div></li>
+        <li class="key"><div class="date">2026-12-12</div><div class="what"><b>第二次全國停班</b>；貝森特發文稱封鎖切斷對中國出口。</div></li>
+        <li><div class="date">2026-12-21</div><div class="what">線上授課預定結束（伊朗曆阿札爾月底）。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對發生地與相關國家的影響</div>
+      <h2>伊朗百姓缺暖氣、缺電又通膨，中國則換別家的油</h2>
+      <p>受衝擊最大的是伊朗民生；中國、伊拉克透過石油與天然氣貿易受到牽連。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">供氣恐不足省分</div><div class="v">11 / 31</div><div class="d">含德黑蘭</div></div>
+      <div class="tile"><div class="l">家庭商業用氣</div><div class="v">5.57 億</div><div class="d">立方公尺／日（12/7）</div></div>
+      <div class="tile"><div class="l">輪流停電</div><div class="v">每週 2–3 小時</div><div class="d">11/22 起</div></div>
+      <div class="tile"><div class="l">流感死亡</div><div class="v">至少 11 人</div><div class="d">15 歲以下占病例 43.3%</div></div>
+      <div class="tile"><div class="l">原油產量</div><div class="v">約 220 萬桶</div><div class="d">每日；戰前 320 萬</div></div>
+      <div class="tile"><div class="l">伊朗占中國進口</div><div class="v">13.6%</div><div class="d">2025 年（Kpler）</div></div>
+      <div class="tile"><div class="l">輸伊拉克天然氣</div><div class="v">約 200 萬</div><div class="d">立方公尺／日；原本逾 1,000 萬</div></div>
+      <div class="tile"><div class="l">必需品進口外匯</div><div class="v">150 億美元</div><div class="d">央行總裁：截至 12 月底的 9 個月</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>伊朗</h3><ul class="plain">
+        <li>水泥、石化廠被限氣，扎格羅斯石化關閉一座甲醇廠；電廠改燒重油。</li>
+        <li>央行總裁赫馬提說要「不惜一切」恢復石油外匯收入。</li>
+        <li>政府把美國施壓稱為「混合戰」，外交部稱制裁是「反人類罪」。</li>
+        <li>學生抗議停班關宿舍，科學部長讓博士生可留宿；目前未見更大規模街頭抗議。</li>
+      </ul></div>
+      <div class="card"><h3>中國與區域</h3><ul class="plain">
+        <li>中國山東地煉改買沙烏地、伊拉克、巴西、安哥拉等原油；青島港的伊朗油進口降到每日約 15 萬桶。</li>
+        <li>中國 1–11 月原油進口年減 14%，但 11 月單月增 20%（兩個數字分別是累計與單月）。</li>
+        <li>伊拉克失去伊朗天然氣，電力供應更吃緊。</li>
+        <li>伊朗石油出口商公會：封鎖解除後中國仍會回頭買伊朗油。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>市場把伊朗困境讀成「和談機率上升」，油價與油輪股下跌</h2>
+      <p>伊朗出口歸零早已反映在價格裡；12/11 油價重挫是因為和平談判預期。同期台股大跌主因是美國通膨與 AI 股，不是伊朗。紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/8（宣布停班前）到最新收盤的累計漲跌幅</p>
+        <p class="chart-sub">收盤漲跌（%）；油價與美股為 12/14，台股與港股為 12/15</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>油價：</b>布蘭特 12/8 收 90.75 美元，12/11 單日跌約 6% 至 84.77 美元，起因是伊朗和談預期（海灣新聞標題）；高盛估油價仍含每桶約 27 美元地緣風險溢價。</li>
+          <li><b>油輪股：</b>Frontline 跌 19.4%，和談若成真、戰爭運費溢價會消失（推論）。</li>
+          <li><b>台股：</b>加權指數 12/11 重挫 2,065.73 點（−5.31%），主因美國 11 月 CPI 3.7%、費半跌 4.69% 與 AI 融資疑慮；台塑化跟著油價與大盤跌 16.8%。</li>
+          <li><b>中國油企：</b>中石油跌 4.6%、中石化持平，影響有限。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>收盤</th><th>漲跌幅</th><th>期間走勢</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">BZ=F</td><td><b>布蘭特原油</b></td><td>期貨</td><td class="num">84.78 美元</td><td class="num up">+0.01%</td><td class="period">12/8 起 −6.6%</td><td>12/11 和談預期單日跌約 6%；供給過剩也壓抑油價</td></tr>
+          <tr><td class="num">CL=F</td><td><b>WTI 原油</b></td><td>期貨</td><td class="num">77.52 美元</td><td class="num up">+0.4%</td><td class="period">12/8 起 −5.8%</td><td>同上</td></tr>
+          <tr><td class="num">FRO</td><td><b>Frontline</b></td><td>美股</td><td class="num">41.56 美元</td><td class="num down">−7.1%</td><td class="period">12/8 起 −19.4%</td><td>和談預期壓低戰爭運費溢價（推論）</td></tr>
+          <tr><td class="num">6505</td><td><b>台塑化</b></td><td>台股</td><td class="num">70.9</td><td class="num down">−3.0%</td><td class="period">12/8 起 −16.8%</td><td>油價下跌加大盤重挫；個別消息未查到</td></tr>
+          <tr><td class="num">1326</td><td><b>台化</b></td><td>台股</td><td class="num">54.6</td><td class="num down">−3.0%</td><td class="period">12/8 起 −11.7%</td><td>同上</td></tr>
+          <tr><td class="num">2603</td><td><b>長榮</b></td><td>台股</td><td class="num">247.0</td><td class="num down">−1.8%</td><td class="period">12/8 起 −4.8%</td><td>未查到與伊朗相關的原因</td></tr>
+          <tr><td class="num">0857.HK</td><td><b>中國石油</b></td><td>港股</td><td class="num">9.155 港元</td><td class="num up">+1.5%</td><td class="period">12/8 起 −4.6%</td><td>跟隨油價</td></tr>
+          <tr><td class="num">^TWII</td><td><b>加權指數</b></td><td>台股</td><td class="num">36,102.06</td><td class="num down">−2.50%</td><td class="period">12/8 起 −7.4%</td><td>美國通膨、半導體與 AI 疑慮，與伊朗無關</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">基準為 12/8（宣布停班當天）收盤；油價、美股為 12/14 收盤，台股、港股為 12/15 收盤；來源：Yahoo 財經、自由時報。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<!-- 05 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>伊朗油消失後，全球用更貴的替代油補上，霍爾木茲風險仍在</h2>
+      <p>影響透過原油替代、荷莫茲海峽、區域能源三條路徑擴散。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>原油替代與價差</h3><ul class="plain small">
+        <li>每日約 100 萬至 180 萬桶的折價伊朗油消失 → 中國地煉改買中東、巴西油 → 競爭油種被搶，俄國 ESPO 油一度比布蘭特貴 28 美元。</li>
+        <li>山東地煉開工率降到 5 成左右，利潤被擠壓。</li>
+      </ul></article>
+      <article class="card"><h3>荷莫茲海峽</h3><ul class="plain small">
+        <li>9 月底荷莫茲每日流量約 1,300 萬桶，比危機前少約 500 萬桶。</li>
+        <li>伊朗收入歸零，可能以再度干擾海峽換取談判籌碼；革命衛隊 7 月曾威脅中斷中東能源出口。</li>
+      </ul></article>
+      <article class="card"><h3>區域電力與天然氣</h3><ul class="plain small">
+        <li>伊朗輸伊拉克天然氣從每日逾 1,000 萬立方公尺降到約 200 萬，伊拉克電力更吃緊。</li>
+        <li>輸土耳其反而前 9 個月增 27%，顯示伊朗優先維持部分外匯收入。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>以下依伊朗石油出口商公會、高盛、IMF 與 OilPrice 等來源整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>封鎖延續、整個冬天反覆停班</h3><ul class="plain small">
+        <li>輪流停電與停班持續，里亞爾續貶、通膨維持 80% 以上（IMF）。</li>
+        <li>央行說必需品外匯還能撐「數個月」；氣田要到 2028 年才全面修復。</li>
+      </ul><p class="trig">觸發條件：美伊談判沒有突破、寒流持續。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 惡化</div><h3>伊朗干擾荷莫茲海峽換籌碼</h3><ul class="plain small">
+        <li>油價重新上漲、油輪戰爭險保費飆升。</li>
+        <li>亞洲進口國（包括台灣）的原油與液化天然氣成本上升。</li>
+      </ul><p class="trig">觸發條件：革命衛隊扣船、布雷，或美伊軍事衝突升溫。</p></article>
+      <article class="card"><div class="prob">劇本 C · 緩和</div><h3>達成外交協議、解除封鎖</h3><ul class="plain small">
+        <li>海上浮倉的伊朗油湧回市場，油價再跌；高盛估約 27 美元風險溢價可能消退。</li>
+        <li>伊朗要求：解除封鎖、撤銷石油制裁、全面停火。</li>
+      </ul><p class="trig">觸發條件：美伊重新簽署可長期維持的協議。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>是否再宣布停班</b>：流感預計還延續 3–4 週，寒流期間可能再停。</li>
+      <li><b>12/21</b>：學校是否如期恢復實體上課。</li>
+      <li><b>里亞爾匯率</b>：是否再跌破 300 萬兌 1 美元。</li>
+      <li><b>美伊談判消息</b>：油價對「和談」字眼非常敏感。</li>
+      <li><b>中油每週油價公告</b>：油價下跌讓中油減少吸收，是否延續凍漲。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 07 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>誰受傷、誰受惠</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。標註「推論」的是本報告的分析。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>中國獨立煉油廠</h3><span class="tag bad">利空</span></div><p>失去折價伊朗油，只能買較貴的替代油，開工率與利潤下滑。</p><div class="data">山東地煉開工率約 5 成</div></article>
+      <article class="card"><div class="top"><h3>中東其他產油國</h3><span class="tag good">受惠</span></div><p>沙烏地、伊拉克等國填補中國需求，賣得更多（推論）。</p><div class="data">伊朗原占中國進口 13.6%</div></article>
+      <article class="card"><div class="top"><h3>油輪航運</h3><span class="tag">好壞參半</span></div><p>戰爭風險推高運費，但和談預期一出就回落，股價波動大。</p><div class="data">Frontline 12/8 起 −19.4%</div></article>
+      <article class="card"><div class="top"><h3>台灣煉油石化</h3><span class="tag">好壞參半</span></div><p>油價下跌降低原料成本，但存貨跌價與需求疲弱拖累股價（推論）。</p><div class="data">台塑化 −16.8%、台化 −11.7%</div></article>
+      <article class="card"><div class="top"><h3>伊朗本地工業</h3><span class="tag bad">利空</span></div><p>水泥、石化廠被限氣，部分停工。</p><div class="data">扎格羅斯石化關甲醇廠</div></article>
+      <article class="card"><div class="top"><h3>貨櫃航運</h3><span class="tag">影響有限</span></div><p>中東航線風險仍在，但本次停班未直接影響航運（推論）。</p><div class="data">長榮 −4.8%、陽明 −2.8%</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>台灣不買伊朗油，影響透過國際油價與中東航運間接傳來</h2>
+      <p>台灣最關心的是：加油價格、中油負擔，以及荷莫茲海峽的供應風險。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>油價凍漲：</b>中油 12/7–13 汽柴油價格不調整，92 無鉛每公升 31.2 元、95 無鉛 32.7 元、98 無鉛 34.7 元、超級柴油 29.9 元，媒體稱連續 12 週凍漲創紀錄；12/14 當週公告未查到。</li>
+        <li><b>中油吸收成本：</b>政府擴大貨物稅減徵加中油吸收，汽油每公升合計吸收 6.3 元、柴油 6.1 元；自 2/28 起累計約 370.7 億元。</li>
+        <li>台灣官方未針對伊朗停班發表回應（未查到）。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>油價下跌是好消息：</b>布蘭特跌 6.6%，可讓中油減少吸收，但未必會反映成降價。</li>
+        <li><b>荷莫茲風險：</b>台灣原油有相當比例來自中東、液化天然氣部分來自卡達，若海峽受干擾，電價與油價壓力會回來。</li>
+        <li><b>中國需求轉向：</b>中國搶購中東油，可能推高亞洲買家的進口成本。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>開車族、機車族</b></td><td><span class="tag good">暫時穩定</span></td><td>油價凍漲中，國際油價下跌讓凍漲壓力減輕。</td></tr>
+          <tr><td><b>中油與政府財政</b></td><td><span class="tag bad">負擔仍重</span></td><td>累計吸收約 370.7 億元，油價下跌才能慢慢回補。</td></tr>
+          <tr><td><b>石化業</b></td><td><span class="tag">好壞參半</span></td><td>原料成本降，但股價隨油價與大盤走弱。</td></tr>
+          <tr><td><b>航運業</b></td><td><span class="tag">需留意</span></td><td>中東航線的戰爭險與繞道成本仍取決於美伊局勢。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 09 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>同一件事，各家媒體怎麼報</h2>
+      <p>最大差異在「停班主因是流感還是缺能源」，以及美國封鎖到底多有效。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>路透社</td><td>事實報導</td><td>伊朗宣布週六二度停班，因應缺氣與流感</td><td>氣田戰損、減量 20%、學生抗議</td></tr>
+          <tr><td>半島電視台</td><td>流感為主因</td><td>伊朗為遏止流感與燃料短缺停班一天</td><td>引述學者淡化封鎖與能源的關聯</td></tr>
+          <tr><td>The National（阿聯）</td><td>能源與供暖危機</td><td>伊朗全國放假省能源，冬季供暖告急</td><td>里亞爾新低、白宮以停班證明封鎖奏效</td></tr>
+          <tr><td>自由歐洲電台</td><td>能源危機加深</td><td>伊朗關閉公共機構，能源危機惡化</td><td>分析師的缺口數字、貝森特「瀕臨崩潰」說</td></tr>
+          <tr><td>Kurdistan24</td><td>美方說法</td><td>美財長：封鎖已切斷伊朗對中國石油出口</td><td>轉述貝森特 X 貼文</td></tr>
+          <tr><td>自由時報</td><td>台灣油價與台股</td><td>中油油價連 12 凍、台股狂瀉逾 2,000 點</td><td>聚焦國內，伊朗停班本身報導較少</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>12/9、12/12 兩度全國停班，學校線上到 12/21。</li>
+        <li>伊朗冬季缺氣、輪流停電，美國海上封鎖持續。</li>
+      </ul></div>
+      <div class="card"><h4>報導差異與閱讀提醒</h4><ul class="plain small">
+        <li><b>停班主因：</b>官方說流感優先，部分媒體標題只寫「省能源」，閱讀時要留意。</li>
+        <li><b>封鎖成效：</b>美方說出口「歸零」，伊朗說是「吹牛」；Kpler 與 IMF 數據支持出口幾乎為 0。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>冬季缺氣量</td><td>每日 4.3 億立方公尺（伊朗政府）</td><td>每日 4 億（FT）／戰前 2.5–3 億（分析師）</td><td>預估時點與基準不同</td></tr>
+          <tr><td>已修復產能</td><td>約 1 億立方公尺／日（半島）</td><td>8,600 萬（Trend）／受損產能的 40%（國營天然氣公司）</td><td>統計時點與定義不同</td></tr>
+          <tr><td>南帕斯遇襲日期</td><td>3 月 18 日</td><td>3 月 17 日</td><td>時區或報導來源差異</td></tr>
+          <tr><td>中國原油進口</td><td>1–11 月年減 14%</td><td>11 月年增 20%</td><td>一個是累計、一個是單月，兩者都對</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方說法與公開報導，資料截至 2026 年 12 月 15 日。不同媒體的數字可能因時間點不同略有出入（見第 9 節）。</p>
+    </div>
+    <div class="src-group">官方資料</div>
+    <ol class="sources">
+      <li><a href="https://www.kurdistan24.net/en/story/959623" target="_blank" rel="noopener">美國財政部長貝森特 X 貼文（經 Kurdistan24 轉述，12/12）</a></li>
+      <li><a href="https://www.ey.gov.tw/Page/88F151FFCE5C741E/acca735b-ea20-47d2-a6f7-2ac8566ca6ce" target="_blank" rel="noopener">行政院 — 油價平穩措施說明</a></li>
+      <li><a href="https://www.moea.gov.tw/MNS/populace/news/wHandNews_File.ashx?file_id=129212" target="_blank" rel="noopener">經濟部 — 油價比較表（115.12.14）</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="4">
+      <li><a href="https://gvwire.com/2026/12/11/iran-announces-second-shutdown-on-saturday-to-face-gas-shortages-flu-spread/" target="_blank" rel="noopener">Reuters（GV Wire 轉載）— Iran announces second shutdown on Saturday（12/11）</a></li>
+      <li><a href="https://www.aljazeera.com/economy/2026/12/9/iran-orders-one-day-shutdown-to-curb-flu-surge-and-fuel-shortages" target="_blank" rel="noopener">Al Jazeera — Iran orders one-day shutdown to curb flu surge and fuel shortages（12/9）</a></li>
+      <li><a href="https://www.aljazeera.com/economy/2026/12/13/irans-authorities-defiant-as-us-eyes-squeezed-chinese-oil-exports" target="_blank" rel="noopener">Al Jazeera — Iran's authorities defiant as US eyes squeezed Chinese oil exports（12/13）</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/11/16/iran-braces-for-natural-gas-shortages-during-winter-energy-imbalance" target="_blank" rel="noopener">Al Jazeera — Iran braces for natural gas shortages（11/16）</a></li>
+      <li><a href="https://www.thenationalnews.com/news/gulf/2026/12/09/iran-declares-nationwide-holiday-to-save-energy-as-winter-heating-is-at-risk/" target="_blank" rel="noopener">The National — Iran declares nationwide holiday to save energy（12/9）</a></li>
+      <li><a href="https://oilprice.com/Energy/Energy-General/Iran-Shuts-Down-Public-Institutions-as-Energy-Crisis-Deepens.html" target="_blank" rel="noopener">RFE/RL（OilPrice 轉載）— Iran shuts down public institutions as energy crisis deepens（12/10）</a></li>
+      <li><a href="https://oilprice.com/Energy/Crude-Oil/Irans-Disappearing-Oil-Is-Becoming-Everyones-Problem.html" target="_blank" rel="noopener">OilPrice — Iran's disappearing oil is becoming everyone's problem（9/30）</a></li>
+      <li><a href="https://www.npr.org/2026/07/14/nx-s1-5893257" target="_blank" rel="noopener">NPR — The U.S. is back to blockading Iran（7/14）</a></li>
+      <li><a href="https://gulfnews.com/business/energy/oil-crashes-up-to-6-as-peace-hopes-shifting-politics-shake-energy-markets-1.500782535" target="_blank" rel="noopener">Gulf News — Oil crashes up to 6% as peace hopes shake energy markets（12/11）</a></li>
+    </ol>
+    <div class="src-group">台灣／中文媒體</div>
+    <ol class="sources" start="13">
+      <li><a href="https://ec.ltn.com.tw/article/breakingnews/5664067" target="_blank" rel="noopener">自由時報 — 中油宣布油價連 12 凍 改寫最長凍漲紀錄（12/5）</a></li>
+      <li><a href="https://ec.ltn.com.tw/article/breakingnews/5669744" target="_blank" rel="noopener">自由時報 — 台股狂洩逾 2,000 點（12/11）</a></li>
+      <li><a href="https://cna.com.tw/news/ahel/202610100149.aspx" target="_blank" rel="noopener">中央社 — 中油：汽柴油價格不調整 累計吸收約 267 億元（10/10）</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="16">
+      <li><a href="https://finance.yahoo.com/quote/BZ=F/" target="_blank" rel="noopener">Yahoo 財經 — 布蘭特、WTI、Frontline、台塑化、台化、長榮、中國石油、加權指數</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 15 日。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'布蘭特原油', s:'84.78 美元（12/14）', v:-6.6},
+    {l:'WTI 原油', s:'77.52 美元（12/14）', v:-5.8},
+    {l:'Frontline', s:'41.56 美元（12/14）', v:-19.4},
+    {l:'台塑化', s:'70.9 元（12/15）', v:-16.8},
+    {l:'台化', s:'54.6 元（12/15）', v:-11.7},
+    {l:'長榮', s:'247.0 元（12/15）', v:-4.8},
+    {l:'中國石油', s:'9.155 港元（12/15）', v:-4.6},
+    {l:'加權指數', s:'36,102（12/15）', v:-7.4}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
