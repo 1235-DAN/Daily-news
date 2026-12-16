@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三星 145 億美元收購 Modexus 解讀：押注 AI 資料中心冷卻</title>
+<meta name="description" content="2026 年 12 月 8 日（美東）三星電子宣布以每股 267.35 美元現金、約 145 億美元收購美國冷卻設備商 Modexus（前 Modine），為三星與南韓企業史上最大海外併購。本報告整理三星為何出手、估值爭議、冷卻同業與台灣散熱股反應，以及對台廠的影響。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#2a78d6;
+  --accent-ink:#1f62b3;
+  --accent-wash:rgba(42,120,214,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#0f1115;
+  --hero-ink:#f5f4f0;
+  --hero-ink-2:#a9a8a2;
+  --hero-accent:#7fb2f0;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#141518;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#141518;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">併購解讀 · 三星史上最大收購 · 資料截至 2026 年 12 月 16 日</p>
+      <h1>三星花 145 億美元買「AI 冷氣」：溢價近九成收購百年老廠 Modexus，市場質疑是不是買在高點</h1>
+      <p class="lede">AI 伺服器越來越熱，資料中心需要大型冰水主機和空調箱把熱帶走。2026 年 12 月 8 日美東盤後（台灣 12 月 9 日清晨），三星電子宣布以每股 267.35 美元現金、股權價值約 145 億美元（約 19 兆韓元）收購美國冷卻設備商 Modexus Solutions（11 月剛由 Modine 改名）。這是<b>三星史上最大併購</b>，也是南韓企業最大的海外收購，價格比 Bloomberg 爆料前一天的股價高出約 87.5%。三星要把冷氣事業變成記憶體以外的新成長引擎，但路透引述分析師認為約 30 倍 EBITDA 的價格「時點偏晚」，三星股價宣布後一週跌約 8%。對台灣，業者認為直接影響有限，因為台廠做的是伺服器裡的水冷板，Modexus 做的是機房級大型設備。</p>
+    </div>
+    <div class="stmt" aria-label="三星收購 Modexus 關鍵數字">
+      <div class="k">收購股權價值</div>
+      <div class="range">145<small>億美元</small></div>
+      <div class="was">每股 267.35 美元現金 · 約 19 兆韓元</div>
+      <div class="stmt-row">
+        <div><div class="v">87.5%</div><div class="l">溢價（對 12/4 收盤）</div></div>
+        <div><div class="v">~30 倍</div><div class="l">FY2027 預估 EBITDA</div></div>
+        <div><div class="v">2027 年中</div><div class="l">預計完成</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>8 個重點看懂三星收購 Modexus</h2>
+      <p>懶人包：三星不只賣晶片給 AI，也要賣「讓 AI 不過熱」的設備；代價是很高的溢價。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>145 億美元全現金。</b>每股 267.35 美元，三星以自有現金支付、沒有融資條件；Modexus 完成後成為三星全資子公司，保留經營團隊與威斯康辛總部。</div></li>
+      <li><div><b>破紀錄。</b>超過 2017 年三星買 Harman 的 80 億美元，也超過 SK 海力士 2020 年買 Intel NAND 的 90 億美元，是南韓企業最大海外併購。</div></li>
+      <li><div><b>Modexus 是誰。</b>1916 年創立，員工逾 9,000 人、10 國 29 座工廠；資料中心營收占冰水主機 45%、空調箱 23%，是北美超大型雲端業者的冷卻供應商。</div></li>
+      <li><div><b>為什麼要買。</b>三星執行長盧泰文（TM Roh）說，強化 AI 資料中心冷卻「對三星未來成長至關重要」。配上 2025 年在歐洲收購的 FläktGroup，三星在歐美都有冷卻據點。</div></li>
+      <li><div><b>價格爭議。</b>溢價約 87.5%（對 Bloomberg 報導前的 12/4 收盤），約 30 倍 FY2027 預估 EBITDA；BNK 投資證券分析師認為進場時點偏晚，AI 基建支出 2028 年起可能明顯放緩。</div></li>
+      <li><div><b>股價反應。</b>Modexus 12/9 收 251 美元、+22.7%，12/15 收 253.20 美元，離收購價約 5.6%；三星 12/9 跌 2.46%，12/8→12/15 約 −8.2%。</div></li>
+      <li><div><b>台灣散熱股同步下跌，但主因是大盤。</b>12/8→12/15 奇鋐約 −15.7%、台達電約 −14.5%、雙鴻約 −10.9%，同期加權指數 −7.4%，主因是 AI 股整體賣壓。</div></li>
+      <li><div><b>交易還沒完成。</b>需 Modexus 三分之二股東同意，以及美國反壟斷、CFIUS 外資審查；預計 2027 年中完成，最後期限 2027 年 12 月 8 日。</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼賣晶片和電視的三星要買冷氣公司？</h2>
+      <p>第 1、2 點是三星自己說的；第 3、4、5 點是媒體與分析師的觀察。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>AI 機房的散熱需求暴增</h3><p>一櫃 AI 伺服器的耗電像一棟小樓，熱必須被帶走。Modexus 資料中心營收 FY2026 年增 73% 至逾 11 億美元，2026 年 9 月那季年增 95%；公司目標到 FY2029 資料中心營收每年成長 60～80%。</p></div><div class="ev"><span class="tag">+73%</span><span class="tag">FY2029 目標</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>延續暖通空調（HVAC）布局</h3><p>三星 2024 年與 Lennox 合資，2025 年以 15 億歐元買下歐洲 FläktGroup，光州也在蓋 2,400 億韓元的 HVAC 產線，2028 年初投產，產品含冷卻分配單元（CDU）。</p></div><div class="ev"><span class="tag">FläktGroup</span><span class="tag">光州產線</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>消費電子事業虧損，要找新引擎</h3><p>三星裝置體驗（DX）部門 2026 年第 3 季營業損失約 0.8 兆韓元，連續兩季虧損；財訊分析這是從賣給消費者轉向長約型企業生意。</p></div><div class="ev"><span class="tag">DX 虧損</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>降低對記憶體景氣的依賴</h3><p>Bloomberg Intelligence 與 BNK 分析師都指出三星過度依賴景氣循環劇烈的記憶體。</p></div><div class="ev"><span class="tag">分散風險</span></div></div>
+      <div class="reason"><div class="n">5</div><div><h3>買下大客戶長約</h3><p>Modexus 5 月與一家未具名策略客戶簽下逾 40 億美元的產能協議（2027～2029），預付 1.65 億美元；但長約不保證客戶買足。</p></div><div class="ev"><span class="tag">40 億美元長約</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>交易進展</span><span><i class="g"></i>市場反應</span><span><i></i>其他</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li><div class="date">2025-05</div><div class="what">三星同意以 15 億歐元收購 FläktGroup（11 月完成）</div></li>
+        <li class="geo"><div class="date">2026-01</div><div class="what">黃仁勳稱新一代平台可用 45°C 溫水冷卻、不需冰水主機，Modine 次日跌逾 7%</div></li>
+        <li><div class="date">2026-05-26</div><div class="what">Modine 簽下逾 40 億美元資料中心產能協議</div></li>
+        <li class="geo"><div class="date">2026-11-12</div><div class="what">Bloomberg 首報三星洽購，次日股價 +27.86%</div></li>
+        <li><div class="date">2026-11-16</div><div class="what">Modine 更名為 Modexus Solutions</div></li>
+        <li class="geo"><div class="date">2026-12-04</div><div class="what">Bloomberg 報三星接近 150 億美元交易；MOD 收 142.59 美元</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="geo"><div class="date">2026-12-07</div><div class="what">三星向韓交所稱尚未決定；MOD 收盤 +32.59%</div></li>
+        <li class="key"><div class="date">2026-12-08</div><div class="what"><b>美東盤後宣布簽約</b>，每股 267.35 美元</div></li>
+        <li class="key"><div class="date">2026-12-09</div><div class="what">三星新聞室發布；三星股價 −2.46%、MOD +22.7%</div></li>
+        <li class="geo"><div class="date">2026-12-15</div><div class="what">MOD 收 253.20 美元，距收購價約 5.6%</div></li>
+        <li><div class="date">2027 年中</div><div class="what">預計完成（股東會、HSR、CFIUS 審查）</div></li>
+        <li><div class="date">2027-12-08</div><div class="what">協議最後期限（監管延宕可延至 2028-06-08）</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對發生地與相關國家的影響</div>
+      <h2>南韓創海外併購紀錄，美國要審外資與國防出口</h2>
+      <p>Modexus 是美國企業，三星是南韓企業；交易同時牽動兩國資本市場與監管。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">Modexus FY2027 財測營收</div><div class="v">31～32 億美元</div><div class="d">調整後 EBITDA 4.7～5.0 億美元</div></div>
+      <div class="tile"><div class="l">2026 南韓對外併購</div><div class="v">295 億美元</div><div class="d">創紀錄（Dealogic）</div></div>
+      <div class="tile"><div class="l">雙向分手費</div><div class="v">5.25 億美元</div><div class="d">三星若監管未過須付給 Modexus</div></div>
+      <div class="tile"><div class="l">9 月季資料中心營收</div><div class="v">4.40 億美元</div><div class="d">年增 95%；毛利率由 24.4% 降至 19.7%</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>南韓</h3><ul class="plain">
+        <li>三星 12/9 跌 2.5%，大盤 KOSPI 約跌 1.3%，三星跌幅大於大盤。</li>
+        <li>BNK 分析師：以估值看時點偏晚，未來三星可能再收購邏輯晶片公司。</li>
+      </ul></div>
+      <div class="card"><h3>美國</h3><ul class="plain">
+        <li>需通過反壟斷（HSR）與外國投資委員會（CFIUS）審查，並依國防出口管制（ITAR）提出通知。</li>
+        <li>路透提到美國民眾反對資料中心耗水耗電的聲浪，Baird 也提醒成長與反彈之間的拉鋸。</li>
+        <li>分拆後兩年內出售可能涉及稅務問題（Section 355(e)），是交易風險之一。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>被收購的大漲，買家下跌，同業先漲後跌</h2>
+      <p>基準為美股宣布前 12/8 收盤到 12/15 收盤（韓、台股同為 12/8→12/15）。紅漲綠跌依台灣慣例。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/8 → 12/15 累計漲跌幅</p>
+        <p class="chart-sub">由收盤價計算（%）</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>Modexus：</b>從 12/4 的 142.59 美元一路漲到 12/15 的 253.20 美元（約 +77.6%）；剩下約 5.6% 價差，反映市場對交易能否完成仍有疑慮。</li>
+          <li><b>三星：</b>12/9 −2.46%、12/11 −5.89%，市場擔心溢價過高，也受半導體股走弱拖累。</li>
+          <li><b>美歐同業：</b>12/9 Vertiv +3.46%、nVent +4.16%，市場用三星出價重估冷卻股；之後隨 AI 股賣壓回落，Vertiv 12/10 −7.87%。</li>
+          <li><b>台灣散熱股：</b>12/9 雙鴻 +3.03%、高力 +1.24%，奇鋐、台達電、健策下跌；整週跌幅主要跟著大盤。健策 12/11 另公告資訊系統遭攻擊。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>12/15 收盤</th><th>12/9 漲跌</th><th>期間走勢</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">MOD</td><td><b>Modexus</b></td><td>美股</td><td class="num">253.20</td><td class="num up">+22.70%</td><td class="period">12/8 204.57 → +23.8%</td><td>收購協議</td></tr>
+          <tr><td class="num">005930</td><td><b>三星電子</b></td><td>韓股</td><td class="num">171,700 韓元</td><td class="num down">−2.46%</td><td class="period">187,000 → −8.2%</td><td>溢價疑慮、半導體走弱</td></tr>
+          <tr><td class="num">VRT</td><td><b>Vertiv</b></td><td>美股</td><td class="num">168.22</td><td class="num up">+3.46%</td><td class="period">178.85 → −5.9%</td><td>先重估、後隨 AI 股回落</td></tr>
+          <tr><td class="num">TT</td><td><b>Trane</b></td><td>美股</td><td class="num">389.30</td><td class="num up">+1.12%</td><td class="period">408.69 → −4.7%</td><td>同上</td></tr>
+          <tr><td class="num">3017</td><td><b>奇鋐</b></td><td>台股</td><td class="num">2,205</td><td class="num down">−2.68%</td><td class="period">2,615 → −15.7%</td><td>12/11 跌停；AI 股賣壓</td></tr>
+          <tr><td class="num">2308</td><td><b>台達電</b></td><td>台股</td><td class="num">919</td><td class="num down">−3.26%</td><td class="period">1,075 → −14.5%</td><td>權值股全面收黑</td></tr>
+          <tr><td class="num">3324</td><td><b>雙鴻</b></td><td>台股</td><td class="num">765</td><td class="num up">+3.03%</td><td class="period">859 → −10.9%</td><td>12/11 −9.93%</td></tr>
+          <tr><td class="num">8996</td><td><b>高力</b></td><td>台股</td><td class="num">1,100</td><td class="num up">+1.24%</td><td class="period">1,205 → −8.7%</td><td>與 Modexus 關聯較高（財訊）</td></tr>
+          <tr><td class="num">3653</td><td><b>健策</b></td><td>台股</td><td class="num">4,800</td><td class="num down">−4.92%</td><td class="period">4,880 → −1.6%</td><td>12/11 公告遭網攻；12/14 漲停</td></tr>
+          <tr><td class="num">TAIEX</td><td><b>加權指數</b></td><td>台股</td><td class="num">36,102.06</td><td class="num down">−0.88%</td><td class="period">38,976.81 → −7.4%</td><td>美科技股回檔、Oracle 疑慮</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">來源：StockAnalysis、HiStock、口袋學堂、韓聯社系報導；期間漲跌由收盤價推算。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>AI 冷卻成了大廠搶購的資產</h2>
+      <p>這筆交易是一連串冷卻併購中最大的一筆，也把技術路線之爭攤在檯面上。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>冷卻併購潮</h3><ul class="plain small">
+        <li>Trane 收購 LiquidStack、Vertiv 收購 ThermoKey、Ecolab 以 47.5 億美元收購 CoolIT、Schneider 取得 Motivair 控股。</li>
+        <li>對照倍數：Ecolab／CoolIT 約 29 倍、SLB／Kelvion 約 11 倍 EBITDA。</li>
+      </ul></article>
+      <article class="card"><h3>技術路線風險</h3><ul class="plain small">
+        <li>輝達新平台可用 45°C 溫水液冷，用乾冷器就能散熱，可能減少對冰水主機的需求。</li>
+        <li>Modexus 資料中心營收 45% 來自冰水主機，這是估值的最大變數。</li>
+      </ul></article>
+      <article class="card"><h3>亞洲大廠競爭</h3><ul class="plain small">
+        <li>LG 電子 2026 年第 3 季資料中心冷卻訂單約 2.4 兆韓元，是上半年的 4 倍。</li>
+        <li>大金、LG、Vertiv 是主要對手。</li>
+      </ul></article>
+      <article class="card"><h3>AI 資本支出週期</h3><ul class="plain small">
+        <li>BNK：基建支出強到 2027 年，2028 年起可能大幅放緩。</li>
+        <li>若 AI 投資降溫，高價收購可能面臨商譽減損（財訊）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>依官方條款與分析師說法整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>2027 年中順利完成，長約轉為出貨</h3><ul class="plain small">
+        <li>若 FY2029 目標中位數達成，收購倍數可降到約 10.8 倍（財訊試算）。</li>
+      </ul><p class="trig">觸發條件：監管核准、40 億美元長約如期出貨。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 惡化</div><h3>監管卡關或 AI 支出降溫</h3><ul class="plain small">
+        <li>CFIUS 延宕，或溫水液冷普及使冰水主機需求下降。</li>
+        <li>監管失敗時三星需付 5.25 億美元分手費。</li>
+      </ul><p class="trig">觸發條件：美國外資審查收緊、雲端業者縮減資本支出。</p></article>
+      <article class="card"><div class="prob">劇本 C · 擴張</div><h3>三星組出完整機房冷卻平台</h3><ul class="plain small">
+        <li>結合 FläktGroup、Modexus 與光州 CDU 產線，進入超大型雲端業者的整套供應（推論）。</li>
+      </ul><p class="trig">觸發條件：光州 2028 年投產、拿下輝達或雲端業者認證。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>Modexus 股東會</b>：需三分之二同意，日期未查到。</li>
+      <li><b>HSR、CFIUS 審查</b>：結果與時程。</li>
+      <li><b>MOD 價差</b>：12/15 約 5.6%，市場對完成機率的溫度計。</li>
+      <li><b>2027 年 2 月前後</b>：Modexus 下一季財報與長約出貨。</li>
+      <li><b>2027-12-08</b>：協議最後期限。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>誰受惠、誰有壓力</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>機房冰水主機、空調箱</h3><span class="tag">好壞參半</span></div><p>估值被拉高，但溫水液冷可能減少冰水主機需求。</p><div class="data">MOD 12/4→12/15 約 +77.6%</div></article>
+      <article class="card"><div class="top"><h3>大型 HVAC 同業</h3><span class="tag">好壞參半</span></div><p>估值參考提高，但三星帶著資本加入競爭。</p><div class="data">TT 12/8→12/15 約 −4.7%</div></article>
+      <article class="card"><div class="top"><h3>電力＋冷卻整合商</h3><span class="tag">好壞參半</span></div><p>12/9 被重估上漲，之後隨 AI 股回落。</p><div class="data">VRT 12/9 +3.46%、12/10 −7.87%</div></article>
+      <article class="card"><div class="top"><h3>液冷 CDU</h3><span class="tag bad">競爭加劇</span></div><p>Modexus 有機櫃間 CDU，三星光州 2028 年也將生產。</p><div class="data">室內設備（含 CDU）占資料中心營收 19%</div></article>
+      <article class="card"><div class="top"><h3>伺服器水冷板、分歧管</h3><span class="tag">短期中性</span></div><p>台廠強項，與 Modexus 產品不同層級。</p><div class="data">MoneyDJ 引述業者：直接影響有限</div></article>
+      <article class="card"><div class="top"><h3>三星消費電子部門</h3><span class="tag good">轉型機會</span></div><p>從虧損的消費電子轉向長約型企業設備，但財務負擔增加。</p><div class="data">DX 第 3 季虧損約 0.8 兆韓元</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>台廠做「伺服器裡」的散熱，三星買的是「機房」的冷氣，交會點在 CDU</h2>
+      <p>台灣是 AI 伺服器散熱零組件的重要供應地，但這筆收購買的是機房設備，短期直接競爭有限；中長期要看三星是否往伺服器端延伸。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>業者與分析怎麼看</h3><ul class="plain">
+        <li>MoneyDJ 引述台灣業者：交易凸顯散熱在 AI 基礎設施的地位，但機房設備與伺服器散熱零組件的生意模式不同，「現階段對後者的直接影響有限」。</li>
+        <li>財訊分析：高力（板式熱交換器）與 Modexus 關聯最高，可能受惠也可能被三星內化；台達電具 CDU 與電源整合能力，將面對三星系統級競爭；奇鋐、雙鴻的水冷板優勢短期未受破壞。</li>
+        <li>145 億美元含控制權溢價，不宜直接套用在台灣零組件廠估值（財訊）。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li>三星光州 CDU 產線若進入輝達或雲端業者供應鏈，台廠在大型 CDU 的競爭將加劇。</li>
+        <li>溫水液冷普及有利於伺服器端液冷（台廠強項），不利機房冰水主機。</li>
+        <li>台灣散熱股短期仍由 AI 景氣與大盤情緒主導。</li>
+      </ul></div>
+    </div>
+    <div class="note warn" style="margin-top:16px">截至查證時，未查到經濟部針對此案的回應；台灣在 AI 散熱供應鏈的整體市占也無官方統計。市場估計奇鋐在輝達 GB200／GB300 水冷板市占約 40～50%（據報導）。</div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>水冷板、分歧管廠</b></td><td><span class="tag">短期中性</span></td><td>產品層級不同，訂單未受直接影響。</td></tr>
+          <tr><td><b>CDU 與系統整合廠</b></td><td><span class="tag bad">競爭加劇</span></td><td>三星系統級方案進場。</td></tr>
+          <tr><td><b>熱交換器廠</b></td><td><span class="tag">好壞參半</span></td><td>可能成為供應商，也可能被內化。</td></tr>
+          <tr><td><b>散熱股投資人</b></td><td><span class="tag">留意</span></td><td>同期下跌主因是大盤，非這筆交易。</td></tr>
+          <tr><td><b>散熱工程人才</b></td><td><span class="tag good">需求增</span></td><td>國際大廠重金布局，人才價值提升（推論）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>官方講成長引擎，路透講創紀錄與時點，台灣媒體算估值和台廠</h2>
+      <p>同一個「溢價」，各家從不同基準日計算，數字差很多。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>Modexus 8-K／新聞稿</td><td>官方條款</td><td>三星以每股 267.35 美元收購</td><td>確定價值、無融資條件、保留管理層</td></tr>
+          <tr><td>三星新聞室</td><td>官方策略</td><td>擴大 AI 資料中心冷卻</td><td>FläktGroup＋Modexus 全球平台</td></tr>
+          <tr><td>Reuters</td><td>紀錄與質疑</td><td>創紀錄 145 億美元</td><td>南韓最大海外併購、30 倍 EBITDA</td></tr>
+          <tr><td>TechTimes（引 Bloomberg）</td><td>獨家與風險</td><td>三星接近 150 億美元交易</td><td>輝達稱 AI 機櫃可不用冰水主機</td></tr>
+          <tr><td>Data Center Frontier</td><td>產業結構</td><td>資料中心冷卻工業化</td><td>同業併購、LG 訂單</td></tr>
+          <tr><td>鉅亨網</td><td>傳聞階段</td><td>三星傳砸 150 億美元</td><td>交易未定案、毛利率下滑</td></tr>
+          <tr><td>MoneyDJ</td><td>估值與台廠</td><td>進場太晚？30 倍 EBITDA</td><td>台廠直接影響有限</td></tr>
+          <tr><td>財訊</td><td>估值深挖</td><td>87.5% 天價溢價</td><td>48.2 倍 EBITDA、台廠個股分析</td></tr>
+          <tr><td>優分析</td><td>產品結構</td><td>三星買的是哪一段散熱</td><td>冰水主機 45%、空調箱 23%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>每股 267.35 美元、約 145 億美元、全現金。</li>
+        <li>三星史上最大併購。</li>
+        <li>目標是 AI 資料中心冷卻。</li>
+      </ul></div>
+      <div class="card"><h4>閱讀提醒</h4><ul class="plain small">
+        <li><b>150 億 vs 145 億：</b>前者是傳聞階段含債務的估計，後者是官方股權價值。</li>
+        <li><b>Modexus 就是 Modine</b>，11 月 16 日才改名，舊報導用舊名。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>溢價</td><td>87.5%（對 12/4 收盤）</td><td>約 31%（對 12/8 收盤）／逾一倍（對 11 月首報前）</td><td>基準日不同</td></tr>
+          <tr><td>交易金額</td><td>145 億美元（官方股權價值）</td><td>150 億美元（Bloomberg 傳聞，含債）</td><td>口徑不同</td></tr>
+          <tr><td>估值倍數</td><td>30 倍 FY2027 EBITDA（路透）</td><td>48.2 倍 FY2026 EBITDA（財訊）</td><td>用不同年度獲利計算</td></tr>
+          <tr><td>韓元金額</td><td>19 兆</td><td>19.02 兆／19.1 兆</td><td>匯率換算</td></tr>
+          <tr><td>MOD 12/7 漲幅</td><td>+32.6%（收盤）</td><td>+37%～+53%（盤中或不同基準）</td><td>計算時點不同</td></tr>
+          <tr><td>資料中心占營收</td><td>53%（財訊）</td><td>43%（鉅亨）</td><td>分拆前後口徑</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方文件與公開報導，資料截至 2026 年 12 月 16 日。三星新聞室原頁讀取逾時，內容取自轉引。</p>
+    </div>
+    <div class="src-group">官方資料</div>
+    <ol class="sources">
+      <li><a href="https://www.sec.gov/Archives/edgar/data/0000067347/000110465926135799/tm2631533d1_ex99-1.htm" target="_blank" rel="noopener">Modexus — 8-K 新聞稿（12/8）</a></li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/0000067347/000110465926135799/tm2631533d1_8k.htm" target="_blank" rel="noopener">Modexus — 8-K 合併協議摘要（12/9）</a></li>
+      <li><a href="https://news.samsung.com/global/samsung-electronics-to-acquire-modexus-solutions-expanding-ai-data-center-cooling-solutions-for-future-growth" target="_blank" rel="noopener">Samsung Newsroom — 三星收購 Modexus（12/9）</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="4">
+      <li><a href="https://www.khaleejtimes.com/samsung-to-buy-modexus-in-record-145-billion-deal-its-latest-bet-on-data-centre-cooling" target="_blank" rel="noopener">Reuters（Khaleej Times 轉載）— 創紀錄 145 億美元收購（12/9）</a></li>
+      <li><a href="https://www.techtimes.com/articles/332284/20261207/samsung-said-near-15-billion-modine-deal-31-times-ebitda-nvidia-says-ai-racks-skip-chillers.htm" target="_blank" rel="noopener">TechTimes — 三星接近 150 億美元交易（12/7）</a></li>
+      <li><a href="https://networkworld.com/article/4259391/samsung-lays-out-for-14-5b-for-data-center-cooling-specialists-modexus.html" target="_blank" rel="noopener">Network World — 三星砸 145 億美元（12/10）</a></li>
+      <li><a href="https://www.datacenterfrontier.com/cooling/article/55424229/samsung-and-the-industrialization-of-ai-data-center-cooling" target="_blank" rel="noopener">Data Center Frontier — 資料中心冷卻工業化（12 月）</a></li>
+      <li><a href="https://www.trendforce.com/news/2026/12/09/news-samsung-to-buy-modexus-for-14-5b-in-record-deal-expanding-ai-cooling-footprint/" target="_blank" rel="noopener">TrendForce — 三星收購 Modexus（12/9）</a></li>
+      <li><a href="https://www.fool.com/investing/2026/12/09/why-modexus-stock-soared-today/" target="_blank" rel="noopener">The Motley Fool — Modexus 股價為何大漲（12/9）</a></li>
+      <li><a href="https://news.mtn.co.kr/article/2026120908113742301" target="_blank" rel="noopener">MTN — 三星以 19 兆韓元收購（12/9）</a></li>
+    </ol>
+    <div class="src-group">台灣媒體</div>
+    <ol class="sources" start="11">
+      <li><a href="https://www.moneyweekly.com.tw/_Article?AID=268717" target="_blank" rel="noopener">財訊 — 87.5% 天價溢價買百年老廠（12 月）</a></li>
+      <li><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ac62dcef-654f-4733-8da4-3e7ac85f89c3" target="_blank" rel="noopener">MoneyDJ — 進場太晚？價碼 30 倍 EBITDA（12/9）</a></li>
+      <li><a href="https://tw.stock.yahoo.com/news/dj%E5%9C%A8%E7%B7%9A-%E4%B8%89%E6%98%9F%E4%BD%B5%E7%BE%8E%E5%86%B7%E5%8D%BB%E7%B3%BB%E7%B5%B1%E5%BB%A0-%E5%87%B8%E9%A1%AFai%E6%95%A3%E7%86%B1%E5%9C%B0%E4%BD%8D-015200295.html" target="_blank" rel="noopener">MoneyDJ — 三星併美冷卻系統廠，凸顯 AI 散熱地位（12/11）</a></li>
+      <li><a href="https://uanalyze.com.tw/articles/6901762969" target="_blank" rel="noopener">優分析 — 三星買的是哪一段散熱（12/9）</a></li>
+      <li><a href="https://news.cnyes.com/news/id/6684016" target="_blank" rel="noopener">鉅亨網 — 三星傳砸 150 億美元收購（12/8）</a></li>
+      <li><a href="https://finance.technews.tw/2026/12/09/samsung-electronics-to-acquire-modexus-solutions/" target="_blank" rel="noopener">科技新報 — 三星電子收購 Modexus（12/9）</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="17">
+      <li><a href="https://stockanalysis.com/stocks/mod/history/" target="_blank" rel="noopener">StockAnalysis — MOD、VRT、TT 等歷史股價</a></li>
+      <li><a href="https://stockanalysis.com/quote/krx/005930/history/" target="_blank" rel="noopener">StockAnalysis — 三星電子歷史股價</a></li>
+      <li><a href="https://stockanalysis.com/quote/tpe/3017/history/" target="_blank" rel="noopener">StockAnalysis — 奇鋐、台達電、雙鴻、高力等台股歷史股價</a></li>
+      <li><a href="https://www.pocket.tw/school/articles/article-mxfrm1ex/" target="_blank" rel="noopener">口袋學堂 — 12/9 台股收盤</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 16 日。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'Modexus', s:'MOD 253.20', v:23.8},
+    {l:'nVent', s:'NVT 109.31', v:0.0},
+    {l:'健策', s:'3653 4,800', v:-1.6},
+    {l:'Trane', s:'TT 389.30', v:-4.7},
+    {l:'Vertiv', s:'VRT 168.22', v:-5.9},
+    {l:'建準', s:'2421 114', v:-6.2},
+    {l:'加權指數', s:'36,102.06', v:-7.4},
+    {l:'三星電子', s:'005930 171,700', v:-8.2},
+    {l:'高力', s:'8996 1,100', v:-8.7},
+    {l:'雙鴻', s:'3324 765', v:-10.9},
+    {l:'台達電', s:'2308 919', v:-14.5},
+    {l:'奇鋐', s:'3017 2,205', v:-15.7}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

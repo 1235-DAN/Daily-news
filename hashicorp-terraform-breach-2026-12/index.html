@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashiCorp 遭入侵、HCP Terraform 停機 5.5 天解讀</title>
+<meta name="description" content="2026 年 12 月 5 日 HashiCorp 的 CI 系統遭入侵，12 月 9 日確認 HCP Terraform 雲端服務遭未授權存取並全面停機，12 月 15 日才恢復。本報告整理事件經過、軟體供應鏈風險、企業雲端憑證外洩風險、股價與台灣企業該做的事。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#2a78d6;
+  --accent-ink:#1f62b3;
+  --accent-wash:rgba(42,120,214,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#0f1115;
+  --hero-ink:#f5f4f0;
+  --hero-ink-2:#a9a8a2;
+  --hero-accent:#7fb2f0;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#141518;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#141518;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">資安解讀 · 軟體供應鏈攻擊 · 資料截至 2026 年 12 月 16 日</p>
+      <h1>管理全球雲端的「總開關」被闖入：HashiCorp 先丟了發版憑證，再讓 HCP Terraform 停機 5.5 天</h1>
+      <p class="lede">Terraform 是全球企業用來「用程式碼建雲端」的主流工具（基礎設施即程式碼，IaC），它的雲端版 HCP Terraform 保存著客戶連上 AWS、Azure、Google Cloud 的鑰匙。2026 年 12 月 5 日，IBM 旗下的 HashiCorp 發現自家自動化建置系統（CI）遭入侵，駭客透過 2 個被接管的 GitHub 機器人帳號碰了 12 個程式庫；12 月 9 日又確認 HCP Terraform 遭未授權存取，<b>直接把整個服務關掉</b>，12 月 15 日才完全恢復。HashiCorp 說只有「一小部分客戶」受影響，且沒發現有人用偷來的憑證簽發惡意版本；但它沒公布受害人數，也沒說駭客怎麼進來。</p>
+    </div>
+    <div class="stmt" aria-label="HCP Terraform 停機時間">
+      <div class="k">HCP Terraform 停機（推算）</div>
+      <div class="range">~5.5<small>天</small></div>
+      <div class="was">12/9 16:13 UTC → 12/15 約 05:33 UTC</div>
+      <div class="stmt-row">
+        <div><div class="v">12 個</div><div class="l">遭探測的程式庫</div></div>
+        <div><div class="v">2 個</div><div class="l">被接管的機器人帳號</div></div>
+        <div><div class="v">「一小部分」</div><div class="l">受影響客戶（未公布數字）</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>8 個重點看懂 HashiCorp 入侵事件</h2>
+      <p>懶人包：兩條線。一條是「發版工廠」被闖入，可能讓駭客做出看起來合法的惡意更新；另一條是「保管客戶雲端鑰匙」的服務被闖入，所以整個關掉檢查。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>12/5 CI 系統出事。</b>HashiCorp 偵測到建置系統可疑活動；12/7 發布安全公告 HCSEC-2026-64，暫停發布新版本並開始更換憑證。</div></li>
+      <li><div><b>2 個機器人帳號、12 個程式庫。</b>資安公司 Aikido 重建：駭客用 2 個 GitHub 機器人帳號推送「probe-」分支，觸發自動流程讀取機密，至少 6 個程式庫（含 Vault、Packer 與 AWS／Azure／Google 的 Terraform 外掛）的憑證外洩。</div></li>
+      <li><div><b>12/9 關掉 HCP Terraform。</b>台灣時間 12/10 凌晨 0:13，HashiCorp 確認 HCP Terraform 環境遭未授權存取，暫停服務圍堵。</div></li>
+      <li><div><b>「一小部分客戶」受影響。</b>12/11 更新說已直接通知受影響客戶，但沒公布數字，也沒說讀取了哪些資料。</div></li>
+      <li><div><b>停機約 5.5 天。</b>12/15 宣布完全恢復，並把所有客戶的「自動套用」（auto-apply）關掉，要客戶自己確認後再開。</div></li>
+      <li><div><b>簽章說法有分歧。</b>HashiCorp 說主要簽章金鑰 Signore1 沒有外洩證據、12/4～12/12 沒有未授權簽章；Aikido 則說能存取簽章服務的憑證已被偷。兩者談的是不同東西。</div></li>
+      <li><div><b>自架版不受影響。</b>企業自己架設的 Terraform、Vault、Consul 等不在受影響範圍；HashiCorp 已驗證自家發布的版本沒被竄改。</div></li>
+      <li><div><b>股市幾乎沒反應。</b>IBM 12/4→12/14 僅 +0.05%；GitLab、CrowdStrike 等同期下跌，但新聞未歸因於此事件，主因是 AI 股賣壓與 Fed 升息。</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼這次比「原始碼外洩」更危險？</h2>
+      <p>HashiCorp 本身只說「CI 系統可疑活動」與「未授權存取」。以下第 1、2 點是 Aikido、StepSecurity、雲端安全聯盟（CSA）等第三方的觀察；第 3 點是分析師對風險的說明；第 4 點官方未證實。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>機器人帳號被接管</h3><p>大型開源專案用「機器人帳號」自動處理程式碼。其中一個帳號 hashibot-web 從 2020 年就存在、有寫入權限。駭客接管它，就像拿到工廠的員工證。HashiCorp 事後把 GitHub 組織內所有機器人帳號都移除了。</p></div><div class="ev"><span class="tag">CI 身分治理</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>推送一個分支就能讀到機密</h3><p>駭客不用改主程式，只要推送新分支觸發自動流程，就能讀取發版用的憑證，再用編碼方式繞過 GitHub 的遮罩，送到外部伺服器。</p></div><div class="ev"><span class="tag">probe- 分支</span><span class="tag">機密外送</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>HCP Terraform 握著客戶的雲端鑰匙</h3><p>它保存客戶的雲端存取憑證、環境變數，以及記錄雲端現況的「狀態檔」（state）。狀態檔常以明文含資料庫密碼。換句話說，闖進這裡，可能影響的是客戶整個雲端，不只是 Terraform 帳號。</p></div><div class="ev"><span class="tag">雲端控制平面</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>兩起入侵是否相關：未確認</h3><p>CI 憑證被偷與 HCP Terraform 被闖入相隔約 4 天，HashiCorp 事後也更換了原始碼控管憑證，但官方沒說兩者是同一起攻擊，也沒有點名攻擊者。</p></div><div class="ev"><span class="tag">歸因未明</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過（UTC；台灣時間 +8 小時）</div>
+    <div class="legend"><span><i class="a"></i>HashiCorp 處置</span><span><i class="g"></i>攻擊與衝擊</span><span><i></i>其他</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li><div class="date">2021-04</div><div class="what">Codecov 事件外洩 HashiCorp 一把 GPG 簽章金鑰</div></li>
+        <li><div class="date">2025</div><div class="what">IBM 完成收購 HashiCorp</div></li>
+        <li class="geo"><div class="date">2026-12-05 13:59</div><div class="what"><b>第一個 probe 分支推上 Vault 程式庫</b>；HashiCorp 偵測可疑活動</div></li>
+        <li class="key"><div class="date">2026-12-07 18:51</div><div class="what">發布 HCSEC-2026-64，暫停新版發布、更換憑證</div></li>
+        <li class="key"><div class="date">2026-12-08 21:49</div><div class="what">Signore1 金鑰無外洩證據、公布 5 個入侵指標</div></li>
+        <li class="geo"><div class="date">2026-12-09 16:13</div><div class="what"><b>確認 HCP Terraform 遭未授權存取，暫停服務</b></div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="geo"><div class="date">2026-12-11 18:25</div><div class="what">「一小部分客戶」受影響，已直接通知</div></li>
+        <li><div class="date">2026-12-11</div><div class="what">騰訊雲發布風險通告，要客戶更換存在 HCP Terraform 的金鑰</div></li>
+        <li><div class="date">2026-12-12</div><div class="what">雲端安全聯盟發布研究筆記，列出更換憑證優先順序</div></li>
+        <li class="key"><div class="date">2026-12-15</div><div class="what"><b>HCP Terraform 完全恢復</b>，所有自動套用關閉</div></li>
+        <li><div class="date">2026-12-28</div><div class="what">延長的稽核紀錄保留期（回溯至 11/26）到期</div></li>
+        <li><div class="date">待定</div><div class="what">最終調查報告與根因說明</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對發生地與相關國家的影響</div>
+      <h2>美國企業停工 5 天，中國雲端業者也發通告</h2>
+      <p>HashiCorp 是美國公司，但客戶遍及全球；停機期間，沒有另外備份狀態檔的客戶沒有官方支援的方法修改雲端設定。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">停機時間</div><div class="v">~133 小時</div><div class="d">12/9 16:13 → 12/15 約 05:33 UTC（推算）</div></div>
+      <div class="tile"><div class="l">確認憑證外洩程式庫</div><div class="v">≥ 6 個</div><div class="d">對照 Codecov 2021 只外洩 1 把金鑰</div></div>
+      <div class="tile"><div class="l">外洩機密類型</div><div class="v">7 類</div><div class="d">CSA 依 Aikido 資料統計</div></div>
+      <div class="tile"><div class="l">稽核紀錄回溯</div><div class="v">~32 天</div><div class="d">延長至 11/26 起，平常只留 14 天</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>美國</h3><ul class="plain">
+        <li>IBM 對 BleepingComputer、The Stack 的詢問未回應，未查到正式聲明。</li>
+        <li>有客戶稱 IBM 要 HashiCorp 對外保持沉默，但這是未經證實的說法。</li>
+        <li>停機期間 HashiCorp 建議暫停 Terraform 與外掛的自動升級。</li>
+      </ul></div>
+      <div class="card"><h3>其他國家</h3><ul class="plain">
+        <li>中國：騰訊雲 12/11 發布風險通告，稱自家外掛不受直接影響，但存在 HCP Terraform 的騰訊雲憑證與狀態檔屬高風險。</li>
+        <li>加拿大：網路安全中心 12 月發布 HashiCorp 相關通報，是否針對本事件未確認。</li>
+        <li>第三方外掛：據報 Fivetran 的 Terraform 外掛程式庫 12/8～9 也遭竊取 CI 機密。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>沒有一檔股票被歸因於這次事件，大盤與 AI 情緒才是主角</h2>
+      <p>基準為事件前最後交易日 12/4 收盤，到 12/15 收盤。新聞未將下列任何股價變動歸因於 HashiCorp 事件。紅漲綠跌依台灣慣例。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/4 → 12/15 累計漲跌幅</p>
+        <p class="chart-sub">由收盤價計算（%）</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各檔怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>IBM：</b>12 月走勢由後量子密碼題材主導（12/3 +8.71%、12/8 +6.76%），Trefis 分析未提 HashiCorp；12/4→12/15 −1.84%。</li>
+          <li><b>GitLab：</b>同為 DevOps 平台，12/9 −7.84%、12/10 −5.27%，但原因未查到，不能歸因於競爭對手出事。</li>
+          <li><b>資安股：</b>CrowdStrike、Palo Alto 在 12/3 因 NSA 量子警告大漲 13～14% 後回吐，是本表跌幅較大的主因（推論）。</li>
+          <li><b>大盤：</b>那斯達克 12/10 單日跌約 3%，原因是 11 月 CPI 年增 3.7%、Fed 升息 1 碼與 AI 資料中心融資疑慮。</li>
+          <li><b>台股：</b>中華電信同期 +7.14%，原因未查到、與本事件無關；台灣資安股走強，新聞歸因於本地資安事件頻傳。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>12/15 收盤</th><th>日漲跌</th><th>期間走勢</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">IBM</td><td><b>IBM</b></td><td>美股</td><td class="num">265.64</td><td class="num down">−1.89%</td><td class="period">12/4 270.61 → −1.84%</td><td>後量子密碼題材；未提 HashiCorp</td></tr>
+          <tr><td class="num">GTLB</td><td><b>GitLab</b></td><td>美股</td><td class="num">48.15</td><td class="num up">+1.56%</td><td class="period">12/4 53.54 → −10.07%</td><td>原因未查到</td></tr>
+          <tr><td class="num">DDOG</td><td><b>Datadog</b></td><td>美股</td><td class="num">187.03</td><td class="num up">+6.27%</td><td class="period">12/4 186.54 → +0.26%</td><td>原因未查到</td></tr>
+          <tr><td class="num">CRWD</td><td><b>CrowdStrike</b></td><td>美股</td><td class="num">231.75</td><td class="num up">+1.94%</td><td class="period">12/4 267.31 → −13.30%</td><td>12/3 大漲後回吐；原因未查到</td></tr>
+          <tr><td class="num">PANW</td><td><b>Palo Alto Networks</b></td><td>美股</td><td class="num">439.64</td><td class="num up">+2.21%</td><td class="period">12/4 466.61 → −5.78%</td><td>原因未查到</td></tr>
+          <tr><td class="num">QQQ</td><td><b>那斯達克 100 ETF</b></td><td>美股</td><td class="num">626.53</td><td class="num down">−0.83%</td><td class="period">12/4 654.41 → −4.26%</td><td>CPI、Fed 升息、AI 疑慮</td></tr>
+          <tr><td class="num">2412</td><td><b>中華電信</b></td><td>台股</td><td class="num">172.5</td><td class="num up">+2.07%</td><td class="period">12/4 161 → +7.14%</td><td>原因未查到；與本事件無關</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">來源：StockAnalysis 歷史股價、Trefis、24/7 Wall St.；日漲跌與期間漲跌由收盤價推算。Pulumi 等競爭對手未上市。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>「有合法簽章」不再等於「安全」</h2>
+      <p>軟體供應鏈攻擊的可怕在於：駭客不攻擊你，而是攻擊你信任的供應商。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>簽章信任動搖</h3><ul class="plain small">
+        <li>若發版憑證外洩，駭客能發布「簽章有效」的惡意版本。</li>
+        <li>CSA 提醒：有效簽章只證明走過簽章流程，不代表是發布者本意。</li>
+      </ul></article>
+      <article class="card"><h3>雲端憑證爆炸半徑</h3><ul class="plain small">
+        <li>HCP Terraform 保存 AWS、Azure、GCP 等憑證與狀態檔，影響範圍是客戶整個雲端資產。</li>
+      </ul></article>
+      <article class="card"><h3>營運中斷</h3><ul class="plain small">
+        <li>約 5.5 天無法透過 HCP Terraform 修改雲端設定。</li>
+        <li>沒有獨立備份狀態檔的團隊，沒有官方支援的替代方式。</li>
+      </ul></article>
+      <article class="card"><h3>全球暫停自動升級</h3><ul class="plain small">
+        <li>HashiCorp 建議暫停 Terraform 與外掛自動升級；Aikido 建議只用 12/5 前發布的版本。</li>
+      </ul></article>
+      <article class="card"><h3>供應鏈攻擊潮</h3><ul class="plain small">
+        <li>CSA 把它與 2026 年 6 月 npm 蠕蟲、10 月 GhostAction 等事件並列，都是濫用 CI 與自動發布機制。</li>
+      </ul></article>
+      <article class="card"><h3>大公司收購後的溝通</h3><ul class="plain small">
+        <li>停機期間官方說明有限，客戶抱怨溝通不透明（Sesame Disk 報導）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>服務回來了，但三種劇本還沒結束</h2>
+      <p>以下依 CSA、Aikido 等分析與官方資訊整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>客戶換完鑰匙，事件收尾</h3><ul class="plain small">
+        <li>HashiCorp 發布根因報告，受影響客戶完成憑證更換，沒有出現惡意版本。</li>
+      </ul><p class="trig">觸發條件：最終報告交代清楚、後續版本正常。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 惡化</div><h3>出現帶合法簽章的惡意版本，或客戶雲端被二次入侵</h3><ul class="plain small">
+        <li>Aikido 警告「真正的風險在下一個版本」。</li>
+        <li>若外洩的雲端憑證被利用，事件會從 HashiCorp 擴散到客戶。</li>
+      </ul><p class="trig">觸發條件：憑證未及時更換、發版流程未修好。</p></article>
+      <article class="card"><div class="prob">劇本 C · 結構改變</div><h3>企業加速轉向自架或競品</h3><ul class="plain small">
+        <li>部分客戶改用自架 Terraform、開源分支 OpenTofu 或其他平台（推論）。</li>
+      </ul><p class="trig">觸發條件：IBM／HashiCorp 透明度持續受質疑。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>HCSEC-2026-64 最終報告</b>：駭客怎麼進來、兩起入侵是否相關、受影響客戶數。</li>
+      <li><b>HashiCorp 下一個正式版本</b>：是否有對應標籤、更新紀錄與公告。</li>
+      <li><b>2026-12-28</b>：延長稽核紀錄到期，客戶應在此前完成檢查。</li>
+      <li><b>IBM 正式聲明</b>：截至查證時未查到。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>誰受傷、誰受惠</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>IaC／DevOps 雲端服務</h3><span class="tag">好壞參半</span></div><p>競品可能接到轉移客戶，但整個類別的信任受損（推論）。</p><div class="data">HCP Terraform 停約 5.5 天</div></article>
+      <article class="card"><div class="top"><h3>供應鏈安全業者</h3><span class="tag good">受惠</span></div><p>Aikido、StepSecurity 等率先揭露，需求與能見度提升。</p><div class="data">Aikido 重建完整攻擊時間線</div></article>
+      <article class="card"><div class="top"><h3>公有雲業者</h3><span class="tag bad">支援成本</span></div><p>需協助客戶更換憑證；AWS 也擋下部分假冒的身分驗證。</p><div class="data">騰訊雲發布最高等級處置通告</div></article>
+      <article class="card"><div class="top"><h3>IBM</h3><span class="tag bad">聲譽</span></div><p>收購後首次重大資安事件，對外溝通受批評。</p><div class="data">未回應媒體詢問</div></article>
+      <article class="card"><div class="top"><h3>第三方外掛維護者</h3><span class="tag bad">利空</span></div><p>HashiCorp 只驗證自家外掛，其他外掛需自行檢查。</p><div class="data">Fivetran 外掛據報遭竊 CI 機密</div></article>
+      <article class="card"><div class="top"><h3>台灣資安服務</h3><span class="tag good">需求面</span></div><p>企業資安事件頻繁，委外檢測需求增加。</p><div class="data">上市櫃資安重訊至 12/8 共 152 則</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>台灣沒有官方通報，但用 Terraform 上雲的團隊都該檢查</h2>
+      <p>Terraform 在台灣的雲端團隊、新創與雲端代管業者（MSP）中相當普遍（推論）；受影響程度要看有沒有用 HashiCorp 的雲端版。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在知道的</h3><ul class="plain">
+        <li>未查到資安署或 TWCERT/CC 針對 HCSEC-2026-64 的通報。</li>
+        <li>未查到台灣企業或政府受影響的名單或通報。</li>
+        <li>iThome 有報導 HCP Terraform 遭入侵，但原文無法讀取。</li>
+        <li>台股資安股本月走強，新聞歸因於本地事件（中華電信、鴻海等），未提 HashiCorp。</li>
+      </ul></div>
+      <div class="card"><h3>台灣團隊該做的事（依 CSA 建議）</h3><ul class="plain">
+        <li>先更換存在 HCP Terraform 變數裡的雲端長期憑證。</li>
+        <li>檢查現行與歷史狀態檔裡的密碼並更換。</li>
+        <li>更換 GitHub 連結、API 與 agent 權杖；收緊信任 HCP Terraform 的身分設定。</li>
+        <li>確認自動套用設定，比對狀態檔與實際雲端是否一致。</li>
+      </ul></div>
+    </div>
+    <div class="note warn" style="margin-top:16px">截至查證時，資安署與 TWCERT/CC 尚未就 HashiCorp 事件發布通報；HashiCorp 也未公布受影響客戶數與所在國家。</div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>使用 HCP Terraform 的企業</b></td><td><span class="tag bad">需立即處理</span></td><td>停機 5.5 天影響部署；需更換雲端憑證。</td></tr>
+          <tr><td><b>自架 Terraform 的團隊</b></td><td><span class="tag">影響有限</span></td><td>官方稱不受影響，但應暫緩自動升級並驗證版本。</td></tr>
+          <tr><td><b>雲端代管業者</b></td><td><span class="tag">留意</span></td><td>可能需協助大量客戶檢查憑證（推論）。</td></tr>
+          <tr><td><b>資安業者</b></td><td><span class="tag good">商機</span></td><td>供應鏈安全檢測需求增加。</td></tr>
+          <tr><td><b>一般民眾</b></td><td><span class="tag">間接</span></td><td>若企業雲端憑證被濫用，才可能波及用戶資料。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>官方講「已恢復、無竄改」，研究者講「下一個版本才是風險」</h2>
+      <p>主流財經媒體幾乎沒報導，主要由資安研究機構與科技媒體追蹤；BleepingComputer、The Hacker News 原文無法讀取。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>HashiCorp 狀態頁</td><td>官方</td><td>遭未授權存取 → 暫停 → 完全恢復</td><td>自架產品不受影響、無簽章濫用證據；不提客戶數</td></tr>
+          <tr><td>Cloud Security Alliance</td><td>研究機構</td><td>IaC 控制平面握有你的雲端鑰匙</td><td>更換憑證優先順序、SLSA 建議</td></tr>
+          <tr><td>Aikido Security</td><td>資安廠商（首揭）</td><td>被竊發版金鑰讓用戶陷風險</td><td>12 個程式庫、外洩清單</td></tr>
+          <tr><td>InfoWorld／CSO</td><td>科技媒體</td><td>比原始碼外洩更危險</td><td>簽章憑證可發布受信任惡意版本</td></tr>
+          <tr><td>eSecurity Planet</td><td>資安媒體</td><td>什麼有風險</td><td>狀態檔、變數、第三方風險</td></tr>
+          <tr><td>The Stack</td><td>科技媒體</td><td>關鍵金鑰遭竊後關閉 Terraform</td><td>IBM 拒絕評論</td></tr>
+          <tr><td>Sesame Disk</td><td>技術部落格</td><td>HCP Terraform 仍停機</td><td>溝通不透明、未證實的 IBM 介入說法</td></tr>
+          <tr><td>騰訊雲</td><td>雲端業者官方</td><td>風險通告</td><td>分級處置步驟</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>12/5 CI 遭入侵、12/9 HCP Terraform 停機。</li>
+        <li>自架產品不受影響。</li>
+        <li>受影響客戶數與入侵途徑未公布。</li>
+      </ul></div>
+      <div class="card"><h4>閱讀提醒</h4><ul class="plain small">
+        <li><b>兩起入侵：</b>CI 遭入侵與 HCP Terraform 遭存取是兩件事，關聯未確認。</li>
+        <li><b>「IBM 要求沉默」：</b>只是客戶與社群說法，未經證實。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>簽章金鑰是否外洩</td><td>Signore1 無外洩證據（HashiCorp）</td><td>發版金鑰與簽章服務憑證被偷（Aikido）</td><td>一個談金鑰本體，一個談存取簽章服務的憑證</td></tr>
+          <tr><td>公告日期</td><td>12/7（多數來源）</td><td>12/5（部分媒體）</td><td>偵測日與公告日混用</td></tr>
+          <tr><td>外洩程式庫數</td><td>至少 6 個</td><td>6 個確認＋1 個「極可能」（Aikido）</td><td>確認程度不同</td></tr>
+          <tr><td>IBM 收購價</td><td>64 億美元</td><td>74 億美元</td><td>宣布價 vs 會計總對價</td></tr>
+          <tr><td>HCP Waypoint</td><td>列為受影響元件（狀態頁）</td><td>未確認遭存取（eSecurity Planet）</td><td>服務中斷 vs 遭入侵</td></tr>
+          <tr><td>恢復時間</td><td>預告 12/14 美東 20:00</td><td>實際 12/15 宣布完全恢復</td><td>延後</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方資料、研究報告與公開報導，資料截至 2026 年 12 月 16 日。HashiCorp 論壇上的 HCSEC-2026-64 原文未能直接讀取，內容經其他來源轉述。</p>
+    </div>
+    <div class="src-group">官方資料</div>
+    <ol class="sources">
+      <li><a href="https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W" target="_blank" rel="noopener">HashiCorp Status — HCP Terraform 遭未授權存取（12/10～12/15）</a></li>
+      <li><a href="https://status.hashicorp.com/incidents/01M9W3KK98B4ENHPNQQ8FFCM7A" target="_blank" rel="noopener">HashiCorp Status — HCP Terraform 恢復公告（12/15）</a></li>
+      <li><a href="https://cloud.tencent.com/announce/detail/2621" target="_blank" rel="noopener">騰訊雲 — HashiCorp 安全事件風險通告（12/11）</a></li>
+    </ol>
+    <div class="src-group">研究機構與資安廠商</div>
+    <ol class="sources" start="4">
+      <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-hashicorp-ci-bot-signing-key-theft-2026121/" target="_blank" rel="noopener">Cloud Security Alliance — CI 機器人帳號入侵與簽章信任（12/10）</a></li>
+      <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-hcp-terraform-breach-state-credentials-202/" target="_blank" rel="noopener">Cloud Security Alliance — IaC 控制平面握有雲端鑰匙（12/12）</a></li>
+      <li><a href="https://aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk" target="_blank" rel="noopener">Aikido — 被竊發版金鑰讓 Terraform、Vault 用戶陷風險（12/7）</a></li>
+      <li><a href="https://aikido.dev/blog/hcp-terraform-unauthorized-access" target="_blank" rel="noopener">Aikido — HCP Terraform 遭未授權存取（12/9）</a></li>
+      <li><a href="https://cipherssecurity.com/hashicorp-ci-breach-hcsec-2026-64/" target="_blank" rel="noopener">CiphersSecurity — HCSEC-2026-64 時間線與入侵指標（12/12）</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="9">
+      <li><a href="https://www.infoworld.com/article/4257896/why-the-hashicorp-breach-is-more-dangerous-than-a-source-code-compromise-2.html" target="_blank" rel="noopener">InfoWorld — 為何比原始碼外洩更危險（12/8）</a></li>
+      <li><a href="https://www.esecurityplanet.com/cloud-security/news-hashicorp-hcp-terraform-unauthorized-access/" target="_blank" rel="noopener">eSecurity Planet — HCP Terraform 下線，什麼有風險（12/11）</a></li>
+      <li><a href="https://www.thestack.technology/hashicorp-shuts-down-terraform-after-theft-of-critical-keys" target="_blank" rel="noopener">The Stack — 關鍵金鑰遭竊後關閉 Terraform（12/9）</a></li>
+      <li><a href="https://sesamedisk.com/hcp-terraform-outage-hashicorp-silence/" target="_blank" rel="noopener">Sesame Disk — HCP Terraform 仍停機（12/11）</a></li>
+    </ol>
+    <div class="src-group">股價與市場</div>
+    <ol class="sources" start="13">
+      <li><a href="https://stockanalysis.com/stocks/ibm/history/" target="_blank" rel="noopener">StockAnalysis — IBM、GTLB、DDOG、CRWD、PANW、QQQ 歷史股價</a></li>
+      <li><a href="https://stockanalysis.com/quote/tpe/2412/history/" target="_blank" rel="noopener">StockAnalysis — 中華電信歷史股價</a></li>
+      <li><a href="https://www.trefis.com/stock/ibm/articles/632548/why-is-ibm-stock-going-up/2026-12-09" target="_blank" rel="noopener">Trefis — IBM 股價為何上漲（12/9）</a></li>
+      <li><a href="https://247wallst.com/investing/2026/12/11/the-nasdaqs-2026-gain-is-almost-gone-after-a-3-plunge/" target="_blank" rel="noopener">24/7 Wall St. — 那斯達克重挫 3%（12/11）</a></li>
+      <li><a href="https://ec.ltn.com.tw/article/paper/1781936" target="_blank" rel="noopener">自由財經 — 中華資安近月大漲 9 成（12/12）</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 16 日。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'中華電信', s:'2412 172.5', v:7.14},
+    {l:'Datadog', s:'DDOG 187.03', v:0.26},
+    {l:'IBM（HashiCorp 母公司）', s:'IBM 265.64', v:-1.84},
+    {l:'那斯達克 100 ETF', s:'QQQ 626.53', v:-4.26},
+    {l:'Palo Alto Networks', s:'PANW 439.64', v:-5.78},
+    {l:'GitLab', s:'GTLB 48.15', v:-10.07},
+    {l:'CrowdStrike', s:'CRWD 231.75', v:-13.30}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

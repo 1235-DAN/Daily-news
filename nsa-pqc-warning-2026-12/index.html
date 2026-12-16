@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSA 後量子密碼警告解讀</title>
+<meta name="description" content="2026 年 12 月 2 日美國 NSA、CISA 與白宮國家網路總監辦公室聯合聲明：AI 公司揭露了影響部分現行加密的發現，要求立即加速改用後量子密碼。本報告整理事件經過、技術背景、資安與量子股反應、比特幣下跌與對台灣的影響。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#2a78d6;
+  --accent-ink:#1f62b3;
+  --accent-wash:rgba(42,120,214,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#0f1115;
+  --hero-ink:#f5f4f0;
+  --hero-ink-2:#a9a8a2;
+  --hero-accent:#7fb2f0;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#141518;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#141518;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#explain">發現了什麼</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">資安解讀 · AI 與加密 · 資料截至 2026 年 12 月 16 日</p>
+      <h1>NSA 罕見喊「立即」換加密：AI 找到部分現行密碼的弱點，官方說沒有立即威脅，市場卻先動了</h1>
+      <p class="lede">2026 年 12 月 2 日（台灣時間 12 月 3 日），美國國家安全局（NSA）、網路安全暨基礎設施安全局（CISA）與白宮國家網路總監辦公室（ONCD）聯合聲明：美國 AI 公司「揭露了影響部分現行加密的發現」。官方評估目前<b>沒有立即且廣泛的威脅</b>，但要求國安系統立即加速改用「後量子密碼」（PQC，能抵抗量子電腦與更強運算攻擊的新一代加密）。隔天美國資安股單日大漲 13～14%，比特幣跌 13.7%，台股資安股 12 月 4 日掀漲停潮。接下來要看：這次私下揭露的內容會不會公開，以及各國何時把換加密的期限往前移。</p>
+    </div>
+    <div class="stmt" aria-label="NSA 聲明後資安股單日漲幅">
+      <div class="k">12/3 Palo Alto Networks 單日漲幅</div>
+      <div class="range">+14.17%<small>收盤</small></div>
+      <div class="was">NSA 聲明隔天 · 美股資安股集體大漲</div>
+      <div class="stmt-row">
+        <div><div class="v">−13.7%</div><div class="l">比特幣 12/3</div></div>
+        <div><div class="v">8 家</div><div class="l">科技巨頭聯名支持</div></div>
+        <div><div class="v">2030</div><div class="l">美國聯邦 PQC 期限</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>8 個重點看懂這次「換加密」警告</h2>
+      <p>懶人包：官方說「現在不危險」，但「從現在起要加快換」；真正的訊號是 AI 已經能做密碼學研究。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>美國三個資安機關 12 月 2 日聯合聲明。</b>ONCD、NSA、CISA 表示美國 AI 公司「揭露了影響部分現行加密安全的發現」，經與這些公司諮商，評估「沒有立即且廣泛的威脅」；聲明沒有點名公司、演算法或具體內容。</div></li>
+      <li><div><b>NSA 同日要求國安系統「立即」加速改用後量子密碼。</b>指引要求盤點時標記 P-384、P-521 以外的橢圓曲線（含 EdDSA），把 CNSA 2.0（NSA 2022 年訂的國安加密標準，目標 2035 年全面抗量子）寫進採購，並規劃硬體汰換；沒有新設期限。</div></li>
+      <li><div><b>觸發背景是 AI 做出密碼學新結果。</b>Anthropic 11 月 30 日發表 4 篇格密碼論文，稱未發布的 Claude 模型找到針對「結構化格」的理論量子演算法；21 名獨立學者組成的審查小組評估「對現行系統沒有實際影響」，並建議繼續改用 PQC。</div></li>
+      <li><div><b>但官方警告不一定只指這件事。</b>英國國家網路安全中心（NCSC）技術長表示，NSA 所指的發現「不同於」那週稍早的理論結果；NSA 沒有說明兩者關係。密碼學家 Filippo Valsorda 推測可能涉及 256 位元橢圓曲線，但官方未證實。</div></li>
+      <li><div><b>8 家科技巨頭罕見聯名。</b>Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle 表示「強力支持」政府指引（數位時代列 9 家、多了 Meta）；Cloudflare 把全面後量子化目標從 2029 年提前到 2027 年。</div></li>
+      <li><div><b>美股資安股 12 月 3 日單日漲 11～14%。</b>Zscaler +14.27%、Palo Alto +14.17%、CrowdStrike +13.53%、Cloudflare +13.23%；量子股 IonQ +20.32%，隔天又跌 10.54%。到 12 月 14 日，多數資安股已吐回大半漲幅。</div></li>
+      <li><div><b>比特幣 12 月 3 日跌 13.7% 至約 51,500 美元。</b>市場擔心加密貨幣使用的橢圓曲線簽章受影響；Coinbase 11 月 28 日已表示 AI 突破不構成「立即且實際的威脅」。</div></li>
+      <li><div><b>台灣：資安股 12 月 4 日近 20 檔亮燈。</b>同一時間中華電信（11/30）、鴻海（12/2）相繼公告遭攻擊，加上 24 家金融機構遭偽造轉帳，中華資安收 405.5 元創上市新高；數發部對這次聲明的回應截至查證時未查到。</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼是現在？AI 讓「加密能撐多久」的時鐘變快了</h2>
+      <p>第 1、2、4 點是美國政府與 Anthropic 自己的說法；第 3 點的內容屬分析師推測；第 5 點是媒體觀察到的市場謠言。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>AI 模型開始解出密碼學難題</h3><p>政府聲明稱前沿模型「已能解出數學領域一些過去未解的難題」。Anthropic 7 月 28 日就公開過，以模型攻擊 NIST 附加簽章候選 HAWK，把 HAWK-256 金鑰回復成本從約 2<sup>64</sup> 降到約 2<sup>38</sup>，API 成本約 10 萬美元；11 月 30 日再發 4 篇格密碼論文。</p></div><div class="ev"><span class="tag">2^64 → 2^38</span><span class="tag">4 篇論文</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>「先蒐集、後解密」</h3><p>NSA 表示對手「已在蒐集加密資料，等能力到位再解密」。這代表今天傳出去的資料，十年後才被破解也算外洩，所以換加密不能等到攻擊真的出現。</p></div><div class="ev"><span class="tag">harvest now, decrypt later</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>有一份沒有公開的私下揭露</h3><p>聲明說 AI 公司「已揭露」發現，但內容未公開。NCSC 說與 Anthropic 的理論結果不同；Moody's 分析師認為「很可能有人找到縮短破解時間的方法」；Valsorda 從 NSA 只保留 P-384／P-521 推測 256 位元曲線可能被削弱（推測，未證實）。</p></div><div class="ev"><span class="tag">內容未公開</span><span class="tag">曲線推測</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>政策時程早已鋪好</h3><p>川普 2026 年 6 月簽署行政命令 EO 14412 加速 PQC；NIST 2024 年 8 月定案 ML-KEM、ML-DSA 等三項標準；美英目標 2031 年初前採用、歐盟目標 2030 年底保護高風險系統。這次聲明是把既有時程「往前推」。</p></div><div class="ev"><span class="tag">EO 14412</span><span class="tag">FIPS 203／204／205</span></div></div>
+      <div class="reason"><div class="n">5</div><div><h3>11 月底的「RSA 被 AI 破解」謠言</h3><p>11 月底市場流傳 AI 破解 RSA-2048 的說法，Coinbase 11 月 28 日發文澄清，只承認 AI 輔助研究對 RSA 分解有「輕微改進」。這讓市場在官方聲明前已處於緊張狀態。</p></div><div class="ev"><span class="tag">Coinbase 11/28</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>官方與研究進展</span><span><i class="g"></i>市場衝擊與資安事件</span><span><i></i>其他</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li><div class="date">2024-08</div><div class="what">NIST 定案三項後量子標準：ML-KEM（FIPS 203）、ML-DSA（204）、SLH-DSA（205）</div></li>
+        <li class="key"><div class="date">2026-06</div><div class="what">川普簽署 <b>EO 14412</b>，加速 PQC 準備（數位時代稱 6/22）</div></li>
+        <li class="key"><div class="date">2026-07-28</div><div class="what">Anthropic 公布以 AI 攻擊 HAWK 與縮輪 AES 的結果</div></li>
+        <li><div class="date">2026-11-16</div><div class="what">Anthropic 把格密碼結果交給獨立審查小組 CIRG</div></li>
+        <li class="geo"><div class="date">2026-11-28</div><div class="what">Coinbase 回應「AI 破解加密」謠言</div></li>
+        <li class="key"><div class="date">2026-11-30</div><div class="what">Anthropic 發表 <b>4 篇格密碼論文</b>；CIRG 發表初步評估「無實際影響」</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="geo"><div class="date">2026-11-30</div><div class="what">中華電信公告遭 AI 自動化攻擊；美資安股大漲（PANW +10.14%）</div></li>
+        <li class="key"><div class="date">2026-12-02</div><div class="what"><b>ONCD、NSA、CISA 聯合聲明</b>＋NSA 指引；8 家科技公司聯名支持；鴻海公告部分系統遭攻擊</div></li>
+        <li class="geo"><div class="date">2026-12-03</div><div class="what">美資安股漲 13～14%、IonQ +20.32%；<b>比特幣跌 13.7%</b>；Cloudflare 目標提前到 2027</div></li>
+        <li class="geo"><div class="date">2026-12-04</div><div class="what">台股資安股漲停潮，中華資安收 405.5 元創新高；量子股回落逾 10%</div></li>
+        <li><div class="date">2027 Q1</div><div class="what">Cloudflare 預計開始免費簽發後量子憑證</div></li>
+        <li><div class="date">2030-12-31</div><div class="what">EO 14412 要求聯邦高價值系統採用後量子金鑰建立</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="explain">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 發現了什麼</div>
+      <h2>先搞懂：「後量子密碼」和「格」是什麼，這次到底被發現了什麼</h2>
+      <p>概念先說清楚，再看哪些事已確認、哪些只是推測。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>用鎖來比喻</h3><ul class="plain small">
+        <li><b>現行加密（RSA、橢圓曲線）</b>像一把「要試幾億年才打得開」的鎖。量子電腦理論上能把試鎖時間縮短到可行範圍，所以要換鎖。</li>
+        <li><b>後量子密碼（PQC）</b>是新一代的鎖，NIST 2024 年選定的 ML-KEM、ML-DSA 都建立在「格」（lattice，高維度網格上的數學難題）上。</li>
+        <li><b>這次的爭議</b>：AI 開始幫忙找新的開鎖技巧。如果新鎖的數學基礎也被削弱，換鎖計畫就要更靈活（密碼敏捷）。</li>
+      </ul></div>
+      <div class="card"><h3>已確認與未確認</h3><ul class="plain small">
+        <li><b>已確認：</b>Anthropic 的格論文找到針對「結構化格」的理論量子演算法；審查小組 CIRG 指出，加速只在環維度增加、模組秩固定時成立，ML-KEM／ML-DSA 固定 n=256、以提高 k 增強安全，因此對現行標準影響有限。</li>
+        <li><b>已確認：</b>Anthropic 表示這些結果對今天的安全系統「沒有實際影響」，仍認為 ML-KEM、ML-DSA 是最強的公鑰演算法之一。</li>
+        <li><b>未確認：</b>NSA 所說的私下揭露是什麼；英國 NCSC 說它與 Anthropic 的理論結果不同。</li>
+        <li><b>推測：</b>NSA 只保留 P-384／P-521，讓部分學者推測 P-256、X25519、Ed25519 等曲線可能受影響（推論，官方未證實）。</li>
+      </ul></div>
+    </div>
+    <div class="note" style="margin-top:16px">揭露：本報告由 Anthropic 開發的 AI 模型 Claude 協助整理；Anthropic 是本事件的當事方之一。報告內容以官方文件與第三方報導為準，盡量保持中立。</div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 對發生地與相關國家的影響</div>
+      <h2>美國要求國安系統立即行動，英國、歐盟同步表態</h2>
+      <p>發生地是美國；直接相關的是英國、歐盟這些同樣在推 PQC 時程的盟友，以及被點名的 AI 與雲端公司。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">Cloudflare 後量子流量</div><div class="v">73%</div><div class="d">人類流量／瀏覽器連線已採後量子加密</div></div>
+      <div class="tile"><div class="l">Cloudflare 全面後量子目標</div><div class="v">2027</div><div class="d">原定 2029 年，12/3 宣布提前</div></div>
+      <div class="tile"><div class="l">Microsoft 目標</div><div class="v">2029</div><div class="d">2026 年 6 月由 2033 年提前</div></div>
+      <div class="tile"><div class="l">CNSA 2.0 終點</div><div class="v">2035</div><div class="d">NSA 國安系統全面抗量子；這次未改期</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>美國</h3><ul class="plain">
+        <li>NSA 指引要求國安系統擁有者、營運者與供應商「立即加速」：升級 TLS 1.3、更換憑證、重新簽署軟體、隔離無法升級的系統，必要時暫用 3,072 位元 RSA。</li>
+        <li>聲明提到政府正結合 AI 開發商、雲端業者、半導體設計製造商與關鍵基礎設施業者。</li>
+        <li>數位時代引述《紐約時報》：NSA 據報要求 OpenAI 與 Anthropic 暫停數週密碼學研究（本報告未讀 NYT 原文）。</li>
+      </ul></div>
+      <div class="card"><h3>英國與歐盟</h3><ul class="plain">
+        <li>英國首相發言人：「這不是攻擊，沒有資料遭到外洩。」英國約 70% 網路流量已有後量子保護（AP）。</li>
+        <li>英國官員表示這次警告與 Anthropic 的理論發現無關。</li>
+        <li>歐盟執委會發言人：「我們正在保護最關鍵的基礎設施與系統。」歐盟目標 2030 年底前保護高風險系統。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 股價與市場反應</div>
+      <h2>市場把「要換加密」讀成「資安預算要變多」，比特幣則被當成受害者</h2>
+      <p>圖表為 12 月 3 日（聲明隔天）單日漲跌；表格為 12 月 14 日最新收盤與期間變化。紅漲綠跌依台灣慣例。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/3 資安、量子股與比特幣漲跌幅</p>
+        <p class="chart-sub">收盤漲跌（%）；淡色長條為依報導推算的數字</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>美股資安：</b>12 月 2 日聲明當天只小漲（ZS、CRWD +2.7%），隔天才全面爆發 11～14%，市場把它解讀成企業與政府要提前花錢升級。到 12 月 14 日，CrowdStrike、Zscaler、Cloudflare 已跌回 12 月 2 日以下。</li>
+          <li><b>量子股：</b>IonQ 12/3 +20.32%、Rigetti +16.12%，因為「量子威脅」被官方再次點名；12/4 因 OpenAI 理論突破謠言（後遭否認）回落逾 10%，波動極大。</li>
+          <li><b>加密貨幣：</b>比特幣 12/3 跌 13.7% 至約 51,500 美元，接近兩年低點，因為比特幣簽章使用的正是 256 位元橢圓曲線。</li>
+          <li><b>台股：</b>12/4 資安股近 20 檔漲停或強漲，同時有中華電信、鴻海、金融機構資安事件加持；加權指數當日表現未查到。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>收盤（12/14）</th><th>漲跌幅（12/14）</th><th>期間走勢</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">PANW</td><td><b>Palo Alto Networks</b></td><td>美股</td><td class="num">430.13</td><td class="num down">−2.20%</td><td class="period">11/27 以來約 +17.3%（推算）</td><td>12/3 +14.17%，盤前創 52 週新高；平台型資安被視為最大受惠者</td></tr>
+          <tr><td class="num">CRWD</td><td><b>CrowdStrike</b></td><td>美股</td><td class="num">227.34</td><td class="num down">−1.75%</td><td class="period">11/27 以來約 +4.7%；12/2 以來約 −5.0%（推算）</td><td>12/3 +13.53% 後回吐</td></tr>
+          <tr><td class="num">ZS</td><td><b>Zscaler</b></td><td>美股</td><td class="num">253.71</td><td class="num down">−1.66%</td><td class="period">11/27 以來約 +5.9%（推算）</td><td>12/3 +14.27%，漲幅最大的資安股之一</td></tr>
+          <tr><td class="num">NET</td><td><b>Cloudflare</b></td><td>美股</td><td class="num">311.54</td><td class="num up">+0.68%</td><td class="period">11/27 以來約 +5.0%（推算）</td><td>12/3 +13.23%；宣布 2027 年全面後量子化</td></tr>
+          <tr><td class="num">FTNT</td><td><b>Fortinet</b></td><td>美股</td><td class="num">未查到</td><td class="num">未查到</td><td class="period">12/3 +11.32%</td><td>防火牆需更新支援 PQC</td></tr>
+          <tr><td class="num">IONQ</td><td><b>IonQ</b></td><td>美股</td><td class="num">28.40</td><td class="num down">−2.07%</td><td class="period">11/27 以來約 +13.7%（推算）</td><td>12/3 +20.32%、12/4 −10.54%</td></tr>
+          <tr><td class="num">RGTI</td><td><b>Rigetti</b></td><td>美股</td><td class="num">9.98</td><td class="num down">−2.82%</td><td class="period">11/27 以來約 +17.0%（推算）</td><td>12/3 +16.12%、12/4 −11.26%</td></tr>
+          <tr><td class="num">7765</td><td><b>中華資安</b></td><td>台股</td><td class="num">405.5（12/4）</td><td class="num">未查到</td><td class="period">12/4 創上市以來新高</td><td>美國催 PQC＋台灣電信、金融資安事件</td></tr>
+          <tr><td class="num">BTC</td><td><b>比特幣</b></td><td>加密貨幣</td><td class="num">約 51,500 美元（12/3）</td><td class="num down">−13.7%</td><td class="period">前一日約 59,543 美元</td><td>市場擔心橢圓曲線簽章受影響</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">美股收盤為 12/14，期間走勢以 11/27（Anthropic 論文發表前最後收盤）為基準推算；來源：StockAnalysis 歷史股價、StockStory、Al Jazeera、經濟日報、數位時代。加權指數與中華資安 12/14 收盤截至查證時未查到。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 對世界的影響</div>
+      <h2>全球的加密「換鎖工程」被迫提前</h2>
+      <p>影響透過三條路擴散：企業與政府的資安預算、加密貨幣的信任，以及各國 AI 研究揭露規範。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>資安與加密軟硬體支出</h3><ul class="plain small">
+        <li>PQC 需要改作業系統、瀏覽器、VPN、憑證體系（PKI）、硬體安全模組（HSM）與安全開機。</li>
+        <li>部分晶片的開機唯讀記憶體無法以韌體更新，只能換硬體（TechNews）。</li>
+      </ul></article>
+      <article class="card"><h3>加密貨幣</h3><ul class="plain small">
+        <li>比特幣 12/3 跌 13.7%，接近兩年低點 51,000 美元。</li>
+        <li>Binance 共同執行長何一表示沒有立即威脅；Coinbase 10 月已公布比特幣後量子需求研究（搜尋摘要）。</li>
+      </ul></article>
+      <article class="card"><h3>各國政策同步</h3><ul class="plain small">
+        <li>英國、歐盟當天回應；美英目標 2031 年初、歐盟 2030 年底。</li>
+        <li>澳洲、德國、法國據報 12 月初也呼籲加速（本報告未讀原文）。</li>
+      </ul></article>
+      <article class="card"><h3>AI 研究的揭露規範</h3><ul class="plain small">
+        <li>審查小組 CIRG 要求 AI 實驗室也公布「沒攻破的系統」與測試量，避免只報喜。</li>
+        <li>NYT 報導 NSA 要求暫停研究，凸顯安全與學術公開之間的拉扯（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>網路基礎設施</h3><ul class="plain small">
+        <li>Cloudflare 2027 年第一季開始免費簽發後量子憑證。</li>
+        <li>Google 目標 2029 年前升級 Google Cloud。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>以下依官方指引、審查小組評估與分析師看法整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>「戰略動員、不是戰術緊急」</h3><ul class="plain small">
+        <li>前 NSA 官員 Rob Joyce 的說法：各國按既有時程加速，企業把 PQC 編成年度預算。</li>
+        <li>資安股回到基本面，量子股維持高波動。</li>
+      </ul><p class="trig">觸發條件：私下揭露內容不公開，也沒有實際攻擊案例。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 惡化</div><h3>256 位元橢圓曲線確認被削弱</h3><ul class="plain small">
+        <li>瀏覽器、手機、比特幣使用的簽章都要緊急更換。</li>
+        <li>加密貨幣與老舊工控、車用、IoT 設備壓力最大。</li>
+      </ul><p class="trig">觸發條件：NSA 或研究者公開曲線相關攻擊，或出現實際破解案例。</p></article>
+      <article class="card"><div class="prob">劇本 C · 緩和</div><h3>證實只是理論威脅</h3><ul class="plain small">
+        <li>市場重新聚焦既有 2030～2035 年時程。</li>
+        <li>資安股漲幅回吐，比特幣修復。</li>
+      </ul><p class="trig">觸發條件：官方或 AI 公司說明揭露內容影響有限。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>NSA 私下揭露內容</b>：是否公開、是否涉及橢圓曲線，決定劇本 A 或 B。</li>
+      <li><b>2027 年 Q1 Cloudflare 後量子憑證</b>：大規模部署是否順利，是全球網站換鎖的風向球。</li>
+      <li><b>2027-01-01 CNSA 2.0 新採購要求</b>：單一來源提到，待官方確認。</li>
+      <li><b>AI 實驗室的研究公開政策</b>：是否真的暫停或改為先私下通報政府。</li>
+      <li><b>比特幣社群後量子升級提案</b>：進度攸關加密貨幣的長期信任。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 各產業影響</div>
+      <h2>誰受傷、誰受惠</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。標註「推論」的是本報告的分析。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>資安軟體／平台</h3><span class="tag good">受惠</span></div><p>企業要盤點、更換加密與憑證，顧問與平台服務需求增加。</p><div class="data">PANW 12/3 +14.17%、ZS +14.27%</div></article>
+      <article class="card"><div class="top"><h3>雲端／CDN</h3><span class="tag">好壞參半</span></div><p>能賣後量子服務，但自己也要加速投資換整套基礎設施。</p><div class="data">NET 12/3 +13.23%；目標提前到 2027</div></article>
+      <article class="card"><div class="top"><h3>網通設備／防火牆</h3><span class="tag">好壞參半</span></div><p>PQC 金鑰較大，舊設備可能出現相容問題，需要韌體更新或提前汰換，帶來換機需求也帶來成本（推論）。</p><div class="data">FTNT 12/3 +11.32%</div></article>
+      <article class="card"><div class="top"><h3>晶片／HSM／伺服器管理晶片</h3><span class="tag good">受惠</span></div><p>安全晶片需要更多記憶體與加速器支援新演算法，帶動長期換機。</p><div class="data">開源安全晶片 Caliptra 2.x 已內建 ML-DSA</div></article>
+      <article class="card"><div class="top"><h3>量子運算</h3><span class="tag">好壞參半</span></div><p>「量子威脅」被官方點名帶動題材，但實際營收與威脅時程仍遠，股價大起大落。</p><div class="data">IONQ 12/3 +20.32%、12/4 −10.54%</div></article>
+      <article class="card"><div class="top"><h3>加密貨幣</h3><span class="tag bad">利空</span></div><p>簽章演算法若被削弱，錢包安全受質疑，升級需要整個社群共識。</p><div class="data">比特幣 12/3 −13.7%</div></article>
+      <article class="card"><div class="top"><h3>金融業</h3><span class="tag bad">成本增加</span></div><p>銀行系統老舊、牽涉大量對外介面，換加密成本高；PYMNTS 指出「權責落差」：誰負責升級不清楚。</p><div class="data">台灣同期 24 家金融機構遭偽造轉帳，損失近 6,000 萬元</div></article>
+      <article class="card"><div class="top"><h3>工控、電信、IoT、車用</h3><span class="tag bad">利空</span></div><p>設備壽命長達 10～20 年、無法遠端更新，是最難換鎖的一群。</p><div class="data">TechNews：部分晶片開機 ROM 無法韌體更新</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 對台灣的影響</div>
+      <h2>台灣同時遇上「美國催換鎖」和「本地接連被駭」，資安股先反映</h2>
+      <p>台灣最關心三件事：資安股與資安產業、電信金融的換加密成本，以及伺服器、網通、晶片供應鏈的規格升級。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li>12 月 4 日台股資安股近 20 檔漲停或強漲：仁大資訊（7767）、偉康科技（6865）、安碁資訊（6690）漲停；中華資安收 405.5 元創上市新高。</li>
+        <li>同期本地資安事件密集：中華電信 11/30 公告遭 AI 自動化攻擊、約 4.6 萬筆資料疑外洩；鴻海 12/2 公告部分系統遭攻擊；24 家金融機構遭偽造轉帳。</li>
+        <li>數聯資安（7974）12 月 1 日登興櫃，首日收 135.5 元，較參考價 65 元漲約 108%。</li>
+        <li>數位產業署 2025 年 4 月曾發布台灣首版「後量子密碼遷移指引」（搜尋摘要）；對這次美國聲明的官方回應截至查證時未查到。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li>資安署、金管會是否比照美國把 PQC 遷移寫進規範；沒有法規推力，企業多半只做概念驗證。</li>
+        <li>台灣伺服器、網通、BMC 與晶片廠接美國訂單時，PQC 支援可能變成規格門檻。</li>
+        <li>資安股是題材與事件雙重推動，波動會比基本面大。</li>
+      </ul></div>
+    </div>
+    <div class="note warn" style="margin-top:16px">截至查證時，數位發展部與資安署尚未針對 12 月 2 日美國聯合聲明公布新的遷移時程或指引。</div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>資安業者</b></td><td><span class="tag good">相對有利</span></td><td>盤點、憑證更換、後量子加解密卡（如普鴻）需求增加。</td></tr>
+          <tr><td><b>伺服器／網通／晶片供應鏈</b></td><td><span class="tag">好壞參半</span></td><td>規格升級帶來換機，但研發與認證成本增加（推論）。</td></tr>
+          <tr><td><b>電信與金融業</b></td><td><span class="tag bad">成本增加</span></td><td>系統大、老舊介面多，又剛經歷資安事件，換加密是長期支出。</td></tr>
+          <tr><td><b>加密貨幣持有人</b></td><td><span class="tag bad">波動加大</span></td><td>比特幣 12/3 跌 13.7%，簽章安全疑慮短期難消。</td></tr>
+          <tr><td><b>台股投資人</b></td><td><span class="tag">好壞參半</span></td><td>資安股題材熱，但美國同類股兩週內已吐回大半漲幅。</td></tr>
+          <tr><td><b>一般民眾</b></td><td><span class="tag">影響有限</span></td><td>瀏覽器與手機多由業者自動更新；官方評估沒有立即威脅，照常更新軟體即可。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 新聞重點比較</div>
+      <h2>同一件事，各家媒體怎麼報</h2>
+      <p>官方強調「不急但要快」，國際媒體看技術與盟國，台灣媒體集中在資安股與本地駭客事件。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>白宮／NSA／CISA 聲明</td><td>官方定調</td><td>近期密碼與資安能力進展</td><td>「沒有立即且廣泛的威脅」、美國領導；用「SI」（超級智慧）字眼，不點名</td></tr>
+          <tr><td>AP</td><td>產業與盟國</td><td>科技公司支持美國升級加密呼籲</td><td>科技業罕見聯名、英國歐盟回應、Cloudflare 提前</td></tr>
+          <tr><td>NPR</td><td>技術解釋</td><td>Anthropic 找到理論上破解格加密的方法</td><td>「非常、非常理論」，不切實際</td></tr>
+          <tr><td>CSO Online</td><td>企業資安主管</td><td>NSA 敦促立即轉向後量子</td><td>曲線清單、CIRG 參數、密碼敏捷建議</td></tr>
+          <tr><td>Al Jazeera</td><td>市場</td><td>比特幣因加密警告重挫</td><td>比特幣跌 13.7%</td></tr>
+          <tr><td>數位時代</td><td>台灣產業</td><td>9 大科技巨頭罕見聯名</td><td>NYT 暫停研究報導、資安概念股 20 檔</td></tr>
+          <tr><td>經濟日報</td><td>台股</td><td>資安股續掀漲停潮</td><td>美國催 PQC＋台灣金融資安事件</td></tr>
+          <tr><td>TechNews 科技新報</td><td>供應鏈</td><td>AI 加速後量子密碼導入</td><td>晶片、網通的升級難題</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>聲明日期 12 月 2 日，三個機關聯名，官方評估沒有立即且廣泛的威脅。</li>
+        <li>NSA 要求國安系統立即加速轉向 PQC。</li>
+        <li>主要科技公司聯名支持，Cloudflare 提前目標。</li>
+      </ul></div>
+      <div class="card"><h4>報導差異與閱讀提醒</h4><ul class="plain small">
+        <li><b>警告是否等於 Anthropic 論文：</b>部分媒體直接連在一起，但英國 NCSC 說兩者不同、NSA 沒說明，閱讀時要分開看。</li>
+        <li><b>「破解」字眼：</b>標題常寫「破解加密」，但目前確認的只有理論結果。</li>
+        <li><b>時區：</b>聲明是美東 12/2，台灣時間已是 12/3；台股反應在 12/4。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>聯名企業數</td><td>8 家（AP、Al Jazeera）</td><td>9 家、多 Meta（數位時代）</td><td>可能把兩份聲明合併計算</td></tr>
+          <tr><td>Cloudflare 新目標</td><td>2027 年、最關鍵系統 Q1 底前（AP）</td><td>2027 年底全面（數位時代）</td><td>描述範圍不同</td></tr>
+          <tr><td>後量子流量占比</td><td>73%（Cloudflare 人類流量）</td><td>約 70%（英國網路流量，AP）</td><td>統計範圍不同</td></tr>
+          <tr><td>PANW 12/3 漲幅</td><td>盤前約 8～11%（StockStory）</td><td>收盤 +14.17%（StockAnalysis）</td><td>盤前 vs 收盤</td></tr>
+          <tr><td>攻擊所需資源</td><td>至少 21,000 量子位元（NPR 轉述）</td><td>其他摘要描述更高的運算量</td><td>轉述誤差，以 CIRG 評估為準</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方文件與公開報導，資料截至 2026 年 12 月 16 日。不同媒體的數字可能因時間點不同略有出入（見第 10 節）。</p>
+    </div>
+    <div class="src-group">官方資料</div>
+    <ol class="sources">
+      <li><a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf" target="_blank" rel="noopener">White House／ONCD、NSA、CISA — 近期密碼與資安能力進展聯合聲明（12/2）</a></li>
+      <li><a href="https://anthropic.com/research/discovering-cryptographic-weaknesses" target="_blank" rel="noopener">Anthropic — 以 AI 發現密碼弱點（HAWK、AES）（7/28）</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="3">
+      <li><a href="https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/03/tech-companies-back-us-call-to-upgrade-encryption-systems-as-cybersecurity-fears-mount" target="_blank" rel="noopener">AP — 科技公司支持美國升級加密呼籲（12/3）</a></li>
+      <li><a href="https://www.opb.org/article/2026/12/01/anthropic-finds-a-way-to-crack-lattice-based-encryption-in-theory/" target="_blank" rel="noopener">NPR（OPB 轉載）— Anthropic 找到理論上破解格加密的方法（12/1）</a></li>
+      <li><a href="https://www.csoonline.com/article/4256210/nsa-urges-immediate-post-quantum-shift-after-ai-labs-report-cryptography-breakthroughs.html" target="_blank" rel="noopener">CSO Online — NSA 敦促立即轉向後量子（12/3）</a></li>
+      <li><a href="https://www.csoonline.com/article/4255093/anthropics-ai-driven-cryptography-breakthrough-puts-enterprise-crypto-agility-to-the-test.html" target="_blank" rel="noopener">CSO Online — AI 密碼學突破考驗企業密碼敏捷（12/1）</a></li>
+      <li><a href="https://www.aljazeera.com/economy/2026/12/3/bitcoin-plunges-on-encryption-warnings" target="_blank" rel="noopener">Al Jazeera — 比特幣因加密警告重挫（12/3）</a></li>
+      <li><a href="https://www.pymnts.com/cybersecurity/2026/coinbase-says-ai-has-not-yet-defeated-encryption/" target="_blank" rel="noopener">PYMNTS — Coinbase：AI 尚未擊敗加密（11/29）</a></li>
+      <li><a href="https://stockanalysis.com/news/nsa-urges-faster-post-quantum-encryption-upgrades/" target="_blank" rel="noopener">StockAnalysis — NSA 敦促立即推動後量子加密（12/2）</a></li>
+      <li><a href="https://www.implicator.ai/anthropic-releases-set-mathematical-results-lattice/" target="_blank" rel="noopener">Implicator.ai — Anthropic 發表格密碼數學結果（11/30）</a></li>
+      <li><a href="https://techstartups.com/2026/11/30/anthropics-claude-exposes-theoretical-weaknesses-in-quantum-resistant-encryption-standards-ml-kem-and-ml-dsa" target="_blank" rel="noopener">TechStartups — Claude 揭露抗量子標準的理論弱點（11/30）</a></li>
+      <li><a href="https://stockstory.org/us/stocks/nasdaq/panw/news/why-up-down/palo-alto-networks-rapid7-tenable-f5-and-fastly-shares-skyrocket-what-you-need-to-know" target="_blank" rel="noopener">StockStory — Palo Alto 等資安股飆漲（12/3）</a></li>
+      <li><a href="https://finviz.com/news/431343/quantum-names-form-bullish-cup-with-handles-stocks-to-watch" target="_blank" rel="noopener">Zacks（Finviz 轉載）— 量子股走勢（12/8）</a></li>
+    </ol>
+    <div class="src-group">台灣／中文媒體</div>
+    <ol class="sources" start="14">
+      <li><a href="https://www.bnext.com.tw/article/93350/post-quantum-cryptography-joint-statement-nsa-ai" target="_blank" rel="noopener">數位時代 — 9 大科技巨頭罕見聯名：加密要提早升級（12/4）</a></li>
+      <li><a href="https://www.bnext.com.tw/article/93360/cybersecurity-concept-stocks-taiwan-2026" target="_blank" rel="noopener">數位時代 — 中華電、鴻海都遭駭！資安概念股 20 檔（12/4）</a></li>
+      <li><a href="https://money.udn.com/money/story/5607/9919697" target="_blank" rel="noopener">經濟日報 — 美國催後量子密碼升級，資安股續掀漲停潮（12/4）</a></li>
+      <li><a href="https://technews.tw/2026/12/04/ai-pqc-security/" target="_blank" rel="noopener">TechNews 科技新報 — AI 加速後量子密碼學導入（12/4）</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="18">
+      <li><a href="https://stockanalysis.com/stocks/crwd/history/" target="_blank" rel="noopener">StockAnalysis — CRWD、PANW、ZS、NET、IONQ、RGTI 歷史股價</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀，由 Anthropic 的 AI 模型 Claude 協助整理（Anthropic 為事件當事方之一）；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 16 日。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'Zscaler', s:'ZS', v:14.27},
+    {l:'Palo Alto', s:'PANW', v:14.17},
+    {l:'CrowdStrike', s:'CRWD', v:13.53},
+    {l:'Cloudflare', s:'NET', v:13.23},
+    {l:'Fortinet', s:'FTNT', v:11.32},
+    {l:'IonQ', s:'IONQ', v:20.32},
+    {l:'Rigetti', s:'RGTI', v:16.12},
+    {l:'比特幣', s:'約 51,500 美元', v:-13.7, est:true}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鴻海遭 WhiteArmor 勒索 1,500 萬美元解讀</title>
+<meta name="description" content="2026 年 12 月 2 日鴻海發布重訊證實部分資訊系統遭攻擊，勒索組織 WhiteArmor 宣稱竊得 55 GB、索 1,500 萬美元比特幣，威脅 12 月 19 日公開。本報告整理事件經過、外洩內容、股價與資安股漲停潮，以及台灣法規與企業影響。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#2a78d6;
+  --accent-ink:#1f62b3;
+  --accent-wash:rgba(42,120,214,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#0f1115;
+  --hero-ink:#f5f4f0;
+  --hero-ink-2:#a9a8a2;
+  --hero-accent:#7fb2f0;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#141518;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#141518;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">資安解讀 · 鴻海今年第二次網攻重訊 · 資料截至 2026 年 12 月 16 日</p>
+      <h1>鴻海遭勒索 1,500 萬美元：駭客「只偷不鎖」，20 萬筆求職者個資成籌碼，12 月 19 日是攤牌日</h1>
+      <p class="lede">2026 年 12 月 2 日晚間 6:13，鴻海（2317）在公開資訊觀測站發布重大訊息，證實「集團部分資訊系統遭到攻擊」，已完成受害伺服器防護與漏洞修補，「對公司財務及業務並無影響」。三天前，勒索組織 WhiteArmor 已在暗網把鴻海掛上名單，宣稱拿走 55 GB 資料、索討 1,500 萬美元比特幣（約新台幣 4.94 億元），倒數到 <b>12 月 19 日</b>公開。這類攻擊不把電腦鎖起來，而是拿資料要脅，所以工廠照常運作，風險落在被偷走的個資上。隔天台股至少 10 檔資安股漲停。</p>
+    </div>
+    <div class="stmt" aria-label="鴻海勒索事件關鍵數字">
+      <div class="k">勒索金額（駭客宣稱）</div>
+      <div class="range">1,500<small>萬美元</small></div>
+      <div class="was">比特幣支付 · 約新台幣 4.94 億元 · 期限 12/19</div>
+      <div class="stmt-row">
+        <div><div class="v">55 GB</div><div class="l">宣稱竊得資料</div></div>
+        <div><div class="v">20.5 萬</div><div class="l">求職者紀錄</div></div>
+        <div><div class="v">+38.3%</div><div class="l">中華資安 12/2→12/15</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>8 個重點看懂鴻海勒索事件</h2>
+      <p>懶人包：鴻海營運沒停，但駭客手上可能有大量員工、求職者與供應商資料；真正的考驗在 12 月 19 日。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>12/2 重訊證實遭攻擊。</b>鴻海 18:13 發布重訊，說已依資安應變程序處置、修補漏洞，「資訊系統服務正常」，但沒說明哪個據點、哪些系統、何時被入侵。</div></li>
+      <li><div><b>沒有被加密。</b>鴻海對外媒表示「未偵測到主機遭惡意加密」，並承認「察覺集團相關資料出現在暗網」。</div></li>
+      <li><div><b>駭客宣稱 55 GB、索 1,500 萬美元。</b>WhiteArmor 11 月 29 日把鴻海列上洩密站，原標 12 GB，後改成 55 GB，但 30,120 個檔案數沒變，鴻海未證實任何數字。</div></li>
+      <li><div><b>最大宗是人資資料。</b>宣稱含 205,512 筆求職者資料（含中國公民身分證號）、1,546 筆員工身分資料、19,734 筆供應商紀錄、約 23.6 萬筆工廠通行紀錄。<b>沒有任何來源指出含 Apple 或輝達資料</b>。</div></li>
+      <li><div><b>今年第二次。</b>5 月北美廠區才遭 Nitrogen 攻擊（宣稱 8 TB）；2020 年墨西哥廠、2024 年子公司京鼎也曾中招。</div></li>
+      <li><div><b>資安股漲停潮。</b>12/3 至少 10 檔資安股漲停；中華資安（7765）從 12/2 的 335.5 元漲到 12/15 的 464 元，約 +38.3%。</div></li>
+      <li><div><b>鴻海股價受大盤拖累更多。</b>12/3 收 228 元、漲 1.79%；到 12/15 收 206 元、約 −8.0%，但同期加權指數跌約 12.5%，主因是 12/7、12/11 兩次 AI 股重挫，不是駭客事件。</div></li>
+      <li><div><b>台灣資安事件密集。</b>上市櫃公司到 12/8 已發布 152 則資安重訊，年增 114%；同期還有中華電信、王品、網銀木馬盜轉案。</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼又是鴻海？大目標、新型「只偷不鎖」勒索與攻擊潮</h2>
+      <p>鴻海沒有說明入侵途徑。以下第 1、2 點是資安研究機構的觀察，第 3、4 點是媒體與第三方統計，標明出處、不代表鴻海說法。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>WhiteArmor 鎖定對外系統與弱密碼</h3><p>研究機構 ReliaQuest 觀察，這個組織 2026 年 10 月才開始點名受害者，洩密站已列 25 個，多數是物流運輸業，常從對外開放的網路應用和弱密碼下手。</p></div><div class="ev"><span class="tag">新興組織</span><span class="tag">25 個受害者</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>「只偷不鎖」的勒索新模式</h3><p>傳統勒索軟體像把店門鎖上要贖金；WhiteArmor 則像偷走帳本，威脅要公開。Arctic Wolf 分析師指出，這個組織偏重資料竊取與公開威脅，而不是加密癱瘓營運，正好和鴻海「未遭加密」的說法吻合。</p></div><div class="ev"><span class="tag">資料勒索</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>規模大、據點多，反覆被鎖定</h3><p>鴻海在 20 多國設廠、員工數十萬、2025 年營收約 2,600 億美元，是高價值目標。同一組織 11 月才攻擊航運巨頭 Maersk（宣稱 100 GB、索 500 萬美元）。</p></div><div class="ev"><span class="tag">2020、2022、2024、2026-05</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>全球勒索攻擊量上升，製造業首當其衝</h3><p>Comparitech 統計 2026 年 11 月全球 1,122 起勒索事件（10 月 1,040 起），製造業 198 起最多。資安署 11 月也表示 AI 輔助攻擊已成國際趨勢。</p></div><div class="ev"><span class="tag">製造業 198 起</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>鴻海回應與市場</span><span><i class="g"></i>攻擊與威脅</span><span><i></i>其他</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="geo"><div class="date">2020-11</div><div class="what">墨西哥廠遭 DoppelPaymer 加密約 1,200 台伺服器，索約 3,469 萬美元</div></li>
+        <li class="geo"><div class="date">2024-01-16</div><div class="what">子公司京鼎證實遭駭（外媒指 LockBit）</div></li>
+        <li class="geo"><div class="date">2026-05-12</div><div class="what">北美廠區遭 Nitrogen 攻擊，宣稱 8 TB</div></li>
+        <li class="geo"><div class="date">2026-10</div><div class="what">WhiteArmor 開始在洩密站點名受害者</div></li>
+        <li class="geo"><div class="date">2026-11-29</div><div class="what"><b>WhiteArmor 把鴻海列上洩密站</b>，倒數至 12/19</div></li>
+        <li><div class="date">2026-11-30</div><div class="what">中華電信揭露遭 AI 自動化攻擊（另一事件）</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-12-02 18:13</div><div class="what"><b>鴻海發布重訊</b>，證實部分資訊系統遭攻擊</div></li>
+        <li class="key"><div class="date">2026-12-03</div><div class="what">鴻海收 228 元 +1.79%；至少 10 檔資安股漲停；外媒大量報導</div></li>
+        <li><div class="date">2026-12-05</div><div class="what">鴻海 11 月營收 1.26 兆元，年增 49.3%</div></li>
+        <li><div class="date">2026-12-07</div><div class="what">台股重挫 2,077 點（輝達延後財報），鴻海收 214 元</div></li>
+        <li><div class="date">2026-12-11</div><div class="what">台股再跌 2,066 點，鴻海收 206 元</div></li>
+        <li class="geo"><div class="date">2026-12-19</div><div class="what">WhiteArmor 宣稱的資料公開期限</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對發生地與相關國家的影響</div>
+      <h2>營收沒受傷，但受害個資主要在中國大陸</h2>
+      <p>鴻海是台灣公司，但宣稱外洩的求職者資料含中國公民身分證號，代表受影響的人多在中國大陸工廠體系。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">鴻海 11 月營收</div><div class="v">1.26 兆</div><div class="d">年增 49.3%、月減 3.4%，未見受影響</div></div>
+      <div class="tile"><div class="l">宣稱外洩求職者</div><div class="v">205,512 筆</div><div class="d">含中國公民身分證號（未證實）</div></div>
+      <div class="tile"><div class="l">宣稱外洩供應商紀錄</div><div class="v">19,734 筆</div><div class="d">另有 751 筆招標紀錄</div></div>
+      <div class="tile"><div class="l">上市櫃資安重訊</div><div class="v">152 則</div><div class="d">至 12/8，年增 114%</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>台灣</h3><ul class="plain">
+        <li>鴻海依證交所規定發重訊，但未列保險理賠、未說明是否通知員工。</li>
+        <li>同期台灣資安事件密集：中華電信約 4.6 萬筆抽獎個資、王品委外訂位系統 11 名顧客、網銀木馬盜轉案逾 100 起。</li>
+      </ul></div>
+      <div class="card"><h3>中國大陸與其他地區</h3><ul class="plain">
+        <li>若求職者資料屬實，可能涉及中國《個人信息保護法》的通報義務（推論；未見相關報導）。</li>
+        <li>WhiteArmor 同期攻擊丹麥航運巨頭 Maersk，Maersk 稱涉及收購而來的舊系統。</li>
+        <li>鴻海在倫敦有 GDR 上市，同步揭露僅見搜尋摘要，未證實。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>鴻海隔天反而小漲，資安股集體漲停，之後被 AI 股災蓋過</h2>
+      <p>基準為重訊發布當天 12/2 收盤（重訊在盤後發布）到 12/15 收盤，由證交所收盤價計算。紅漲綠跌依台灣慣例。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/2 → 12/15 累計漲跌幅</p>
+        <p class="chart-sub">由證交所收盤價計算（%）</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各類股怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>鴻海：</b>12/3 收 228 元、+1.79%，市場接受「營運正常」說法；之後下跌主要跟著大盤，12/7 輝達延後財報、12/11 Nscale 暫停資料中心兩次重挫。</li>
+          <li><b>資安股：</b>12/3 中華資安、資通、資拓宏宇、華經、安碁資訊、宏碁資訊等至少 10 檔漲停。中華資安 12/4 收 405.5 元創上市新高，近一月漲幅最高 89%，12/11 當沖比 82.8%，籌碼偏熱。</li>
+          <li><b>同業 ODM：</b>廣達 −5.5%、緯創 −14.5%，跌幅與大盤相當或更大，未查到與資安事件相關的個別原因。</li>
+          <li><b>大盤：</b>加權指數同期約 −12.5%，鴻海跌幅反而小於大盤。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>12/15 收盤</th><th>12/3 漲跌</th><th>期間走勢</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">2317</td><td><b>鴻海</b></td><td>上市</td><td class="num">206</td><td class="num up">+1.79%</td><td class="period">224 → 206（−8.0%）</td><td>12/3 小漲；之後隨 AI 股災下跌</td></tr>
+          <tr><td class="num">7765</td><td><b>中華資安</b></td><td>上市</td><td class="num">464</td><td class="num up">漲停</td><td class="period">335.5 → 464（+38.3%）</td><td>資安事件密集、需求題材</td></tr>
+          <tr><td class="num">3029</td><td><b>零壹</b></td><td>上市</td><td class="num">147.5</td><td class="num up">+5.3%</td><td class="period">131 → 147.5（+12.6%）</td><td>資安概念股</td></tr>
+          <tr><td class="num">6214</td><td><b>精誠</b></td><td>上市</td><td class="num">183</td><td class="num up">+1.1%</td><td class="period">181 → 183（+1.1%）</td><td>資安概念股</td></tr>
+          <tr><td class="num">2382</td><td><b>廣達</b></td><td>上市</td><td class="num">258.5</td><td class="num up">+1.6%</td><td class="period">273.5 → 258.5（−5.5%）</td><td>同業；隨大盤</td></tr>
+          <tr><td class="num">3231</td><td><b>緯創</b></td><td>上市</td><td class="num">141</td><td class="num up">+1.2%</td><td class="period">165 → 141（−14.5%）</td><td>同業；隨大盤</td></tr>
+          <tr><td class="num">TAIEX</td><td><b>加權指數</b></td><td>台股</td><td class="num">36,102.06</td><td class="num up">+1.92%</td><td class="period">41,252.01 → 36,102.06（−12.5%）</td><td>12/7、12/11 AI 疑慮重挫</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">來源：臺灣證券交易所個股日成交資訊、動區動趨、自由財經、中央社；期間漲跌與部分日漲跌由收盤價推算。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>代工巨頭成了供應鏈的破口</h2>
+      <p>鴻海連結全球品牌與數萬家供應商，資料外洩的風險會沿著供應鏈擴散。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>供應商詐騙風險</h3><ul class="plain small">
+        <li>宣稱外洩 19,734 筆供應商紀錄與 751 筆招標資料。</li>
+        <li>eSecurity Planet 建議供應商核實任何付款或銀行帳戶變更，提防假冒鴻海的商務郵件詐騙。</li>
+      </ul></article>
+      <article class="card"><h3>勒索手法轉型</h3><ul class="plain small">
+        <li>「只偷不鎖」讓企業無法靠備份還原解決問題。</li>
+        <li>工廠照常運作，股市反應也小，但個資外洩的法律責任仍在。</li>
+      </ul></article>
+      <article class="card"><h3>製造與物流成主要目標</h3><ul class="plain small">
+        <li>WhiteArmor 先後打下 Maersk 與鴻海。</li>
+        <li>全球 11 月勒索事件 1,122 起，只有 74 起經受害者證實。</li>
+      </ul></article>
+      <article class="card"><h3>品牌客戶稽核壓力</h3><ul class="plain small">
+        <li>雖無證據顯示 Apple、輝達資料外洩，但一年兩次事件可能讓客戶加強對代工廠的資安稽核（推論）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>12 月 19 日之後的三種劇本</h2>
+      <p>以下依已知資訊整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>資料公開，鴻海補發說明</h3><ul class="plain small">
+        <li>鴻海不付贖金（多數大企業做法），WhiteArmor 公開部分資料。</li>
+        <li>鴻海再發重訊並通知受影響員工與求職者，股價影響有限。</li>
+      </ul><p class="trig">觸發條件：12/19 期限到期、資料上網。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 惡化</div><h3>敏感客戶或技術資料曝光</h3><ul class="plain small">
+        <li>若公開內容超出宣稱範圍，涉及客戶產品或合約，可能引發客戶追究與監理調查。</li>
+      </ul><p class="trig">觸發條件：樣本被證實含客戶機密。</p></article>
+      <article class="card"><div class="prob">劇本 C · 緩和</div><h3>資料真偽存疑，事件淡出</h3><ul class="plain small">
+        <li>公開資料多為過時或重複內容，或期限延後，市場很快遺忘。</li>
+      </ul><p class="trig">觸發條件：樣本驗證價值低。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>2026-12-19</b>：WhiteArmor 是否公開資料、樣本是否屬實。</li>
+      <li><b>鴻海第二則重訊</b>：是否證實外洩範圍、通知受影響者。</li>
+      <li><b>2027-01-05 前後</b>：鴻海 12 月營收（慣例每月 5 日公布）。</li>
+      <li><b>資通安全管理法擴大適用</b>：數發部研議由上市公司擴及大型企業。</li>
+      <li><b>資安股籌碼</b>：當沖比偏高，部分個股已列注意股。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>誰受傷、誰受惠</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>資安服務</h3><span class="tag good">受惠</span></div><p>事件密集，企業資安預算與委外需求上升。</p><div class="data">中華資安 1–11 月營收 21.7 億元、年增 20.9%</div></article>
+      <article class="card"><div class="top"><h3>電子代工（EMS／ODM）</h3><span class="tag bad">利空</span></div><p>大型代工廠是高價值目標，客戶稽核與合規成本增加。</p><div class="data">鴻海今年第 2 次網攻重訊</div></article>
+      <article class="card"><div class="top"><h3>物流航運</h3><span class="tag bad">利空</span></div><p>WhiteArmor 主要受害產業。</p><div class="data">Maersk 被索 500 萬美元</div></article>
+      <article class="card"><div class="top"><h3>人力招募</h3><span class="tag bad">利空</span></div><p>求職者個資集中保存，是外洩重災區。</p><div class="data">宣稱 205,512 筆求職者紀錄</div></article>
+      <article class="card"><div class="top"><h3>電信與金融</h3><span class="tag bad">利空</span></div><p>同期也遭攻擊，防護成本上升。</p><div class="data">中華電信 4.6 萬筆；網銀木馬財損 1,742 萬元</div></article>
+      <article class="card"><div class="top"><h3>資安保險</h3><span class="tag">待觀察</span></div><p>事件頻繁可能推高保費與投保需求（推論）。</p><div class="data">鴻海重訊未列理賠金額</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>台灣最大企業也擋不住，企業資安揭露與法規正在收緊</h2>
+      <p>台灣關心三件事：重訊揭露夠不夠、資安法管不管得到民間大企業，以及資安股熱潮是否過熱。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>法規與揭露</h3><ul class="plain">
+        <li>證交所重訊規定列有資通安全事件款項；2024 年 5 月放寬認定，個資或內部文件外洩「之虞」也要發布，違規最高罰 500 萬元違約金（據報導，未讀原文）。</li>
+        <li>修正後的《資通安全管理法》2025 年 9 月公布，要求特定非公務機關設資安長、管理委外；鴻海是否屬於適用對象未查到。</li>
+        <li>數發部研議把資安法適用範圍從上市公司擴大到大型企業。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li>重訊只說「無重大影響」，投資人看不到外洩範圍，揭露標準可能被要求提高。</li>
+        <li>鴻海供應鏈上的台灣中小企業，可能成為假冒郵件詐騙的對象。</li>
+        <li>資安股漲幅已大，若 12/19 後事件降溫，股價波動可能加大。</li>
+      </ul></div>
+    </div>
+    <div class="note warn" style="margin-top:16px">截至查證時，資安署與經濟部尚未針對鴻海事件發表具體回應；鴻海也未證實外洩資料內容與勒索金額。</div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>鴻海員工與求職者</b></td><td><span class="tag bad">個資風險</span></td><td>宣稱含身分證號、電話、車輛與住址資料，需留意詐騙。</td></tr>
+          <tr><td><b>鴻海供應商</b></td><td><span class="tag bad">詐騙風險</span></td><td>任何付款帳戶變更都應電話再確認。</td></tr>
+          <tr><td><b>鴻海股東</b></td><td><span class="tag">影響有限</span></td><td>股價走勢主要由 AI 景氣決定。</td></tr>
+          <tr><td><b>資安業者</b></td><td><span class="tag good">受惠</span></td><td>需求與題材增加，但股價已反映不少。</td></tr>
+          <tr><td><b>一般企業</b></td><td><span class="tag">留意</span></td><td>弱密碼與對外系統是常見入口，需檢查。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>外媒看駭客，台灣媒體看資安股，中國媒體看身分證號</h2>
+      <p>路透社與 The Record 對 12 月事件的報導未查到；BleepingComputer、SecurityWeek 原文無法讀取，透過轉引整理。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>鴻海重訊（經動區轉引）</td><td>官方</td><td>集團部分資訊系統遭攻擊</td><td>已修補、服務正常、無財務影響</td></tr>
+          <tr><td>The Register</td><td>國際資安</td><td>鴻海證實遭攻擊，勒索集團索 1,500 萬</td><td>鴻海未揭露細節、12→55 GB 異動</td></tr>
+          <tr><td>TechRadar（轉 BleepingComputer）</td><td>國際資安</td><td>鴻海證實遭入侵</td><td>「未偵測惡意加密」、Maersk 案</td></tr>
+          <tr><td>Cybersecurity Dive</td><td>產業分析</td><td>鴻海證實遭攻擊</td><td>WhiteArmor 背景、分析師評論</td></tr>
+          <tr><td>eSecurity Planet</td><td>實務</td><td>現在該檢查什麼</td><td>供應商防詐建議</td></tr>
+          <tr><td>動區動趨</td><td>台灣財經</td><td>鴻海遭勒索 1,500 萬美元比特幣</td><td>換算 4.94 億元、資安股漲停</td></tr>
+          <tr><td>經濟日報</td><td>台灣財經</td><td>資安警報響不停</td><td>多起事件串聯、法規擴大</td></tr>
+          <tr><td>自由財經</td><td>個股</td><td>中華資安近月大漲 9 成</td><td>重訊 152 則、籌碼過熱</td></tr>
+          <tr><td>鳳凰網／IT之家</td><td>中國</td><td>鴻海被駭客敲詐 1,500 萬美元</td><td>中國身分證號、發言人說法</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>鴻海 12/2 重訊證實遭攻擊、營運正常。</li>
+        <li>WhiteArmor 索 1,500 萬美元、期限 12/19。</li>
+        <li>宣稱資料以人資與供應商資料為主。</li>
+      </ul></div>
+      <div class="card"><h4>閱讀提醒</h4><ul class="plain small">
+        <li><b>Apple／輝達資料：</b>是 5 月 Nitrogen 事件的宣稱，不是這次。</li>
+        <li><b>所有外洩數字</b>都是駭客單方說法，鴻海未證實。</li>
+        <li>組織名稱多數來源寫 WhiteArmor（一個字），經濟日報寫 White Armor。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>資料量</td><td>55 GB</td><td>12 GB</td><td>洩密站先列 12 GB 後改 55 GB，檔數未變</td></tr>
+          <tr><td>工廠通行紀錄</td><td>236,580 筆</td><td>236,500 筆（TechRadar）</td><td>可能為抄寫誤差</td></tr>
+          <tr><td>列名日期</td><td>11/29（多數來源）</td><td>11/30（SOCRadar 摘要）</td><td>時區或觀測時間差</td></tr>
+          <tr><td>WhiteArmor 出現時間</td><td>10 月（ReliaQuest）</td><td>11 月（Magica）</td><td>以首件大案計算</td></tr>
+          <tr><td>2020 墨西哥贖金</td><td>約 3,469 萬美元</td><td>約 3,300 萬美元</td><td>比特幣報價時點不同</td></tr>
+          <tr><td>資安重訊數</td><td>118 起（至 11 月初）</td><td>152 則（至 12/8）</td><td>統計時點不同</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下公開報導與官方資料，資料截至 2026 年 12 月 16 日。</p>
+    </div>
+    <div class="src-group">官方資料</div>
+    <ol class="sources">
+      <li><a href="https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&amp;date=20261201&amp;stockNo=2317" target="_blank" rel="noopener">臺灣證券交易所 — 個股日成交資訊（2317 等）</a></li>
+      <li><a href="https://uanalyze.com.tw/articles/8088433846" target="_blank" rel="noopener">優分析／鉅亨網 — 總統公布《資通安全管理法》修正（2025-09-24）</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="3">
+      <li><a href="https://www.theregister.com/cyber-crime/2026/12/03/foxconn-confirms-cyberattack-as-extortion-crew-demands-15m/5314238" target="_blank" rel="noopener">The Register — 鴻海證實遭攻擊，勒索集團索 1,500 萬美元（12/3）</a></li>
+      <li><a href="https://techradar.com/pro/security/foxconn-confirms-suffering-security-breach-says-hackers-wanted-usd15-million-ransom" target="_blank" rel="noopener">TechRadar — 鴻海證實遭入侵（12/3）</a></li>
+      <li><a href="https://cybersecuritydive.com/news/foxconn-cyberattack-threat-actor-breach-claim/876277" target="_blank" rel="noopener">Cybersecurity Dive — 鴻海證實遭攻擊（12/3）</a></li>
+      <li><a href="https://www.esecurityplanet.com/threats/news-foxconn-cyberattack-supplier-checks/" target="_blank" rel="noopener">eSecurity Planet — 鴻海遭攻擊，現在該檢查什麼（12/3）</a></li>
+      <li><a href="https://cybersecuritynews.com/foxconn-confirms-data-breach/" target="_blank" rel="noopener">Cyber Security News — 鴻海證實資料外洩（12/3）</a></li>
+      <li><a href="https://magica.com/news/foxconn-breach-15-million-ransom-data-exposure" target="_blank" rel="noopener">Magica — 鴻海證實遭駭，資料外洩仍未明（12/3）</a></li>
+      <li><a href="https://therecord.media/foxconn-confirms-cyberattack-north-american-factories" target="_blank" rel="noopener">The Record — 鴻海北美廠遭攻擊（2026-05-12）</a></li>
+      <li><a href="https://securityaffairs.com/112033/cyber-crime/foxconn-doppelpaymer-ransomware.html" target="_blank" rel="noopener">Security Affairs — DoppelPaymer 攻擊鴻海（2020-12-07）</a></li>
+    </ol>
+    <div class="src-group">台灣／中文媒體</div>
+    <ol class="sources" start="11">
+      <li><a href="https://www.blocktempo.com/foxconn-whitearmor-15-million-bitcoin-ransom-taiwan-cybersecurity-stocks-surge/" target="_blank" rel="noopener">動區動趨 — 鴻海遭勒索 1,500 萬美元比特幣，資安股漲停（12/3）</a></li>
+      <li><a href="https://money.udn.com/money/amp/story/5607/9917315" target="_blank" rel="noopener">經濟日報 — 資安警報響不停，資安股掀漲停潮（12/3）</a></li>
+      <li><a href="https://www.bnext.com.tw/article/93360/cybersecurity-concept-stocks-taiwan-2026" target="_blank" rel="noopener">數位時代 — 中華電、鴻海都遭駭，資安概念股一表看（12/4）</a></li>
+      <li><a href="https://ec.ltn.com.tw/article/paper/1781936" target="_blank" rel="noopener">自由財經 — 中華資安近月大漲 9 成（12/12）</a></li>
+      <li><a href="https://tech.ifeng.com/c/8yY3xURI92t" target="_blank" rel="noopener">鳳凰網科技 — 鴻海被駭客敲詐 1,500 萬美元（12/3）</a></li>
+      <li><a href="https://cna.com.tw/news/afe/202611300250.aspx" target="_blank" rel="noopener">中央社 — 中華電信遇駭客 AI 攻擊（11/30）</a></li>
+      <li><a href="https://udn.com/news/story/7240/9498725" target="_blank" rel="noopener">中央社 — 鴻海證實北美廠區遭網攻（2026-05-12）</a></li>
+      <li><a href="https://www.cna.com.tw/news/afe/202401160258.aspx" target="_blank" rel="noopener">中央社 — 京鼎遭駭客入侵（2024-01-16）</a></li>
+    </ol>
+    <div class="src-group">股價與財報</div>
+    <ol class="sources" start="19">
+      <li><a href="https://finance.technews.tw/2026/12/05/hon-hai-2317-202611-financial-report/" target="_blank" rel="noopener">TechNews — 鴻海 11 月營收 1.26 兆元（12/5）</a></li>
+      <li><a href="https://cna.com.tw/news/afe/202612070112.aspx" target="_blank" rel="noopener">中央社 — 台股重挫 2,077 點（12/7）</a></li>
+      <li><a href="https://www.mirrormedia.mg/external/setn_1953004" target="_blank" rel="noopener">鏡週刊／三立 — 台股跌 2,065 點（12/11）</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。駭客宣稱的數字均未經鴻海證實。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 16 日。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'中華資安', s:'7765 464', v:38.3},
+    {l:'零壹', s:'3029 147.5', v:12.6},
+    {l:'精誠', s:'6214 183', v:1.1},
+    {l:'廣達', s:'2382 258.5', v:-5.5},
+    {l:'鴻海', s:'2317 206', v:-8.0},
+    {l:'加權指數', s:'36,102.06', v:-12.5},
+    {l:'緯創', s:'3231 141', v:-14.5}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

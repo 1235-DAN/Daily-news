@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube 停付純 AI 歌曲訂閱分潤解讀</title>
+<meta name="description" content="2026 年 12 月 4 日 YouTube 宣布把「完全 AI 生成」歌曲排除在 Music／Premium 訂閱分潤之外，並推出歌聲肖像偵測工具。本報告整理原因、TIDAL、Spotify、Deezer 的做法、相關股價、產業與台灣創作者的影響。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#6b4bb8;
+  --accent-ink:#553a9a;
+  --accent-wash:rgba(107,75,184,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#121019;
+  --hero-ink:#f3f1f7;
+  --hero-ink-2:#a6a0b5;
+  --hero-accent:#b9a6ef;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f16;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f16;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">平台解讀 · AI 與音樂產業 · 資料截至 2026 年 12 月 16 日</p>
+      <h1>YouTube 不再把訂閱費分給「純 AI 歌」：不下架、廣告照賺，但 1.5 億訂閱戶的錢只給人類音樂人</h1>
+      <p class="lede">2026 年 12 月 4 日（台灣時間 12 月 5 日），YouTube 宣布把「完全由 AI 生成」的歌曲排除在 YouTube Music 與 Premium 的訂閱分潤之外，同時推出能自動找出 AI 仿冒歌聲的偵測工具。這是最大的影音平台第一次用「錢」而不是「下架」來處理 AI 音樂氾濫：在 Deezer，純 AI 歌已占每日新上傳的一半以上。接下來要看 Spotify、Apple Music 會不會跟進，以及「部分 AI」的界線怎麼畫。</p>
+    </div>
+    <div class="stmt" aria-label="YouTube 音樂訂閱戶">
+      <div class="k">受影響的訂閱分潤池</div>
+      <div class="range">1.5 億<small>訂閱戶</small></div>
+      <div class="was">YouTube Music＋Premium（2026 年 10 月）</div>
+      <div class="stmt-row">
+        <div><div class="v">&gt;50%</div><div class="l">Deezer 新上傳為純 AI（6 月）</div></div>
+        <div><div class="v">2,700 萬</div><div class="l">TIDAL 下架純 AI 歌</div></div>
+        <div><div class="v">80 億</div><div class="l">YouTube 年付音樂業（美元）</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>8 個重點看懂 YouTube 的 AI 音樂新規</h2>
+      <p>懶人包：AI 歌還能放、還能賺廣告，但訂閱戶付的錢只分給有人類參與的音樂。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>純 AI 歌退出訂閱分潤池。</b>YouTube 12 月 4 日在官方部落格宣布正「陸續推出」新規，把完全 AI 生成的歌曲排除在 Music 與 Premium 訂閱分潤外；全面上線日期沒有公布。</div></li>
+      <li><div><b>不下架、廣告照賺。</b>YouTube 音樂業務負責人 Waleed Diab 說公司「不打算下架」，純 AI 歌仍可在廣告版賺廣告收入，但要符合合作夥伴計畫不得大量濫製的規定。</div></li>
+      <li><div><b>「部分 AI」仍可分潤。</b>人類演唱、演奏或作詞作曲再搭配 AI 工具的歌照常分潤；Auto-Tune 等一般效果算「無生成式 AI」。分級從 2026 年 10 月起在 YouTube Music 實施，分為完全、部分、無三級。</div></li>
+      <li><div><b>新推歌聲肖像偵測工具。</b>系統自動掃描模仿參與藝人歌聲的 AI 內容，由藝人決定下架或保留；據 Variety 引述消息人士，Sony、環球、華納三大唱片公司都支持，但官方只列出環球的背書。</div></li>
+      <li><div><b>起因是「低成本 AI 歌大量湧入」。</b>Deezer 6 月純 AI 歌約每天 9 萬首、首度超過新上傳量 50%；2025 年純 AI 歌的串流最多 85% 是詐騙播放。</div></li>
+      <li><div><b>同業早已出手。</b>TIDAL 7 月 15 日起停付純 AI 歌版稅、12 月 9 日起下架約 2,700 萬首；Spotify 今年已把 5,000 萬首以上 AI 濫製或垃圾歌移出推薦。</div></li>
+      <li><div><b>股價沒有明顯反應。</b>公告前（12/3）到 12/14，環球 +3.6%、華納 +2.1%、Spotify −1.6%、Alphabet −8.6%，但查無新聞把這些變動歸因於此事，Alphabet 下跌主要跟隨同期 AI 股賣壓（推論）。</div></li>
+      <li><div><b>台灣：AI 翻唱頻道首當其衝。</b>上傳 AI 歌、AI 翻唱的台灣頻道訂閱分潤歸零；智慧局 AI 著作權指引認為純 AI 成果不受著作權保護，方向與 YouTube 一致；KKBOX、MÜST 的回應截至查證時未查到。</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼現在動手？AI 歌在一年內從一成變成一半</h2>
+      <p>第 1、5 點是 YouTube 自己的說法；第 2 點來自 FT 等媒體報導；第 3、4 點是產業數據與媒體觀察。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>低成本 AI 歌稀釋人類藝人的收入</h3><p>Diab 對 FT 說平台出現「大量低成本音樂湧入」，正把市占與收入從人類藝人身上拉走。訂閱分潤是按播放比例切一塊固定的餅：AI 歌播得越多，人類分到的越少。</p></div><div class="ev"><span class="tag">Diab：low-effort music</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>唱片公司遊說數月</h3><p>據 FT，音樂業高層遊說 YouTube 數個月，要求排除純 AI 歌，也同樣向 Spotify 施壓。環球數位長 Michael Nash 在官方部落格稱這是「非常有意義的一步」。</p></div><div class="ev"><span class="tag">FT 報導</span><span class="tag">環球背書</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>AI 歌是串流詐騙的溫床</h3><p>Deezer 統計，2025 年純 AI 歌的串流最多 85% 是詐騙（用機器人刷播放領分潤），全曲庫只有 8%；純 AI 歌只占總串流 1～3%。TIDAL 被標記的純 AI 歌有 96% 近三個月零播放。</p></div><div class="ev"><span class="tag">詐騙率 85% vs 8%</span><span class="tag">96% 零播放</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>同業先行，形成壓力</h3><p>TIDAL 6 月 29 日宣布停付版稅、11 月 24 日宣布全面下架；Spotify 10 月 20 日公布已移出 5,000 萬首；Bandcamp 2026 年 1 月禁止主要由 AI 生成的音樂。YouTube 是最晚表態的大平台之一。</p></div><div class="ev"><span class="tag">TIDAL</span><span class="tag">Spotify</span><span class="tag">Bandcamp</span></div></div>
+      <div class="reason"><div class="n">5</div><div><h3>公司優先事項與法律環境</h3><p>YouTube 執行長 Neal Mohan 2026 年初把處理低品質 AI 內容列為優先事項。外部則有環球、Sony 9 月第二度控告 AI 音樂公司 Suno（涉 60,202 首錄音），以及美國 NO FAKES Act、歐盟 AI 法透明義務（據報導）。</p></div><div class="ev"><span class="tag">Suno 第二案</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>平台政策</span><span><i class="g"></i>AI 歌衝擊與訴訟</span><span><i></i>其他</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="geo"><div class="date">2024-06</div><div class="what">三大唱片公司控告 Suno（案件仍在進行）</div></li>
+        <li><div class="date">2025-01</div><div class="what">Deezer 啟用 AI 音樂偵測，當時純 AI 約占新上傳 10%</div></li>
+        <li class="key"><div class="date">2025-10</div><div class="what">YouTube 推出臉部肖像偵測工具</div></li>
+        <li><div class="date">2025-11</div><div class="what">華納與 Suno 和解並簽授權協議</div></li>
+        <li class="key"><div class="date">2026-06-29</div><div class="what">TIDAL 宣布純 AI 歌不得營利，<b>7 月 15 日生效</b></div></li>
+        <li class="geo"><div class="date">2026-07-21</div><div class="what">Deezer：純 AI 歌首度超過每日新上傳 50%</div></li>
+        <li class="geo"><div class="date">2026-09-18</div><div class="what">環球、Sony 第二度控告 Suno</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-10</div><div class="what">YouTube Music 實施三級 AI 申報；訂閱戶超過 1.5 億</div></li>
+        <li class="key"><div class="date">2026-10-20</div><div class="what">Spotify：今年已移出 5,000 萬首以上 AI 濫製歌</div></li>
+        <li class="key"><div class="date">2026-11-24</div><div class="what">TIDAL 宣布全面拒收並下架純 AI 歌（約 2,700 萬首）</div></li>
+        <li class="geo"><div class="date">2026-11-29</div><div class="what">韓國 SBS《人氣歌謠》由 AI 歌曲拿下第一</div></li>
+        <li class="key"><div class="date">2026-12-04</div><div class="what"><b>YouTube 排除純 AI 歌訂閱分潤</b>，推出歌聲偵測工具</div></li>
+        <li><div class="date">2026-12-09</div><div class="what">TIDAL 下架禁令生效</div></li>
+        <li><div class="date">未定</div><div class="what">YouTube 全面上線日期、NO FAKES Act 參院表決日期皆未公布</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對發生地與相關國家的影響</div>
+      <h2>平台、唱片公司、AI 音樂工具，三方的帳本都變了</h2>
+      <p>政策從美國的 YouTube 發出，直接相關的是三大唱片公司、Suno 這類 AI 音樂公司，以及歐洲先行的 Deezer、TIDAL。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">YouTube 年付音樂產業</div><div class="v">&gt;80 億</div><div class="d">美元，截至 2025 年 6 月的一年（FT）</div></div>
+      <div class="tile"><div class="l">Deezer 純 AI 新上傳占比</div><div class="v">&gt;50%</div><div class="d">2026-06；2025-01 約 10%、2026-04 為 44%</div></div>
+      <div class="tile"><div class="l">TIDAL 純 AI 歌</div><div class="v">2,700 萬首</div><div class="d">占曲庫 6.3%，其中 94% 來自 Suno</div></div>
+      <div class="tile"><div class="l">創作者收入風險</div><div class="v">25%</div><div class="d">CISAC 估 2028 年約 40 億歐元收入受威脅</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>YouTube／Google 與唱片公司</h3><ul class="plain">
+        <li>YouTube 選擇「去分潤、不下架」：保留內容與廣告收入，同時回應唱片公司。</li>
+        <li>訂閱池扣掉純 AI 歌後，人類權利人的占比上升；但 YouTube 沒公布被排除的金額，Diab 說對藝人的財務影響目前「不大」。</li>
+        <li>矛盾之處：Google 自己也在開發 AI 音樂模型 Lyria（TNW 指出）。</li>
+      </ul></div>
+      <div class="card"><h3>AI 音樂公司與內容農場</h3><ul class="plain">
+        <li>純 AI 成品在 YouTube 的訂閱收益歸零，只剩廣告收入，且要符合不得大量濫製的規定。</li>
+        <li>Suno 一邊被環球、Sony 控告（以每首最高 15 萬美元法定賠償計，上限超過 90 億美元），一邊與華納、BMG、Believe 簽授權。</li>
+        <li>韓國：AI 歌拿下 Melon 冠軍與音樂節目第一，引發爭議。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>市場幾乎沒反應：這是產業規則的改變，不是財報級事件</h2>
+      <p>圖表為公告前（12/3 收盤，東證以 12/4）到 12/14 的累計漲跌，由收盤價計算；查無新聞把這些變動歸因於 YouTube 公告。紅漲綠跌依台灣慣例。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/3 → 12/14 音樂與平台相關股累計漲跌幅</p>
+        <p class="chart-sub">收盤漲跌（%）；由各股收盤價計算</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>唱片公司：</b>環球公告當天 +1.33%、華納 +1.81%，方向符合「訂閱池少被稀釋」，但幅度小、無新聞歸因。</li>
+          <li><b>Alphabet：</b>12/4 −2.17%、到 12/14 累計 −8.6%，同期美股 AI 股普遍走弱，主因不是這項政策（推論）。</li>
+          <li><b>串流平台：</b>Spotify 公告日 +0.10%，市場在等它是否跟進。騰訊音樂上漲發生在公告前後的反彈，12/3 曾單日 −5.41%。</li>
+          <li><b>台股：</b>查無與此事件相關的台股波動報導。KKBOX 母公司科科科技未上市。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>收盤（12/14）</th><th>漲跌幅（12/14）</th><th>期間走勢</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">GOOGL</td><td><b>Alphabet A</b></td><td>美股</td><td class="num">266.59</td><td class="num down">−0.84%</td><td class="period">12/3 以來 −8.6%</td><td>公告日 −2.17%；同期 AI 股賣壓（推論）</td></tr>
+          <tr><td class="num">SPOT</td><td><b>Spotify</b></td><td>美股</td><td class="num">619.63</td><td class="num down">−2.26%</td><td class="period">12/3 以來 −1.6%</td><td>未查到相關報導；市場觀察是否跟進</td></tr>
+          <tr><td class="num">UMG</td><td><b>環球音樂</b></td><td>阿姆斯特丹</td><td class="num">17.91 歐元</td><td class="num up">+0.82%</td><td class="period">12/3 以來 +3.6%</td><td>公告日 +1.33%；官方部落格背書</td></tr>
+          <tr><td class="num">WMG</td><td><b>華納音樂</b></td><td>美股</td><td class="num">33.30</td><td class="num down">−1.22%</td><td class="period">12/3 以來 +2.1%</td><td>公告日 +1.81%</td></tr>
+          <tr><td class="num">SONY</td><td><b>Sony ADR</b></td><td>美股</td><td class="num">25.64</td><td class="num up">+0.98%</td><td class="period">12/3 以來 −3.0%</td><td>未查到相關報導</td></tr>
+          <tr><td class="num">6758</td><td><b>Sony（東證）</b></td><td>日股</td><td class="num">4,151 日圓（12/15）</td><td class="num down">−0.65%</td><td class="period">12/4 以來 −2.3%</td><td>未查到相關報導</td></tr>
+          <tr><td class="num">TME</td><td><b>騰訊音樂 ADR</b></td><td>美股</td><td class="num">10.50</td><td class="num down">−0.85%</td><td class="period">12/3 以來 +7.3%</td><td>12/3 公告前單日 −5.41% 後反彈</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">收盤價為 12/14（東證為 12/15），期間漲跌以 12/3 收盤（東證 12/4）為基準由收盤價計算；來源：StockAnalysis 歷史股價。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>「AI 歌不分錢」正變成串流業的新共識</h2>
+      <p>影響透過平台之間的骨牌效應、訂閱收入重新分配，以及聲音肖像權立法擴散出去。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>串流平台骨牌效應</h3><ul class="plain small">
+        <li>TIDAL 停付再下架；Spotify 降推薦；Deezer 對詐騙串流去營利化；Bandcamp 禁止。</li>
+        <li>Hypebot 認為 Spotify 與 Apple Music 面臨跟進壓力。</li>
+      </ul></article>
+      <article class="card"><h3>訂閱收入重新分配</h3><ul class="plain small">
+        <li>按播放比例分配的池子排除純 AI 歌後，人類權利人的占比上升。</li>
+        <li>實際金額沒有揭露，效果要等平台公布數字才能評估。</li>
+      </ul></article>
+      <article class="card"><h3>聲音肖像權平台化</h3><ul class="plain small">
+        <li>YouTube 把臉部偵測延伸到歌聲；藝人目前只能下架，還不能像 Content ID 那樣把仿冒內容拿來營利。</li>
+        <li>美國 NO FAKES Act 2026 年 6 月通過參院司法委員會（據報導）。</li>
+      </ul></article>
+      <article class="card"><h3>唱片業的授權與訴訟兩條路</h3><ul class="plain small">
+        <li>華納、BMG、Believe 與 Suno 簽授權；環球、Sony 繼續告。</li>
+        <li>平台規則讓「未授權的純 AI 歌」更難變現，增加 AI 公司談授權的誘因（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>漏洞與套利</h3><ul class="plain small">
+        <li>申報可能被操弄：把作品報成「部分 AI」；廣告收入仍是誘因。</li>
+        <li>判定標準沒有公開，「真人寫詞、AI 唱」算哪一級並不清楚（動區）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>以下依 YouTube 說法與 Hypebot、TNW 等產業分析整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>大平台陸續跟進「去分潤」</h3><ul class="plain small">
+        <li>Spotify、Apple Music 在 2027 年推出類似規則，純 AI 歌留在平台但不分訂閱。</li>
+        <li>爭議轉向「部分 AI」的判定與申報稽核。</li>
+      </ul><p class="trig">觸發條件：唱片公司持續施壓、YouTube 公布成效數字。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 惡化</div><h3>申報被大規模操弄</h3><ul class="plain small">
+        <li>內容農場把純 AI 歌報成「部分 AI」，分潤稀釋問題沒有解決。</li>
+        <li>誤判讓真人創作者被扣分潤，引發創作者反彈。</li>
+      </ul><p class="trig">觸發條件：偵測技術跟不上生成速度，平台不公開稽核標準。</p></article>
+      <article class="card"><div class="prob">劇本 C · 緩和</div><h3>授權型 AI 音樂找到收入模式</h3><ul class="plain small">
+        <li>Diab 暗示未來可能讓藝人把 AI 仿聲內容拿來營利。</li>
+        <li>與唱片公司簽約的 AI 工具產出的歌，可能另訂分潤規則。</li>
+      </ul><p class="trig">觸發條件：Suno 等公司與三大唱片公司全面和解，純 AI 歌出現熱門作品。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>YouTube 全面上線日期與被排除金額</b>：決定這項政策是象徵還是實質。</li>
+      <li><b>Spotify、Apple Music 的動作</b>：兩大平台跟進，規則才算變成產業標準。</li>
+      <li><b>NO FAKES Act 參院院會表決</b>：聲音肖像權是否變成聯邦法律。</li>
+      <li><b>環球、Sony 對 Suno 第二案</b>：判決或和解會改變 AI 音樂的授權成本。</li>
+      <li><b>歌聲偵測工具是否開放給獨立音樂人</b>：目前以參與計畫的藝人為主。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>誰受傷、誰受惠</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。標註「推論」的是本報告的分析。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>唱片公司</h3><span class="tag good">受惠</span></div><p>訂閱池較少被稀釋，談判籌碼增加。</p><div class="data">環球 12/3→12/14 +3.6%；華納 +2.1%</div></article>
+      <article class="card"><div class="top"><h3>AI 音樂生成工具</h3><span class="tag bad">利空</span></div><p>純 AI 成品失去主要平台的訂閱收益，用戶「上傳賺錢」的誘因下降。</p><div class="data">TIDAL 純 AI 歌 94% 來自 Suno</div></article>
+      <article class="card"><div class="top"><h3>AI 音樂內容農場</h3><span class="tag bad">利空</span></div><p>只剩廣告收入，還要通過不得濫製的審查。</p><div class="data">Deezer：純 AI 歌串流最多 85% 為詐騙</div></article>
+      <article class="card"><div class="top"><h3>數位發行商</h3><span class="tag">好壞參半</span></div><p>要負責三級申報與稽核，成本上升，但也成為守門人。</p><div class="data">TIDAL 拒收標示為純 AI 的交貨</div></article>
+      <article class="card"><div class="top"><h3>獨立與人類音樂人</h3><span class="tag good">偏受惠</span></div><p>分潤占比上升，但用 AI 輔助的人可能被誤判。</p><div class="data">Ditto 調查：47% 獨立音樂人在流程中用 AI</div></article>
+      <article class="card"><div class="top"><h3>串流平台</h3><span class="tag">好壞參半</span></div><p>能清理曲庫、減少詐騙支出，但偵測與審核成本增加。</p><div class="data">Spotify 今年移出 5,000 萬首、刪除 7,500 萬首</div></article>
+      <article class="card"><div class="top"><h3>AI 偵測與鑑識技術</h3><span class="tag good">受惠</span></div><p>每個平台都需要判定 AI 含量，偵測技術變成基礎設施。</p><div class="data">Deezer 稱偵測準確率 99.8%，2026 年起對外授權</div></article>
+      <article class="card"><div class="top"><h3>Google 自家 AI 音樂模型</h3><span class="tag">好壞參半</span></div><p>一邊開發 Lyria，一邊限制純 AI 歌分潤，商業定位需要調整（推論）。</p><div class="data">TNW 點出的矛盾</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>台灣的 AI 翻唱頻道少一塊收入，被仿聲的歌手多一個工具</h2>
+      <p>台灣最直接的影響在 YouTube 創作者與歌手；法規面，智慧局的立場與 YouTube 方向一致。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li>動區、4Gamers 等台灣媒體 12 月 5～6 日報導；T客邦 11 月 26 日已報導 TIDAL 下架 2,700 萬首。中央社、經濟日報等主流財經媒體的報導截至查證時未查到。</li>
+        <li>智慧局 AI 著作權指引 1.0 版認為 AI 不能當著作人，純粹由演算法完成、沒有人類創意的成果不受保護（據報導與智慧局簡報）。</li>
+        <li>KKBOX 2026 年度回顧首度導入 AI 推薦功能，但針對 AI 生成音樂的分潤或下架政策未查到。</li>
+        <li>查無與此事件相關的台股波動。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li>KKBOX 與台灣串流平台是否跟進「純 AI 不分潤」。</li>
+        <li>MÜST、TIPA 等集管團體對 AI 歌的登記與分配規則。</li>
+        <li>歌聲偵測工具何時開放給台灣歌手；目前參與名單未公布。</li>
+        <li>智慧局指引是否針對音樂再更新。</li>
+      </ul></div>
+    </div>
+    <div class="note warn" style="margin-top:16px">截至查證時，文化部、MÜST、TIPA 與 KKBOX 尚未針對 YouTube 新規公布回應。</div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>AI 歌、AI 翻唱頻道</b></td><td><span class="tag bad">收入減少</span></td><td>訂閱分潤歸零，只剩廣告收入。</td></tr>
+          <tr><td><b>台灣唱片公司與歌手</b></td><td><span class="tag good">相對有利</span></td><td>訂閱池占比可能上升；被 AI 仿聲時可申請下架。</td></tr>
+          <tr><td><b>用 AI 輔助的創作者</b></td><td><span class="tag">好壞參半</span></td><td>屬「部分 AI」仍可分潤，但界線不明，可能被誤判。</td></tr>
+          <tr><td><b>串流平台（KKBOX 等）</b></td><td><span class="tag">好壞參半</span></td><td>面臨是否跟進的抉擇與偵測成本。</td></tr>
+          <tr><td><b>一般聽眾</b></td><td><span class="tag">影響有限</span></td><td>AI 歌不會消失，但標籤增加、推薦減少。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>同一件事，各家媒體怎麼報</h2>
+      <p>官方強調「保護藝人」，財經媒體看唱片業遊說與金額，創作者媒體看「去營利而非禁止」，台灣媒體拿韓國與 TIDAL 對照。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>YouTube 官方部落格</td><td>官方定調</td><td>AI 改變音樂時如何保護並獎勵藝人</td><td>人類藝人、環球與 Daddy Yankee 背書；沒提廣告收入</td></tr>
+          <tr><td>FT（TNW 轉述）</td><td>產業金流</td><td>唱片業遊說、低成本 AI 歌</td><td>每年 80 億美元分潤</td></tr>
+          <tr><td>Axios（TNW、Hypebot 轉述）</td><td>平台哲學</td><td>不下架</td><td>藝人還不能把仿冒內容拿來營利</td></tr>
+          <tr><td>Variety（轉述）</td><td>唱片公司</td><td>三大唱片支持歌聲偵測</td><td>匿名消息來源</td></tr>
+          <tr><td>The Next Web</td><td>產業全景</td><td>YouTube 停付純 AI 歌訂閱版稅</td><td>TIDAL、Spotify、Suno 訴訟；Google 自家 Lyria 的矛盾</td></tr>
+          <tr><td>Tubefilter</td><td>創作者</td><td>去營利化而非禁止</td><td>創作者收入影響</td></tr>
+          <tr><td>Hypebot</td><td>音樂人實務</td><td>砍分潤、加仿聲偵測</td><td>申報被操弄的風險</td></tr>
+          <tr><td>動區 BlockTempo</td><td>台灣視角</td><td>訂閱費不再分給純 AI 歌</td><td>韓國 AI 歌奪冠、TIDAL 對照、界線不明</td></tr>
+          <tr><td>T客邦</td><td>台灣視角</td><td>TIDAL 下架 2,700 萬首</td><td>各平台政策比較</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>純 AI 歌被排除在 Music／Premium 訂閱分潤外，但仍可賺廣告。</li>
+        <li>「部分 AI」仍可分潤；同時推出歌聲肖像偵測。</li>
+        <li>YouTube 沒公布被排除的金額與 AI 歌數量。</li>
+      </ul></div>
+      <div class="card"><h4>報導差異與閱讀提醒</h4><ul class="plain small">
+        <li><b>「禁止」還是「去營利」：</b>部分標題寫「封殺」，實際上沒有下架。</li>
+        <li><b>三大唱片公司的支持：</b>來自匿名消息，官方只列環球，三家拒絕評論或未回應。</li>
+        <li><b>生效日：</b>官方說「正在推出」，有報導寫 12/4 生效，全面上線日其實未公布。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>TIDAL 下架數量</td><td>約 2,700 萬首（MusicRadar、T客邦）</td><td>2,900 萬首（TNW 標題）</td><td>統計時間點不同，標記數持續增加</td></tr>
+          <tr><td>TIDAL 停付版稅時間</td><td>6/29 宣布、7/15 生效（TechCrunch）</td><td>「今夏起」或與 11/24 下架混為一談</td><td>兩次公告（6 月停付、11 月下架）被混淆</td></tr>
+          <tr><td>Deezer「9 萬首」</td><td>每天（新聞稿內文）</td><td>月平均（同一新聞稿另處）</td><td>新聞稿本身用語不一致</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方文件與公開報導，資料截至 2026 年 12 月 16 日。不同媒體的數字可能因時間點不同略有出入（見第 9 節）。</p>
+    </div>
+    <div class="src-group">官方資料</div>
+    <ol class="sources">
+      <li><a href="https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/" target="_blank" rel="noopener">YouTube Official Blog — AI 改變音樂時如何保護並獎勵藝人（12/4）</a></li>
+      <li><a href="https://newsroom-deezer.com/2026/07/ai-music-exceeds-50-percent-daily-uploads-deezer/" target="_blank" rel="noopener">Deezer Newsroom — AI 音樂首度超過新上傳 50%（7/21）</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="3">
+      <li><a href="https://thenextweb.com/news/youtube-ai-music-subscription-royalties-voice-detection" target="_blank" rel="noopener">The Next Web — YouTube 停付純 AI 歌訂閱版稅（12/6）</a></li>
+      <li><a href="https://www.tubefilter.com/2026/12/07/youtube-demonetizing-ai-music/" target="_blank" rel="noopener">Tubefilter — YouTube 讓純 AI 歌去營利但不禁止（12/7）</a></li>
+      <li><a href="https://www.hypebot.com/youtube-cuts-ai-music-royalties-adds-voice-clone-detector.md" target="_blank" rel="noopener">Hypebot — YouTube 砍 AI 音樂分潤並推仿聲偵測（12/7）</a></li>
+      <li><a href="https://musicradar.com/music-industry/streaming-sharing/tidal-is-banning-all-entirely-ai-generated-tracks-thats-27-million-and-counting" target="_blank" rel="noopener">MusicRadar — TIDAL 禁止所有純 AI 歌，約 2,700 萬首（11/25）</a></li>
+      <li><a href="https://techcrunch.com/2026/06/29/tidal-cracks-down-on-ai-music-by-cutting-off-monetization/" target="_blank" rel="noopener">TechCrunch — TIDAL 切斷 AI 音樂營利（6/29）</a></li>
+      <li><a href="https://thenextweb.com/news/universal-sony-second-lawsuit-suno-60202-recordings" target="_blank" rel="noopener">The Next Web — 環球與 Sony 再告 Suno（9/18）</a></li>
+      <li><a href="https://thenextweb.com/news/spotify-50-million-ai-slop-tracks-recommendations" target="_blank" rel="noopener">The Next Web — Spotify 移出 5,000 萬首 AI 濫製歌（10/20）</a></li>
+    </ol>
+    <div class="src-group">台灣／中文媒體</div>
+    <ol class="sources" start="10">
+      <li><a href="https://www.blocktempo.com/youtube-cuts-fully-ai-songs-from-subscription-payouts-ads-remain/" target="_blank" rel="noopener">動區動趨 — YouTube 訂閱費不再分給純 AI 歌，只剩廣告收入（12/6）</a></li>
+      <li><a href="https://www.techbang.com/posts/135128-tidal-removes-27-million-ai-songs-crackdown" target="_blank" rel="noopener">T客邦 — Tidal 宣布下架 2,700 萬首 AI 音樂（11/26）</a></li>
+      <li><a href="https://www.4gamers.com.tw/news/detail/83749/youtube-excludes-fully-ai-generated-music-from-subscription-payouts-adds-ai-voice-likeness-detection" target="_blank" rel="noopener">4Gamers — YouTube 排除純 AI 音樂訂閱分潤，開抓 AI 仿冒人聲（僅讀標題）</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="13">
+      <li><a href="https://stockanalysis.com/stocks/googl/history/" target="_blank" rel="noopener">StockAnalysis — GOOGL 歷史股價</a></li>
+      <li><a href="https://stockanalysis.com/stocks/spot/history/" target="_blank" rel="noopener">StockAnalysis — SPOT 歷史股價</a></li>
+      <li><a href="https://stockanalysis.com/quote/ams/UMG/history/" target="_blank" rel="noopener">StockAnalysis — UMG（阿姆斯特丹）歷史股價</a></li>
+      <li><a href="https://stockanalysis.com/stocks/wmg/history/" target="_blank" rel="noopener">StockAnalysis — WMG 歷史股價</a></li>
+      <li><a href="https://stockanalysis.com/stocks/sony/history/" target="_blank" rel="noopener">StockAnalysis — SONY ADR 歷史股價</a></li>
+      <li><a href="https://stockanalysis.com/quote/tyo/6758/history/" target="_blank" rel="noopener">StockAnalysis — Sony（東證）歷史股價</a></li>
+      <li><a href="https://stockanalysis.com/stocks/tme/history/" target="_blank" rel="noopener">StockAnalysis — TME 歷史股價</a></li>
+    </ol>
+    <div class="src-group">其他參考（僅讀摘要，相關內容已標「據報導」）</div>
+    <ol class="sources" start="20">
+      <li><a href="https://www.androidheadlines.com/2026/12/youtube-cuts-ai-music-royalties-voice-detector.html" target="_blank" rel="noopener">Android Headlines — 轉述 Variety、Billboard 報導（12 月）</a></li>
+      <li><a href="https://www.blackburn.senate.gov/2026/6/blackburn-coons-bipartisan-bill-to-protect-individuals-and-creators-from-deepfakes-passes-senate-judiciary-committee" target="_blank" rel="noopener">美國參議員 Blackburn 辦公室 — NO FAKES Act 通過參院司法委員會（6 月）</a></li>
+      <li><a href="https://www.tipo.gov.tw/wSite/public/Attachment/007/f1773816046414.pdf" target="_blank" rel="noopener">經濟部智慧財產局 — AI 與著作權簡報</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 16 日。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'騰訊音樂', s:'TME', v:7.3},
+    {l:'環球音樂', s:'UMG（阿姆斯特丹）', v:3.6},
+    {l:'華納音樂', s:'WMG', v:2.1},
+    {l:'Spotify', s:'SPOT', v:-1.6},
+    {l:'Sony（東證）', s:'6758', v:-2.3},
+    {l:'Sony ADR', s:'SONY', v:-3.0},
+    {l:'Alphabet', s:'GOOGL', v:-8.6}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
