@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣 11 月出口解讀</title>
+<meta name="description" content="財政部 2026 年 12 月 9 日公布 11 月出口 927.3 億美元、年增 44.8%，連 37 紅創史上最長紀錄，前 11 月出口 8,510 億美元、出超首破 2,000 億美元；貨品與市場拆解、為何低於財政部預估、美國晶片管制影響、與南韓比較，以及全年破 9,000 億美元後的三種劇本。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#1f7a5a;
+  --accent-ink:#17614a;
+  --accent-wash:rgba(31,122,90,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#0e1311;
+  --hero-ink:#f3f4f0;
+  --hero-ink-2:#9fa8a2;
+  --hero-accent:#6fd0a6;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#43b58a; --accent-ink:#6fd0a6; --accent-wash:rgba(67,181,138,.14);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#101513;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#43b58a; --accent-ink:#6fd0a6; --accent-wash:rgba(67,181,138,.14);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#101513;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* single-series bars */
+.hbars{display:grid; gap:10px}
+.hbar{display:grid; grid-template-columns:9.5em minmax(60px,1fr) 4em; gap:12px; align-items:center; font-size:14px}
+.hbar .lab{color:var(--ink-2); line-height:1.3}
+.hbar .lab small{display:block; color:var(--muted); font-size:12px}
+.hbar .track{height:14px}
+.hbar .fill{height:100%; background:var(--accent); border-radius:0 4px 4px 0; min-width:3px}
+.hbar.muted-bar .fill{background:var(--neutral-bar)}
+.hbar.est .fill{opacity:.45}
+.hbar .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+  .hbar{grid-template-columns:7.5em minmax(50px,1fr) 3.5em; gap:8px; font-size:13px}
+  .stmt-row .v{font-size:15px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#goods">貨品與市場</a></li>
+      <li><a class="link" href="#local">當事方影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">台灣總經 · 11 月海關進出口 · 資料截至 2026 年 12 月 15 日（台灣時間）</p>
+      <h1>台灣 11 月出口 927.3 億美元、連 37 紅創紀錄：AI 撐起全年破 9,000 億，但比財政部自己的預估少</h1>
+      <p class="lede">財政部 12 月 9 日公布，11 月出口 927.3 億美元，年增 44.8%，是歷年單月第二高（僅次於 10 月 967.6 億），也是連續第 37 個月正成長，創史上最長紀錄。前 11 月出口 8,510.2 億美元、年增 47.4%，出超首度突破 2,000 億美元。不過 11 月實際值低於財政部一個月前預估的 942 億到 967 億美元；財政部說差距「難以歸因於單一因素」，美國 11/19 起的 AI 晶片新管制「影響相當小」。</p>
+    </div>
+    <div class="stmt" aria-label="11 月出口">
+      <div class="k">11 月出口金額</div>
+      <div class="range">927.3<small>億美元</small></div>
+      <div class="was">年增 44.8% · 連續 37 個月正成長</div>
+      <div class="stmt-row">
+        <div><div class="v">768.4 億</div><div class="l">進口，單月新高</div></div>
+        <div><div class="v">8,510 億</div><div class="l">前 11 月出口</div></div>
+        <div><div class="v">330 億</div><div class="l">對美出口，單月新高</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>八個重點看懂 11 月出口</h2>
+      <p>一句話：AI 伺服器與晶片讓台灣前 11 月出口比去年同期多出約 2,700 億美元（推算），但成長越來越集中在少數產品與美國市場。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>單月次高。</b>出口 927.3 億美元，年增 44.8%，月減 4.2%；第二次單月站上 900 億美元。</div></li>
+      <li><div><b>連 37 紅。</b>連續 37 個月正成長，財政部稱是史上最長紀錄。</div></li>
+      <li><div><b>進口創新高。</b>進口 768.4 億美元、年增 59.9%，出超 159.0 億美元，比去年同月少 0.5%。</div></li>
+      <li><div><b>前 11 月破 8,000 億。</b>出口 8,510.2 億美元（+47.4%）、出超 2,044.7 億美元，都是首次突破。</div></li>
+      <li><div><b>電子占八成。</b>電子及資通產品 752.9 億美元，占 81.2%；積體電路年增 56.6%。</div></li>
+      <li><div><b>美國最大。</b>對美出口 330.1 億美元、占 35.6%，單月新高；前 11 月對美出超 2,188 億美元。</div></li>
+      <li><div><b>低於預估。</b>財政部上月預估 942～967 億美元，實際少 15～40 億美元。</div></li>
+      <li><div><b>全年破 9,000 億。</b>財政部預估 12 月出口 876～912 億美元，全年出口破 9,000 億、進口破 7,000 億「幾乎已是定局」。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>量與價一起漲：AI 需求加上電子零件漲價</h2>
+      <p>第 1～3 點為財政部說法，第 4 點含本報告推論。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>AI 與高效能運算</h3><p>統計處處長蔡美娜：AI 與高效能運算「帶動相關零組件規格升級及使用量」；伺服器所屬的「電腦及其附屬單元」年增 77.4 億美元。</p></div><div class="ev"><span class="tag">+33.8%</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>漲價效應</h3><p>電子供應鏈「偏向緊俏」，支持出口報價維持高檔；記憶體等元件價格攀升（財政部新聞稿）。</p></div><div class="ev"><span class="tag">價格支撐</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>年底備貨與電網升級</h3><p>歐美年底備貨釋出；全球 AI 投資帶動電力設備與半導體設備需求，電機、機械出口都創單月新高。</p></div><div class="ev"><span class="tag">旺季</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>為什麼比預估少</h3><p>財政部說實際值偏離往年季節走勢、難以歸因單一因素；美國 11/19 生效的晶片新管制「不能說完全沒影響」。12 月數字可以檢驗管制是否開始發酵（推論）。</p></div><div class="ev"><span class="tag bad">少 15～40 億</span></div></div>
+    </div>
+    <div class="note">把台灣出口想成一間店：AI 伺服器是招牌菜，點的人多（量）、而且食材漲價（價），營業額自然創高；但招牌菜占營收八成，一旦大客戶少點，整間店都會感受到（推論）。</div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>統計公布</span><span><i class="g"></i>政策與外部事件</span><span><i></i>預定時程</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-11-09</div><div class="what">10 月出口 967.6 億美元，史上新高。</div></li>
+        <li class="geo"><div class="date">2026-11-19</div><div class="what">美國 AI 晶片出口新規生效。</div></li>
+        <li><div class="date">2026-11-27</div><div class="what">主計總處上修全年 GDP 至 13.28%。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-12-09</div><div class="what"><b>財政部公布 11 月出口 927.3 億美元</b>。</div></li>
+        <li class="geo"><div class="date">2026-12-09</div><div class="what">新台幣收 33.016 元，貶 3.7 分（搜尋摘要）。</div></li>
+        <li><div class="date">2027-01 上旬</div><div class="what">財政部公布 12 月與全年出口。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 goods -->
+<section id="goods">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 貨品與市場拆解</div>
+      <h2>11 大貨類 10 類成長，7 大市場全數正成長</h2>
+      <p>數字取自財政部新聞稿表 2、表 4；單位為億美元。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="tbl-wrap">
+        <table class="stocks">
+          <thead><tr><th>貨品</th><th>11 月</th><th>年增率</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td><b>資通與視聽產品</b></td><td class="num">418.0</td><td class="num up">+47.4%</td></tr>
+            <tr class="hl"><td><b>電子零組件</b></td><td class="num">334.9</td><td class="num up">+54.8%</td></tr>
+            <tr><td>　其中積體電路</td><td class="num">320.4</td><td class="num up">+56.6%</td></tr>
+            <tr><td>機械</td><td class="num">31.5</td><td class="num up">+31.9%</td></tr>
+            <tr><td>基本金屬</td><td class="num">30.1</td><td class="num up">+35.9%</td></tr>
+            <tr><td>化學品</td><td class="num">19.1</td><td class="num up">+27.3%</td></tr>
+            <tr><td>電機產品</td><td class="num">18.9</td><td class="num up">+40.3%</td></tr>
+            <tr><td>塑橡膠</td><td class="num">16.6</td><td class="num up">+13.5%</td></tr>
+            <tr><td>紡織品</td><td class="num">4.6</td><td class="num down">−1.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tbl-wrap">
+        <table class="stocks">
+          <thead><tr><th>市場</th><th>11 月</th><th>年增率</th></tr></thead>
+          <tbody>
+            <tr class="hl"><td><b>美國</b></td><td class="num">330.1</td><td class="num up">+35.2%</td></tr>
+            <tr><td>中國大陸與香港</td><td class="num">199.1</td><td class="num up">+22.8%</td></tr>
+            <tr><td>東協</td><td class="num">169.0</td><td class="num up">+69.8%</td></tr>
+            <tr><td>歐洲</td><td class="num">62.1</td><td class="num up">+51.3%</td></tr>
+            <tr><td>南韓</td><td class="num">46.3</td><td class="num up">+71.7%</td></tr>
+            <tr><td>墨西哥</td><td class="num">45.8</td><td class="num up">+312.9%</td></tr>
+            <tr><td>日本</td><td class="num">36.9</td><td class="num up">+34.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="note">結構變化：資通產品占對美出口比重從 2021 年的 34% 升到今年前 11 月的 81%，消費品比重從 21% 降到 6%（中央社、經濟日報）。</div>
+  </div>
+</section>
+
+<!-- 04 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 對當事方的影響</div>
+      <h2>出口商、政府與傳產：同一份數字，三種處境</h2>
+      <p>當事方是台灣出口廠商、財政部與主計總處，以及非電子的傳統產業。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">前 11 月出超</div><div class="v">2,044.7 億</div><div class="d">美元，+50.9%</div></div>
+      <div class="tile"><div class="l">對美出超</div><div class="v">2,188 億</div><div class="d">美元，前 11 月</div></div>
+      <div class="tile"><div class="l">月平均出口</div><div class="v">773.7 億</div><div class="d">美元，歷年最高</div></div>
+      <div class="tile"><div class="l">傳產貨類</div><div class="v">+24.1%</div><div class="d">連 3 月約 25%</div></div>
+      <div class="tile"><div class="l">半導體設備進口</div><div class="v">52.1 億</div><div class="d">美元，+39.5%</div></div>
+      <div class="tile"><div class="l">GDP 預估</div><div class="v">13.28%</div><div class="d">1978 年以來最高</div></div>
+      <div class="tile"><div class="l">12 月出口預估</div><div class="v">876～912 億</div><div class="d">年增 40%～46%</div></div>
+      <div class="tile"><div class="l">2027 出口預估</div><div class="v">逾 1.11 兆</div><div class="d">美元，主計總處</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>出口廠商</h3><ul class="plain">
+        <li>財政部掌握國內主要伺服器廠「出貨正常」，初步研判美國晶片管制影響有限（Yahoo 股市）。</li>
+        <li>電子零組件 334.9 億美元創單月新高，晶圓與記憶體同受惠。</li>
+      </ul></div>
+      <div class="card"><h3>財政部與主計總處</h3><ul class="plain">
+        <li>財政部預估全年出口破 9,000 億美元，2025 年只有 6,399 億，一年越過 7、8、9 千億三道關卡。</li>
+        <li>主計總處預估第 4 季出口年增 47.9%，將是連 5 季年增逾四成。</li>
+      </ul></div>
+      <div class="card"><h3>傳統產業</h3><ul class="plain">
+        <li>非電子產品 174.4 億美元、年增 24.1%；銅製品 +76.5%，紡織品是唯一衰退。</li>
+        <li>電力設備需求帶動電機產品創單月新高。</li>
+      </ul></div>
+      <div class="card"><h3>貿易夥伴</h3><ul class="plain">
+        <li>財政部預估全年對南韓逆差逾 700 億美元，歐洲可望結束連 14 年入超。</li>
+        <li>對美出超擴大，可能成為台美貿易談判焦點（推論）。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 股價與市場反應</div>
+      <h2>數據在收盤後公布，隔天台股被博通與輝達消息主導</h2>
+      <p>圖為公布後首個交易日 12/10 漲跌（Stock Analysis）；同日還有博通財報與美國升息，出口數據只是因素之一。紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/10 出口受惠族群單日漲跌</p>
+        <p class="chart-sub">台股收盤，新台幣計</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>怎麼讀這張圖</h3>
+        <ul class="plain small">
+          <li><b>公布時間：</b>財政部 12/9 下午公布，台股已收盤。</li>
+          <li><b>大盤：</b>12/10 加權指數收 38,880.12 點、漲 0.64%（經濟日報）。</li>
+          <li><b>台積電：</b>12/10 除息，收 2,110 元；Stock Analysis 原始跌幅 0.47%、還原後約 −0.14%。</li>
+          <li><b>記憶體：</b>南亞科漲 3.34%，呼應記憶體漲價推升出口。</li>
+          <li><b>聯發科：</b>漲 5.27%，經濟日報歸因於博通財報帶動 ASIC 族群。</li>
+          <li><b>新台幣：</b>12/9 收 33.016 元（搜尋摘要），出口強勁並未帶動升值（推論：資金面主導）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 對世界的影響</div>
+      <h2>台韓出口同步爆發，亞洲成為 AI 硬體的工廠</h2>
+      <p>第 1 張卡為報導事實，第 2、3 張含推論。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>南韓比較</h3><ul class="plain small">
+        <li>南韓 11 月出口 1,216.4 億美元、年增 100.2%，半導體占比 51.8% 首度過半（中央社）。</li>
+        <li>南韓前 11 月出口年增 64.4%，高於台灣的 47.4%（財政部）。</li>
+      </ul></article>
+      <article class="card"><h3>全球供應鏈</h3><ul class="plain small">
+        <li>台灣對東協出口年增 69.8%、對墨西哥增 3.1 倍，反映中低階組裝移往東南亞與北美。</li>
+        <li>高階產品回台、中低階外移的「去陸化」持續（中時，推論）。</li>
+      </ul></article>
+      <article class="card"><h3>貿易失衡</h3><ul class="plain small">
+        <li>美國對台逆差持續擴大，可能引發關稅或採購承諾的談判壓力（推論）。</li>
+        <li>其他國家 1–10 月出口：日本 +9.0%、美國 +14.1%、德國 1–9 月 +8.5%（財政部）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 之後可能的影響</div>
+      <h2>三種劇本：連 40 紅的關鍵在晶片管制與 AI 支出</h2>
+      <p>以下劇本皆為本報告推論，不是預測，也不構成投資建議。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>高檔延續</h3><ul class="plain small">
+        <li>12 月落在財政部預估 876～912 億美元，全年破 9,000 億。</li>
+        <li>2027 年春節同在 2 月，連紅紀錄可望延續到 40 個月（中央社）。</li>
+      </ul><p class="trig">觸發條件：雲端業者資本支出不變。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 管制發酵</div><h3>東協轉口放緩</h3><ul class="plain small">
+        <li>美國 AI 晶片許可制讓對東南亞伺服器出貨變慢。</li>
+        <li>加上輝達重查台灣出貨，12 月可能低於預估下緣。</li>
+      </ul><p class="trig">觸發條件：12 月對東協出口明顯轉弱。</p></article>
+      <article class="card"><div class="prob">劇本 C · 再創新高</div><h3>漲價加備貨</h3><ul class="plain small">
+        <li>記憶體與晶片持續漲價，單月出口再破 1,000 億美元。</li>
+        <li>主計總處 2027 年逾 1.11 兆美元的預測提前實現。</li>
+      </ul><p class="trig">觸發條件：AI 伺服器出貨加速。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>12 月出口（2027 年 1 月初）</b>：是否落在預估區間。</li>
+      <li><b>對東協出口</b>：晶片管制是否影響轉口。</li>
+      <li><b>外銷訂單</b>：經濟部每月 20 日前後公布。</li>
+      <li><b>記憶體報價</b>：漲價效應能撐多久。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 各產業影響</div>
+      <h2>伺服器與晶片領跑，電力設備是意外的第三棒</h2>
+      <p>出口金額取自財政部；影響說明含推論。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>伺服器</h3><span class="tag good">主引擎</span></div><p>電腦及其附屬單元增 77.4 億美元；對美資通產品出口增 31.4%。</p><div class="data">資通產品 418.0 億美元</div></article>
+      <article class="card"><div class="top"><h3>半導體</h3><span class="tag good">創新高</span></div><p>積體電路年增 56.6%，量價齊揚。</p><div class="data">積體電路 320.4 億美元</div></article>
+      <article class="card"><div class="top"><h3>電力設備</h3><span class="tag good">新高</span></div><p>控電配電器具 +79.7%、變壓器 +34.8%，跟著資料中心與電網升級。</p><div class="data">電機產品 +40.3%</div></article>
+      <article class="card"><div class="top"><h3>半導體設備</h3><span class="tag good">新高</span></div><p>生產半導體機械出口 +41.0%；設備進口也增 39.5%，顯示產能擴充。</p><div class="data">機械 31.5 億美元</div></article>
+      <article class="card"><div class="top"><h3>金屬</h3><span class="tag good">成長</span></div><p>銅製品 +76.5%，反映銅價與電線電纜需求。</p><div class="data">基本金屬 +35.9%</div></article>
+      <article class="card"><div class="top"><h3>紡織</h3><span class="tag bad">唯一衰退</span></div><p>前 11 月衰退 5.8%，非 AI 產業持續邊緣化。</p><div class="data">紡織品 −1.6%</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 09 taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 對台灣的影響</div>
+      <h2>經濟成長 13% 的另一面：產業與地區落差變大</h2>
+      <p>「現在看得到的影響」為報導事實；「接下來要注意」為推論。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>經濟成長：</b>主計總處預估 2026 年 GDP 成長 13.28%，是 1978 年以來最高。</li>
+        <li><b>出口結構：</b>電子及資通產品占 81.2%，非電子產品只占 18.8%。</li>
+        <li><b>進口：</b>消費品進口年增 70.1%，小客車 +75.4%，反映內需與所得增加。</li>
+        <li><b>財政部：</b>處長蔡美娜稱外貿「圍繞著 AI 商機運轉」。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>集中風險：</b>出口高度依賴 AI 與美國市場，若美國雲端業者削減資本支出，衝擊會比過去更集中。</li>
+        <li><b>薪資落差：</b>科技業獲利與傳產、服務業的差距可能擴大。</li>
+        <li><b>匯率：</b>龐大出超本應支撐新台幣，但外資賣台股匯出，使匯率偏弱。</li>
+        <li><b>股市：</b>出口強勁與台股 12 月重挫並存，顯示股價反映的是評價與風險，而非當下訂單。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 新聞重點比較</div>
+      <h2>多數媒體寫「次高、連 37 紅」，少數點出「低於預估」</h2>
+      <p>中央社、自由、經濟日報以紀錄為主軸；Yahoo 股市標題直接寫「遜於預期」，並把焦點放在美國晶片管制。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>中央社</td><td>連 37 紅、前 11 月破 8,000 億</td><td>對美出超破 2,000 億美元</td></tr>
+          <tr><td>經濟日報</td><td>全年三級跳</td><td>資通產品占對美出口 81%</td></tr>
+          <tr><td>自由財經</td><td>史上次高</td><td>出超首破 2,000 億美元</td></tr>
+          <tr><td>中時新聞網</td><td>台灣史上「高光」時刻</td><td>去陸化、電網升級</td></tr>
+          <tr><td>Yahoo 股市</td><td>遜於預期</td><td>晶片管制影響待觀察</td></tr>
+          <tr><td>Taipei Times</td><td>接近紀錄</td><td>電子供應吃緊推升報價</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sub-h">數字或說法不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>低於預估的原因</td><td>「難以歸因於單一因素」（財政部）</td><td>「可能部分反映」晶片管制（路透轉載稿）</td><td>中英文報導語氣不同。</td></tr>
+          <tr><td>「2,771 億美元」</td><td>中時寫作上修今年出口預測</td><td>應是第 4 季預估</td><td>967.6＋927.3＋約 876 ≈ 2,771。</td></tr>
+          <tr><td>「三級跳」</td><td>越過 7、8、9 千億三道關卡</td><td>「直接衝上 9,000 億」（中時）</td><td>描述角度不同。</td></tr>
+          <tr><td>對中國評語</td><td>「溫和成長有餘，但強勁是不足的」（中央社）</td><td>「溫和成長有餘、強勁不足」（經濟日報）</td><td>引述剪裁。</td></tr>
+          <tr><td>市場分類</td><td>中國大陸與香港（財政部）</td><td>陸港澳（Yahoo 股市）</td><td>媒體用語。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下公開資料，資料截至 2026 年 12 月 15 日（台灣時間）。路透原文無法讀取；新台幣 12/9 收盤只見搜尋摘要；未找到民間經濟學家評論。</p>
+    </div>
+    <ol class="sources">
+      <li><a href="https://service.mof.gov.tw/public/Data/statistic/trade/news/11511/11511_%E4%B8%AD%E6%96%87%E6%96%B0%E8%81%9E%E7%A8%BF(%E4%B8%8A%E7%B6%B2).pdf" target="_blank" rel="noopener">財政部 — 115 年 11 月海關進出口貿易初步統計（12/9）</a></li>
+      <li><a href="https://www.cna.com.tw/news/afe/202612090258.aspx" target="_blank" rel="noopener">中央社 — 11 月出口連 37 紅寫史上最長紀錄（12/9）</a></li>
+      <li><a href="https://www.cna.com.tw/news/afe/202612090283.aspx" target="_blank" rel="noopener">中央社 — 前 11 月對美出超破 2 千億美元（12/9）</a></li>
+      <li><a href="https://udn.com/news/story/7238/9930807" target="_blank" rel="noopener">經濟日報 — 出口亮燈連 37 紅，財部預估全年三級跳（12/10）</a></li>
+      <li><a href="https://ec.ltn.com.tw/article/breakingnews/5667880" target="_blank" rel="noopener">自由財經 — 11 月出口 927 億美元創史上次高（12/9）</a></li>
+      <li><a href="https://www.ctee.com.tw/news/20261210700049-439901" target="_blank" rel="noopener">工商時報 — 11 月出口達 927.3 億美元創史上次高（12/10）</a></li>
+      <li><a href="https://www.chinatimes.com/realtimenews/20261209004347-260410" target="_blank" rel="noopener">中時新聞網 — 全年出口 3 級跳，台灣史上「高光」時刻（12/9）</a></li>
+      <li><a href="https://tw.stock.yahoo.com/news/11%E6%9C%88%E5%87%BA%E5%8F%A3927%E5%84%84%E7%BE%8E%E5%85%83%E9%81%9C%E6%96%BC%E9%A0%90%E6%9C%9F-%E7%BE%8E%E5%9C%8B%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E5%BD%B1%E9%9F%BF%E4%BB%8D%E5%BE%85%E8%A7%80%E5%AF%9F-092313574.html" target="_blank" rel="noopener">Yahoo 股市 — 11 月出口遜於預期，美國晶片管制影響仍待觀察（12/9）</a></li>
+      <li><a href="https://www.nownews.com/news/6899515" target="_blank" rel="noopener">NOWnews — 財部：美升級 AI 晶片管制影響不大（12/9）</a></li>
+      <li><a href="https://focustaiwan.tw/business/202612090019" target="_blank" rel="noopener">Focus Taiwan — Taiwan exports extend record growth streak to 37 months（12/9）</a></li>
+      <li><a href="https://www.taipeitimes.com/News/biz/archives/2026/12/10/2003869179" target="_blank" rel="noopener">Taipei Times — Exports at near-record highs（12/10）</a></li>
+      <li><a href="https://focustaiwan.tw/business/202611270017" target="_blank" rel="noopener">Focus Taiwan — 2026 GDP growth forecast raised to 13.28%（11/27）</a></li>
+      <li><a href="https://www.cna.com.tw/news/aopl/202612010097.aspx" target="_blank" rel="noopener">中央社 — 韓國 11 月出口再創新高，半導體占比首度過半（12/1）</a></li>
+      <li><a href="https://money.udn.com/money/story/5607/9932019" target="_blank" rel="noopener">經濟日報 — 台股 12/10 收盤（12/10）</a></li>
+      <li><a href="https://stockanalysis.com/quote/tpe/2330/history/" target="_blank" rel="noopener">Stock Analysis — 台積電等台股個股歷史價格</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 15 日（台灣時間）。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+    var STOCKS = [
+    {l:'聯發科', s:'3,795 元', v:5.27},
+    {l:'南亞科', s:'325 元', v:3.34},
+    {l:'國巨', s:'367.5 元', v:3.23},
+    {l:'世芯-KY', s:'4,160 元', v:2.72},
+    {l:'聯電', s:'88.1 元', v:1.85},
+    {l:'日月光投控', s:'536 元', v:1.71},
+    {l:'智邦', s:'1,685 元', v:1.51},
+    {l:'元大台灣 50', s:'91.10 元', v:0.72},
+    {l:'緯創', s:'156.5 元', v:0.64},
+    {l:'台達電', s:'1,045 元', v:0.48},
+    {l:'廣達', s:'268 元', v:-0.19},
+    {l:'奇鋐', s:'2,535 元', v:-0.39},
+    {l:'台積電（除息）', s:'2,110 元', v:-0.47},
+    {l:'鴻海', s:'213 元', v:-1.16}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

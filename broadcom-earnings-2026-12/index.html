@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>博通財報解讀</title>
+<meta name="description" content="博通 2026 年 12 月 9 日公布 2026 財年第 4 季財報：營收 354.4 億美元年增 97%、AI 營收 223 億美元年增 245%，下季營收預估約 387 億美元，2027 財年 AI 營收目標上調至 1,250 億美元。實際與預期對照、500 億美元殘值擔保風險、財報後兩天逆勢漲 11%，以及台灣 ASIC 供應鏈受惠名單。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#6b4bb8;
+  --accent-ink:#553a9a;
+  --accent-wash:rgba(107,75,184,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#121019;
+  --hero-ink:#f3f1f7;
+  --hero-ink-2:#a6a0b5;
+  --hero-accent:#b9a6ef;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f16;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f16;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* single-series bars */
+.hbars{display:grid; gap:10px}
+.hbar{display:grid; grid-template-columns:9.5em minmax(60px,1fr) 4em; gap:12px; align-items:center; font-size:14px}
+.hbar .lab{color:var(--ink-2); line-height:1.3}
+.hbar .lab small{display:block; color:var(--muted); font-size:12px}
+.hbar .track{height:14px}
+.hbar .fill{height:100%; background:var(--accent); border-radius:0 4px 4px 0; min-width:3px}
+.hbar.muted-bar .fill{background:var(--neutral-bar)}
+.hbar.est .fill{opacity:.45}
+.hbar .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+  .hbar{grid-template-columns:7.5em minmax(50px,1fr) 3.5em; gap:8px; font-size:13px}
+  .stmt-row .v{font-size:15px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#results">財報數字</a></li>
+      <li><a class="link" href="#local">當事方影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">美股 · 博通 2026 財年第 4 季財報 · 資料截至 2026 年 12 月 15 日（台灣時間）</p>
+      <h1>博通 AI 營收暴增 245%、明年目標上調到 1,250 億美元：大盤跌 3% 的那兩天，它逆勢漲 11%</h1>
+      <p class="lede">博通 12 月 9 日（美國時間，台灣時間 12/10 清晨）公布 2026 財年第 4 季財報：營收 354.4 億美元、年增 97%，AI 營收 223 億美元、年增 245%，都高於市場預期。下一季營收預估約 387 億美元，比市場共識多約 15 億美元；執行長陳福陽把 2027 財年 AI 營收目標從 1,150 億上調到 1,250 億美元。財報後兩個交易日，標普 500 ETF 跌 2.69%，博通卻漲 10.88%。市場的新擔憂，是博通為 OpenAI、Anthropic 提供、到明年底可能達 500 億美元的租賃擔保。</p>
+    </div>
+    <div class="stmt" aria-label="博通 AI 營收">
+      <div class="k">第 4 季 AI 半導體營收</div>
+      <div class="range">223<small>億美元</small></div>
+      <div class="was">年增 245% · 占總營收約 63%</div>
+      <div class="stmt-row">
+        <div><div class="v">354.4 億</div><div class="l">總營收，+97%</div></div>
+        <div><div class="v">3.91 美元</div><div class="l">調整後每股盈餘</div></div>
+        <div><div class="v">+8.72%</div><div class="l">股價 12/11</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>八個重點看懂博通財報</h2>
+      <p>一句話：客製化 AI 晶片的需求仍然「超過供應能力」，博通成為 AI 股賣壓中少數被資金追捧的公司。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>營收翻倍。</b>第 4 季營收 354.4 億美元、年增 97%，高於 LSEG 共識 348.8 億美元。</div></li>
+      <li><div><b>AI 營收 +245%。</b>AI 營收 223 億美元，高於公司自己預估的 217 億與 StreetAccount 的 213 億美元。</div></li>
+      <li><div><b>客製晶片是主力。</b>XPU（為客戶量身打造的 AI 加速器）年增 270%，約占 AI 營收四分之三。</div></li>
+      <li><div><b>獲利超預期。</b>調整後每股盈餘 3.91 美元（共識 3.81），自由現金流 133 億美元、年增 79%。</div></li>
+      <li><div><b>下季再翻倍。</b>2027 財年第 1 季營收預估約 387 億美元、AI 營收 260 億美元（+209%）。</div></li>
+      <li><div><b>明年目標上調。</b>2027 財年 AI 營收目標從 1,150 億上調到 1,250 億美元。</div></li>
+      <li><div><b>新風險：擔保。</b>對兩家客戶的「殘值擔保」從 11/1 的 15 億美元，到明年底可能增至約 500 億美元。</div></li>
+      <li><div><b>股價逆勢。</b>12/10 漲 1.99%、12/11 漲 8.72%，收 350.80 美元；但仍比 6 月高點 495 美元低三成以上。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼博通能在 AI 股賣壓中逆勢？因為它賣的是「客製」</h2>
+      <p>第 1～3 點為報導事實，第 4 點含本報告推論。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>大客戶自己設計晶片</h3><p>Google、Meta、OpenAI、Anthropic 等（媒體點名）委託博通做客製 AI 晶片；陳福陽說前沿模型客戶的算力需求「持續超過我們的供應能力」。</p></div><div class="ev"><span class="tag">XPU +270%</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>財報前股價已重挫</h3><p>11/20 傳出 Google 削減 2027 年訂單，博通單日跌 11%；12/4 又跟著輝達跌 7.82%。期望壓低，財報更容易超預期。</p></div><div class="ev"><span class="tag">11/20 −11%</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>Anthropic 成最大客戶</h3><p>路透報導，Google 的 TPU 協議至少延續到 2031 年，Anthropic 預計成為 2027 年最大的算力客戶；法說會上 Anthropic 是唯一被點名的客戶。</p></div><div class="ev"><span class="tag">至 2031</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>和輝達的差別</h3><p>輝達同週陷入內控與出貨審查；博通的訂單來自少數大客戶的長約，能見度較高，資金因此從通用 GPU 轉向客製 ASIC（推論）。</p></div><div class="ev"><span class="tag">資金輪動</span></div></div>
+    </div>
+    <div class="note">用餐廳比喻：輝達像賣標準套餐的連鎖店，誰都能買；博通像幫大客戶設計專屬菜單的私廚，客人少但訂單大、合約長。當市場擔心「套餐店」出問題時，私廚的穩定訂單就顯得可貴（推論）。</div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>博通</span><span><i class="g"></i>市場</span><span><i></i>預定時程</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="geo"><div class="date">2026-06</div><div class="what">股價高點約 495 美元。</div></li>
+        <li class="geo"><div class="date">2026-11-20</div><div class="what">傳 Google 削減 2027 訂單，跌 11%。</div></li>
+        <li class="geo"><div class="date">2026-12-04</div><div class="what">隨輝達、AI 股下跌 7.82%。</div></li>
+        <li class="key"><div class="date">2026-12-09</div><div class="what"><b>盤後公布第 4 季財報</b>。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-12-10</div><div class="what">大盤跌約 3%，博通漲 1.99%。</div></li>
+        <li class="key"><div class="date">2026-12-11</div><div class="what">漲 8.72%，收 350.80 美元。</div></li>
+        <li><div class="date">2026-12-31</div><div class="what">發放每股 0.72 美元季股利。</div></li>
+        <li><div class="date">2027 年底</div><div class="what">Tomahawk 7 交換器（200Tbps）推出。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 results -->
+<section id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 財報數字</div>
+      <h2>實際、預期與指引一張表看完</h2>
+      <p>實際值取自博通新聞稿（SEC 8-K 附件）；預期值為 LSEG 共識；部分細項取自法說會逐字稿。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>項目</th><th>第 4 季實際</th><th>市場預期</th><th>年增</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>營收</b></td><td class="num">354.4 億美元</td><td class="num">348.8 億</td><td class="num up">+97%</td></tr>
+          <tr class="hl"><td><b>AI 營收</b></td><td class="num">223 億美元</td><td class="num">213 億（StreetAccount）</td><td class="num up">+245%</td></tr>
+          <tr><td>半導體解決方案</td><td class="num">265 億美元</td><td class="num">—</td><td class="num up">+140%</td></tr>
+          <tr><td>基礎設施軟體（VMware）</td><td class="num">89 億美元</td><td class="num">—</td><td class="num up">+28%</td></tr>
+          <tr><td><b>調整後每股盈餘</b></td><td class="num">3.91 美元</td><td class="num">3.81 美元</td><td class="num up">+101%</td></tr>
+          <tr><td>GAAP 每股盈餘</td><td class="num">3.22 美元</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>調整後營業利益率</td><td class="num">66.4%</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>自由現金流</td><td class="num">133 億美元</td><td class="num">—</td><td class="num up">+79%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sub-h">財測</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>項目</th><th>公司預估</th><th>市場預期</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>2027 財年 Q1 營收</b></td><td class="num">約 387 億美元（+100%）</td><td class="num">372.1 億（LSEG）</td></tr>
+          <tr><td>Q1 AI 營收</td><td class="num">260 億美元（+209%）</td><td class="num">—</td></tr>
+          <tr><td>Q1 軟體營收</td><td class="num">86 億美元</td><td class="num">—</td></tr>
+          <tr><td>Q1 毛利率</td><td class="num">約 71%</td><td class="num">—</td></tr>
+          <tr class="hl"><td><b>2027 財年 AI 營收</b></td><td class="num up">1,250 億美元（原 1,150 億）</td><td class="num">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn">財報沒有公布在手訂單（backlog），也沒有網通 AI 營收的金額；2028 財年 2,300 億美元 AI 營收目標是否維持，陳福陽在法說會被問到時沒有重申，商周則寫「維持」。</div>
+  </div>
+</section>
+
+<!-- 04 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 對當事方的影響</div>
+      <h2>股東拿到更多股利，但博通為客戶擔保的金額正在膨脹</h2>
+      <p>當事方包括博通、它的大客戶，以及股東與分析師。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">季股利</div><div class="v">0.72 美元</div><div class="d">+11%，12/31 發放</div></div>
+      <div class="tile"><div class="l">庫藏股授權</div><div class="v">200 億美元</div><div class="d">至 2027 年底</div></div>
+      <div class="tile"><div class="l">2027 股東回饋</div><div class="v">約 340 億</div><div class="d">美元，法說會</div></div>
+      <div class="tile"><div class="l">期末現金</div><div class="v">286 億</div><div class="d">美元</div></div>
+      <div class="tile"><div class="l">殘值擔保</div><div class="v">15 億 → 約 500 億</div><div class="d">美元，至 2027 財年底</div></div>
+      <div class="tile"><div class="l">XPU 客戶</div><div class="v">3 → 4 家</div><div class="d">2026 → 2027 財年</div></div>
+      <div class="tile"><div class="l">2028 資料中心</div><div class="v">約 40 處</div><div class="d">約 60% 預計部署</div></div>
+      <div class="tile"><div class="l">共識目標價</div><div class="v">500.18 美元</div><div class="d">平均（KuCoin 整理）</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>博通</h3><ul class="plain">
+        <li>陳福陽：「我們 AI 業務的基本面依然強勁。」他也提醒「別假設毛利率會維持不變」，下一季毛利率約 71%，低於本季 73%。</li>
+        <li>AI 營收占比升高，硬體重回營收四分之三，Constellation Research 指出這會壓低整體毛利率。</li>
+      </ul></div>
+      <div class="card"><h3>客戶：OpenAI、Anthropic</h3><ul class="plain">
+        <li>法說會稱為「殘值擔保」，涉及兩家客戶與有限的貸款、租賃安排；商周點名是 OpenAI 與 Anthropic。</li>
+        <li>財務長 Amie Thuener：「博通在這些交易中既不是貸方也不是借方。」</li>
+      </ul></div>
+      <div class="card"><h3>分析師</h3><ul class="plain">
+        <li>Baird 目標價從 630 上調到 690 美元；摩根士丹利從 505 降到 470、Raymond James 從 475 降到 453，但都維持買進評等。</li>
+        <li>摩根士丹利據報把博通列為晶片首選，排在輝達之前。</li>
+      </ul></div>
+      <div class="card"><h3>產業觀察家</h3><ul class="plain">
+        <li>Moor Insights 的 Patrick Moorhead：「需求從來不是問題。」</li>
+        <li>商周估算 500 億美元擔保約為期末現金的 1.7 倍。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 股價與市場反應</div>
+      <h2>財報後兩天：博通 +10.9%，大盤 −2.7%</h2>
+      <p>圖為 12/9 收盤（財報前）到 12/11 收盤的累計漲跌，依 Stock Analysis 收盤價計算；紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">博通財報後兩個交易日累計漲跌</p>
+        <p class="chart-sub">12/9 收盤 → 12/11 收盤，美股</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>逐日紀錄</h3>
+        <ul class="plain small">
+          <li><b>12/9 正常盤：</b>漲 1.39% 收 316.37 美元；盤後漲幅各家說法從約 1% 到 4.26% 不等。</li>
+          <li><b>12/10：</b>盤前漲 1.5%，收盤漲 1.99%；當天美股約跌 3%，原因是 Nscale 暫停資料中心與升息（Motley Fool）。</li>
+          <li><b>12/11：</b>晶片股反彈，博通漲 8.72% 收 350.80 美元。</li>
+          <li><b>12/14：</b>跌 0.76% 收 348.12 美元。</li>
+          <li><b>12/15：</b>盤中漲 2.38% 至 356.41 美元；搜尋摘要指 Bernstein 把博通列為晶片首選。</li>
+          <li><b>對照：</b>輝達同期跌 3.98%、AMD 跌 4.01%，資金明顯從 GPU 轉向客製晶片（推論）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 對世界的影響</div>
+      <h2>AI 算力的「去輝達化」加速，但融資風險轉嫁到晶片商</h2>
+      <p>第 1 張卡為報導事實，第 2、3 張含推論。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>算力版圖</h3><ul class="plain small">
+        <li>博通 2026 財年 AI 營收 580 億美元、年增 188%（法說會）。</li>
+        <li>Google TPU 協議延續到 2031 年；XPU 客戶 2027 財年增至 4 家。</li>
+      </ul></article>
+      <article class="card"><h3>供應商融資</h3><ul class="plain small">
+        <li>晶片商為客戶擔保或提供融資，AI 需求的風險會在供應鏈之間傳遞（推論）。</li>
+        <li>若客戶付不出租金，擔保責任可能回到博通身上（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>網通升級</h3><ul class="plain small">
+        <li>Tomahawk 7 交換器 200Tbps，2027 年底推出（SDxCentral）。</li>
+        <li>資料中心網路頻寬升級，帶動光通訊與交換器需求（推論）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 之後可能的影響</div>
+      <h2>三種劇本：1,250 億美元目標能否達成，看客戶籌不籌得到錢</h2>
+      <p>以下劇本皆為本報告推論，不是預測，也不構成投資建議。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>按計畫出貨</h3><ul class="plain small">
+        <li>每季 AI 營收持續成長，2027 財年接近 1,250 億美元。</li>
+        <li>毛利率因硬體占比提高而小幅下滑。</li>
+      </ul><p class="trig">觸發條件：四大客戶資本支出不變。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 融資卡關</div><h3>客戶延後部署</h3><ul class="plain small">
+        <li>陳福陽已說 2028 年 40 處資料中心不會全部部署。</li>
+        <li>客戶籌資不順（如 Nscale 暫停資料中心以尋求資金），擔保曝險浮上檯面。</li>
+      </ul><p class="trig">觸發條件：AI 公司信用利差持續擴大。</p></article>
+      <article class="card"><div class="prob">劇本 C · 超標</div><h3>供不應求延續</h3><ul class="plain small">
+        <li>新增第 5 家 XPU 客戶，2028 財年目標重新上修。</li>
+        <li>台灣 ASIC 供應鏈同步受惠。</li>
+      </ul><p class="trig">觸發條件：前沿模型客戶擴大下單。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>2027 財年 Q1 財報（2027 年 3 月）</b>：是否達 387 億美元。</li>
+      <li><b>擔保金額</b>：每季揭露的曝險變化。</li>
+      <li><b>OpenAI、Anthropic 融資</b>：IPO 與債務進度。</li>
+      <li><b>Google 訂單</b>：11 月削單傳聞是否證實。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 各產業影響</div>
+      <h2>客製晶片、先進封裝、載板最直接受惠</h2>
+      <p>受惠名單取自工商時報、商周、三立；影響說明含推論。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>晶圓代工</h3><span class="tag good">受惠</span></div><p>台積電前三季代工博通約 95% 的需求（工商時報）。</p><div class="data">台積電 12/10 收 2,110 元</div></article>
+      <article class="card"><div class="top"><h3>先進封裝測試</h3><span class="tag good">受惠</span></div><p>客製 AI 晶片需要先進封裝，日月光投控名列受惠。</p><div class="data">日月光 12/10 +1.71%</div></article>
+      <article class="card"><div class="top"><h3>載板與 PCB</h3><span class="tag good">受惠</span></div><p>欣興、南電、景碩、金像電、台光電被點名。</p><div class="data">工商時報、商周</div></article>
+      <article class="card"><div class="top"><h3>IC 設計服務</h3><span class="tag good">法人買超</span></div><p>世芯、創意 11/11 至 12/10 獲外資與投信買超（三立）。</p><div class="data">世芯 12/10 +2.72%</div></article>
+      <article class="card"><div class="top"><h3>ASIC 對手</h3><span class="tag">比較</span></div><p>聯發科也爭取 Google TPU 訂單，12/10 漲 5.27%（經濟日報）。</p><div class="data">聯發科 3,795 元</div></article>
+      <article class="card"><div class="top"><h3>網通交換器</h3><span class="tag">待觀察</span></div><p>智邦 12/9 漲停是因自家 1.6T 交換器，早於博通財報。</p><div class="data">智邦 12/10 +1.51%</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 09 taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 對台灣的影響</div>
+      <h2>ASIC 供應鏈有底氣，但投顧提醒別追高</h2>
+      <p>「現在看得到的影響」為報導事實；「接下來要注意」為推論。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>台股 12/10：</b>加權指數收 38,880.12 點、漲 0.64%；聯發科漲 5.27%、日月光漲 1.71%（經濟日報）。</li>
+        <li><b>台積電：</b>12/10 除息，開盤 2,160 元、收 2,110 元。</li>
+        <li><b>投顧觀點：</b>台新投顧副總黃文清認為財報有助 ASIC 供應鏈，但不建議追逐 AI 股（工商時報）。</li>
+        <li><b>12/11：</b>台股隔天仍重挫 2,065.73 點，博通利多沒有擋住整體賣壓。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>訂單分散：</b>AI 晶片從輝達擴散到博通、Google TPU，台積電與封測受惠不變，但伺服器組裝廠的客戶組合會改變。</li>
+        <li><b>毛利壓力：</b>博通提醒毛利率會下降，可能向供應鏈要求降價。</li>
+        <li><b>融資風險：</b>若 OpenAI、Anthropic 融資不順，台灣供應鏈的訂單能見度也會受影響。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 新聞重點比較</div>
+      <h2>外媒看「需求不是問題」，台媒看「台廠 14 強」</h2>
+      <p>路透、SiliconANGLE 聚焦 AI 營收與財測；商周點出擔保風險；工商時報、三立整理台灣受惠股。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>路透</td><td>第 1 季財測優於預期</td><td>Anthropic 將成最大客戶</td></tr>
+          <tr><td>SiliconANGLE</td><td>一如往常超預期</td><td>硬體占比回升</td></tr>
+          <tr><td>Motley Fool</td><td>股價再度大漲</td><td>大盤下跌中逆勢</td></tr>
+          <tr><td>商周</td><td>財報 5 大訊號</td><td>500 億美元擔保約為現金 1.7 倍</td></tr>
+          <tr><td>工商時報</td><td>台廠受惠</td><td>台積電代工約 95%</td></tr>
+          <tr><td>三立</td><td>台廠 14 強</td><td>法人買超世芯、創意</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>財報日期</td><td>12/9（美國）</td><td>12/10（台灣媒體）</td><td>時差。</td></tr>
+          <tr><td>每股盈餘預期</td><td>3.81 美元（LSEG）</td><td>3.83、約 3.85 美元</td><td>調查機構不同。</td></tr>
+          <tr><td>盤後漲幅</td><td>+4.26%（Investing.com）</td><td>約 +1%（路透）</td><td>讀取時點不同。</td></tr>
+          <tr><td>毛利率</td><td>67.7%（GAAP）</td><td>73%（非 GAAP）</td><td>會計基礎不同。</td></tr>
+          <tr><td>擔保名稱</td><td>「算力租賃擔保」（Stocktwits）</td><td>「殘值擔保」（法說會）</td><td>媒體用語。</td></tr>
+          <tr><td>2028 財年目標</td><td>維持 2,300 億（商周）</td><td>未重申（逐字稿）</td><td>解讀不同。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下公開資料，資料截至 2026 年 12 月 15 日（台灣時間）。博通投資人關係網站、Stocktwits、Benzinga 拒絕讀取；CNBC 原文未找到；在手訂單與網通 AI 營收金額未查到。</p>
+    </div>
+    <ol class="sources">
+      <li><a href="https://www.sec.gov/Archives/edgar/data/0001730168/000173016826000089/avgo-11012026x8kxex99.htm" target="_blank" rel="noopener">博通新聞稿（SEC 8-K 附件 99.1）（12/9）</a></li>
+      <li><a href="https://za.investing.com/news/stock-market-news/earnings-call-transcript-broadcom-tops-q4-2026-forecasts-lifts-ai-outlook-93CH-4620757" target="_blank" rel="noopener">Investing.com — 博通法說會逐字稿（12/10）</a></li>
+      <li><a href="https://www.thestar.com.my/business/business-news/2026/12/11/ai-boost-uplifts-broadcoms-1q-revenue-forecast" target="_blank" rel="noopener">路透（The Star）— AI boost uplifts Broadcom's 1Q revenue forecast（12/11）</a></li>
+      <li><a href="https://siliconangle.com/2026/12/09/its-business-as-usual-for-broadcom-as-ai-chip-sales-surge-245-driving-another-earnings-and-revenue-beat/" target="_blank" rel="noopener">SiliconANGLE — Business as usual for Broadcom（12/9）</a></li>
+      <li><a href="https://stockanalysis.com/news/avgo-q4-fy2026-earnings-beat/" target="_blank" rel="noopener">Stock Analysis News — AVGO Q4 FY2026 earnings beat（12/9）</a></li>
+      <li><a href="https://www.sdxcentral.com/news/broadcom-posts-record-q4-revenue-driven-by-booming-ai-chip-and-software-demand/" target="_blank" rel="noopener">SDxCentral — Broadcom posts record Q4 revenue（12/11）</a></li>
+      <li><a href="https://www.fool.com/investing/2026/12/11/why-broadcom-stock-is-jumping-again/" target="_blank" rel="noopener">Motley Fool — Why Broadcom stock is jumping again（12/11）</a></li>
+      <li><a href="https://www.tokenpost.com/news/business/74096" target="_blank" rel="noopener">TokenPost — 分析師目標價調整（12/13）</a></li>
+      <li><a href="https://www.kucoin.com/news/flash/broadcom-stock-rises-on-strong-ai-revenue-and-analyst-upgrades" target="_blank" rel="noopener">KuCoin News — Broadcom stock rises on analyst upgrades（12/15）</a></li>
+      <li><a href="https://www.ctee.com.tw/news/20261210700784-430704" target="_blank" rel="noopener">工商時報 — 博通財報與台積電代工比重（12/10）</a></li>
+      <li><a href="https://www.ctee.com.tw/news/20261216700234-439901" target="_blank" rel="noopener">工商時報 — 博通財報點火，台廠受惠（12/16）</a></li>
+      <li><a href="https://www.businessweekly.com.tw/wealth-memo/article/4003947" target="_blank" rel="noopener">商業周刊 — 博通財報 5 大訊號（12/10）</a></li>
+      <li><a href="https://technews.tw/2026/12/10/broadcom-quarterly-earnings-ai-chip-revenue-surges-245/" target="_blank" rel="noopener">科技新報 — 博通 AI 晶片營收暴增 245%（12/10）</a></li>
+      <li><a href="https://inews.setn.com/news/1954758" target="_blank" rel="noopener">三立新聞 — 博通台廠 14 強（12/14）</a></li>
+      <li><a href="https://money.udn.com/money/story/5607/9932019" target="_blank" rel="noopener">經濟日報 — 台股 12/10 收盤（12/10）</a></li>
+      <li><a href="https://stockanalysis.com/stocks/avgo/history/" target="_blank" rel="noopener">Stock Analysis — AVGO 與相關美股歷史價格</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 15 日（台灣時間）。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+    var STOCKS = [
+    {l:'博通', s:'350.80 美元', v:10.88},
+    {l:'Meta', s:'687.34 美元', v:5.55},
+    {l:'Anthropic', s:'121.64 美元', v:2.68},
+    {l:'美光', s:'756.75 美元', v:2.39},
+    {l:'費半 ETF SOXX', s:'133.75 美元', v:-1.33},
+    {l:'那斯達克 100 ETF', s:'640.57 美元', v:-2.01},
+    {l:'甲骨文', s:'97.18 美元', v:-2.18},
+    {l:'標普 500 ETF', s:'705.29 美元', v:-2.69},
+    {l:'台積電 ADR', s:'330.97 美元', v:-3.06},
+    {l:'微軟', s:'439.91 美元', v:-3.93},
+    {l:'輝達', s:'127.53 美元', v:-3.98},
+    {l:'AMD', s:'420.28 美元', v:-4.01},
+    {l:'Alphabet', s:'268.85 美元', v:-4.85}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

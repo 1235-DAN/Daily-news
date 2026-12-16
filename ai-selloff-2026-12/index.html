@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>甲骨文財報與 AI 股賣壓解讀</title>
+<meta name="description" content="甲骨文 2026 年 12 月 14 日公布 2027 財年第 2 季財報，營收 221 億美元年增 38%、OCI 年增 146%，隔天股價大漲 9.86%；但輝達跌至今年新低、路透稱輝達暫停對中國出貨，道瓊與那斯達克今年轉為下跌，台股 12/15 再跌 926 點。財報細節、AI 融資疑慮、各產業壓力與三種劇本。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#6b4bb8;
+  --accent-ink:#553a9a;
+  --accent-wash:rgba(107,75,184,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#121019;
+  --hero-ink:#f3f1f7;
+  --hero-ink-2:#a6a0b5;
+  --hero-accent:#b9a6ef;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f16;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f16;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* single-series bars */
+.hbars{display:grid; gap:10px}
+.hbar{display:grid; grid-template-columns:9.5em minmax(60px,1fr) 4em; gap:12px; align-items:center; font-size:14px}
+.hbar .lab{color:var(--ink-2); line-height:1.3}
+.hbar .lab small{display:block; color:var(--muted); font-size:12px}
+.hbar .track{height:14px}
+.hbar .fill{height:100%; background:var(--accent); border-radius:0 4px 4px 0; min-width:3px}
+.hbar.muted-bar .fill{background:var(--neutral-bar)}
+.hbar.est .fill{opacity:.45}
+.hbar .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+  .hbar{grid-template-columns:7.5em minmax(50px,1fr) 3.5em; gap:8px; font-size:13px}
+  .stmt-row .v{font-size:15px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#oracle">甲骨文財報</a></li>
+      <li><a class="link" href="#local">當事方影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">美股 · 甲骨文財報與 AI 股賣壓 · 資料截至 2026 年 12 月 16 日（台灣時間）</p>
+      <h1>甲骨文財報亮眼、隔天大漲 9.9%，卻救不了 AI 股：輝達創 2025 年 5 月以來新低，道瓊、那指今年轉為下跌</h1>
+      <p class="lede">甲骨文 12 月 14 日（美國時間）盤後公布 2027 財年第 2 季財報：營收 221 億美元、年增 38%，雲端基礎設施（OCI）營收年增 146%，每股盈餘優於預期，並宣布到 2030 財年前不再對外募資。股價 12/15 大漲 9.86%。但同一天輝達再跌 3.56%、創今年新低，路透引述消息人士稱輝達暫停對中國出貨數款 AI 晶片；核心生產者物價也高於預期。道瓊 12/15 跌 786 點，道瓊與那斯達克今年由漲轉跌；台股 12/15 跌 926 點，台積電收在 2,000 元整數關卡。</p>
+    </div>
+    <div class="stmt" aria-label="甲骨文財報後股價">
+      <div class="k">甲骨文 12/15 股價</div>
+      <div class="range">+9.86<small>%</small></div>
+      <div class="was">收 108.32 美元 · 今年仍跌約 44%</div>
+      <div class="stmt-row">
+        <div><div class="v">221 億</div><div class="l">營收（美元），+38%</div></div>
+        <div><div class="v">6,380 億</div><div class="l">剩餘履約義務（美元）</div></div>
+        <div><div class="v">−3.56%</div><div class="l">輝達 12/15</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>八個重點看懂甲骨文財報與 AI 股賣壓</h2>
+      <p>一句話：AI 需求本身沒有消失，市場擔心的是「誰來付錢、借錢還付得起嗎」。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>財報優於預期。</b>營收 221 億美元（預期 213.2 億）、調整後每股盈餘 2.04 美元（預期 1.89）。</div></li>
+      <li><div><b>雲端大增。</b>雲端營收 143 億美元（+80%），其中 OCI 100 億美元（+146%）。</div></li>
+      <li><div><b>訂單首度季減。</b>剩餘履約義務（RPO，已簽約未認列的營收）6,380 億美元，比上季的 6,640 億少約 4%，是 8 季來首次下降。</div></li>
+      <li><div><b>不再募資。</b>財務長 Hilary Maxson 說到 2030 財年前除再融資外不再募新資金；負債接近 1,350 億美元。</div></li>
+      <li><div><b>股價大漲。</b>12/15 漲 9.86% 收 108.32 美元，但今年仍跌約 44%（CNBC）。</div></li>
+      <li><div><b>AI 股續跌。</b>輝達 12/14 跌 3.07%、12/15 再跌 3.56% 收 119.22 美元；Meta 12/14 跌 4.03%。</div></li>
+      <li><div><b>道瓊、那指翻黑。</b>12/15 道瓊跌 786 點，道瓊與那斯達克今年由漲轉跌（CNBC）。</div></li>
+      <li><div><b>台股再跌。</b>12/15 加權指數跌 926.11 點收 36,102.06 點，投信賣超 213.99 億元比外資還多。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>AI 賣壓的四個來源：融資、利率、出口管制與競爭</h2>
+      <p>第 1～3 點為報導事實，第 4 點含本報告推論。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>AI 舉債潮退燒</h3><p>財星雜誌 12/12 報導：聯準會升息下，AI 業者發債與增資變難，OpenAI 與 Nscale 延後上市；甲骨文 5 年期違約保險隱含的違約機率從一年前不到 10% 升到 29%。</p></div><div class="ev"><span class="tag bad">違約機率 29%</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>利率與通膨</h3><p>12/15 核心 PPI 月增 0.4%，高於預期的 0.2%（搜尋摘要）；CNBC 稱批發通膨「高於預期」。</p></div><div class="ev"><span class="tag">核心 PPI +0.4%</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>輝達中國出貨</h3><p>路透引述消息人士：輝達暫停對中國出貨 L20、RTX Pro 5000、RTX Pro 6000D，涉及位元組、阿里巴巴、騰訊逾 350 億美元訂單；輝達未回應。</p></div><div class="ev"><span class="tag">路透獨家</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>AI 競爭加劇</h3><p>Meta 12/14 跌 4.03%，CNBC 歸因於 Google 改版消費型 Gemini 助理與 Meta 競爭；市場開始區分 AI 贏家與輸家，而不是全面買進（推論）。</p></div><div class="ev"><span class="tag">Meta −4.03%</span></div></div>
+    </div>
+    <div class="note">把 AI 熱潮想成一場蓋房子比賽：過去大家只看誰蓋得快（訂單、營收），現在開始問「建商借了多少錢、利息付不付得起」。甲骨文交出漂亮成績單，但它借錢最多，所以股價只是從谷底反彈（推論）。</div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>甲骨文與 AI 公司</span><span><i class="g"></i>市場與政策</span><span><i></i>預定時程</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="geo"><div class="date">2026-12-04</div><div class="what">甲骨文跌 9.44%，AI 股集體重挫（Stock Analysis）。</div></li>
+        <li class="geo"><div class="date">2026-12-10</div><div class="what">美股跌約 3%，聯準會升息隔天。</div></li>
+        <li class="geo"><div class="date">2026-12-12</div><div class="what">財星：AI 舉債潮正在乾涸。</div></li>
+        <li class="key"><div class="date">2026-12-14</div><div class="what">輝達跌至 2025 年 5 月以來低點；<b>甲骨文盤後公布財報</b>。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-12-15</div><div class="what">甲骨文漲 9.86%；道瓊跌 786 點；台股跌 926 點。</div></li>
+        <li class="geo"><div class="date">2026-12-15</div><div class="what">路透：輝達暫停對中國出貨數款晶片。</div></li>
+        <li><div class="date">2026-12-17</div><div class="what">美光財報；盧特尼克參院作證。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 oracle -->
+<section id="oracle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 甲骨文財報</div>
+      <h2>營收、雲端、訂單與現金流：好壞參半的一張成績單</h2>
+      <p>實際值取自甲骨文新聞稿（SEC 8-K 附件）；預期值取自 CNBC 引述的 LSEG 與 StreetAccount。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>項目</th><th>實際</th><th>預期</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>營收</b></td><td class="num up">221 億美元</td><td class="num">213.2 億</td><td>年增 38%</td></tr>
+          <tr class="hl"><td><b>調整後每股盈餘</b></td><td class="num up">2.04 美元</td><td class="num">1.89 美元</td><td>GAAP 1.58 美元</td></tr>
+          <tr><td>雲端營收</td><td class="num">143 億美元</td><td class="num">—</td><td>年增 80%</td></tr>
+          <tr><td>OCI 營收</td><td class="num">100 億美元</td><td class="num">—</td><td>年增 146%</td></tr>
+          <tr><td>剩餘履約義務</td><td class="num down">6,380 億美元</td><td class="num">6,918 億</td><td>季減約 4%，年增 1,150 億</td></tr>
+          <tr><td>新簽 OCI 合約</td><td class="num">420 億美元</td><td class="num">—</td><td>含 Google、Meta</td></tr>
+          <tr><td>營運現金流</td><td class="num">64 億美元</td><td class="num">—</td><td>單季</td></tr>
+          <tr><td>自由現金流</td><td class="num down">−244 億美元</td><td class="num">—</td><td>資本支出吃掉現金</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>訂單為什麼減少</h3><ul class="plain small">
+        <li>美國政府一項限制 AI 算力取得的暫行規定，讓部分合約被移除（CNBC）。</li>
+        <li>微軟沒有續約一筆 GPU 合約；共同執行長 Clay Magouyrk 說，那批算力以「比微軟付的高 12%」轉賣出去。</li>
+      </ul></div>
+      <div class="card"><h3>財測與資金</h3><ul class="plain small">
+        <li>第 3 季營收年增 36%～40%，中值約 237.2 億美元，高於預期的 233.5 億美元。</li>
+        <li>2027 財年營收逾 900 億美元、資本支出 900～950 億美元維持不變；自由現金流 2029 財年逾 300 億美元。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 對當事方的影響</div>
+      <h2>甲骨文喘口氣，輝達、Meta 與 AI 新創承受壓力</h2>
+      <p>當事方包括甲骨文、輝達、AI 新創與債權人。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">甲骨文負債</div><div class="v">約 1,350 億</div><div class="d">美元，CNBC</div></div>
+      <div class="tile"><div class="l">最後一輪籌資</div><div class="v">200 億美元</div><div class="d">股債各半</div></div>
+      <div class="tile"><div class="l">延遲提領貸款</div><div class="v">157 億美元</div><div class="d">固定利率 5.5%</div></div>
+      <div class="tile"><div class="l">違約機率</div><div class="v">29%</div><div class="d">5 年期，財星</div></div>
+      <div class="tile"><div class="l">輝達中國訂單</div><div class="v">逾 350 億</div><div class="d">美元，路透</div></div>
+      <div class="tile"><div class="l">輝達 12/15</div><div class="v">119.22 美元</div><div class="d">今年新低</div></div>
+      <div class="tile"><div class="l">Evercore 目標價</div><div class="v">200 美元</div><div class="d">原 245，維持買進</div></div>
+      <div class="tile"><div class="l">1 月升息機率</div><div class="v">約 83%</div><div class="d">12/14，Newsquawk</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>甲骨文</h3><ul class="plain">
+        <li>Magouyrk：「需求環境比我們以往任何時候都高。」</li>
+        <li>Maxson：「現在是在這個領域把資金籌足的好時機。」Semafor 報導那筆 157 億美元貸款由輝達提供（Newsquawk 轉述）。</li>
+      </ul></div>
+      <div class="card"><h3>輝達</h3><ul class="plain">
+        <li>12/14 收 123.62 美元，2025 年 5 月以來最低；StoneX 把目標價從 270 降到 200 美元（CNBC）。</li>
+        <li>路透稱暫停對中國出貨的原因與期間不明，輝達未回應；應視為消息人士說法。</li>
+      </ul></div>
+      <div class="card"><h3>AI 新創</h3><ul class="plain">
+        <li>財星：OpenAI 與 Nscale 延後上市，CoreWeave 增資 30 億美元。</li>
+        <li>Newsquawk 引述紐約時報：Nscale 曾與輝達討論為服務 Anthropic 的資料中心提供擔保；Applied Digital 對 Nscale 提告。</li>
+      </ul></div>
+      <div class="card"><h3>債權人</h3><ul class="plain">
+        <li>Apollo 的 Torsten Slok：「信用利差擴大帶來的融資成本，可能很快迫使 AI 資本支出放緩。」</li>
+        <li>惠譽：傳染風險「目前有限但上升中」（財星）。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 股價與市場反應</div>
+      <h2>12/14 晶片股領跌，12/15 只有甲骨文逆勢</h2>
+      <p>圖以 12/14 美股單日漲跌為主（Stock Analysis），另列甲骨文與輝達 12/15 收盤；紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">AI 股賣壓：12/14 與 12/15 漲跌</p>
+        <p class="chart-sub">未標日期者為 12/14 美股收盤</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>兩天盤勢</h3>
+        <ul class="plain small">
+          <li><b>12/14：</b>標普 500 跌 1.15% 收 6,984.58 點、那斯達克跌 1.18%、道瓊跌 494.33 點（Newsquawk）。</li>
+          <li><b>類股：</b>科技 −1.97%、通訊服務 −1.77%，公用事業 +0.82%；半導體跌逾 3%。</li>
+          <li><b>12/15：</b>道瓊跌 786.04 點（−1.62%）收 47,713.51 點、標普約 −1.30%、那斯達克約 −0.87%（搜尋摘要）。</li>
+          <li><b>甲骨文盤後：</b>各家說法從 +0.57% 到「一度漲逾 6%」不等；正式交易收 +9.86%。</li>
+          <li><b>上週：</b>截至 12/11 標普 500 週跌 3.2%，9 週內第 7 週下跌，距 10 月高點約 10%（Investopedia）。</li>
+          <li><b>引述：</b>Nuveen 的 Saira Malik：「市場仍是『逢漲就賣』心態。」</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 對世界的影響</div>
+      <h2>AI 的錢從股市、債市一路緊到央行的風險報告</h2>
+      <p>第 1、2 張卡為報導事實，第 3 張含推論。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>央行示警</h3><ul class="plain small">
+        <li>加拿大央行總裁 Macklem 警告，AI 融資的弱點可能放大市場修正（Newsquawk）。</li>
+        <li>TD 的 Hans Mikkelsen 預期 2027 年下半年出現融資崩潰（財星）。</li>
+      </ul></article>
+      <article class="card"><h3>美中晶片</h3><ul class="plain small">
+        <li>路透：輝達暫停出貨的晶片原本符合美國出口規定，涉及位元組、阿里、騰訊。</li>
+        <li>商務部長盧特尼克 12/17 赴參院銀行委員會作證，談輝達與晶片出口管制。</li>
+      </ul></article>
+      <article class="card"><h3>資金重新分配</h3><ul class="plain small">
+        <li>投資人從「AI 全面受惠」轉為挑選現金流穩、負債低的公司（推論）。</li>
+        <li>高負債 AI 基礎建設商的融資成本上升，可能延後部分資料中心計畫（推論）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 之後可能的影響</div>
+      <h2>三種劇本：美光財報與信用市場決定 AI 股能否止跌</h2>
+      <p>以下劇本皆為本報告推論，不是預測，也不構成投資建議。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>分化行情</h3><ul class="plain small">
+        <li>現金流穩的 AI 公司止跌，高負債與中國曝險高的公司續弱。</li>
+        <li>美光 12/17 財報（公司預估營收 615 億美元）成為短線方向。</li>
+      </ul><p class="trig">觸發條件：信用利差不再擴大。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 信用事件</div><h3>融資斷鏈</h3><ul class="plain small">
+        <li>AI 新創或資料中心業者違約、延後付款，供應商擔保曝險浮現。</li>
+        <li>AI 股與高收益債同步下跌。</li>
+      </ul><p class="trig">觸發條件：AI 相關債券利差急升。</p></article>
+      <article class="card"><div class="prob">劇本 C · 重新點火</div><h3>需求說服市場</h3><ul class="plain small">
+        <li>美光、甲骨文的需求數據證明 AI 支出持續，資金回流。</li>
+        <li>SoFi 的 Liz Thomas 則提醒「AI 交易還有下跌空間」。</li>
+      </ul><p class="trig">觸發條件：聯準會釋出暫停升息訊號。</p></article>
+    </div>
+    <div class="note warn">截至 12/16，輝達暫停對中國出貨僅有路透引述匿名消息，輝達未證實；12/15 美股收盤數字多來自搜尋摘要，以官方資料為準。</div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>美光財報（12/17）</b>：記憶體需求與報價。</li>
+      <li><b>盧特尼克作證（12/17）</b>：晶片出口政策方向。</li>
+      <li><b>AI 公司信用違約交換</b>：融資壓力指標。</li>
+      <li><b>甲骨文 RPO</b>：下一季是否恢復成長。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 各產業影響</div>
+      <h2>雲端服務、GPU、記憶體、資料中心：各有各的壓力</h2>
+      <p>股價取自 Stock Analysis；影響說明含推論。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>雲端服務</h3><span class="tag good">需求強</span></div><p>甲骨文 OCI 年增 146%，新簽 420 億美元合約。</p><div class="data">甲骨文 12/15 +9.86%</div></article>
+      <article class="card"><div class="top"><h3>GPU</h3><span class="tag bad">多重壓力</span></div><p>出口調查、中國出貨暫停、黃仁勳去留不確定。</p><div class="data">輝達兩日 −6.5%</div></article>
+      <article class="card"><div class="top"><h3>社群與廣告</h3><span class="tag bad">競爭</span></div><p>Google Gemini 改版衝擊 Meta 的 AI 助理。</p><div class="data">Meta 12/14 −4.03%</div></article>
+      <article class="card"><div class="top"><h3>半導體設備</h3><span class="tag bad">下跌</span></div><p>英特爾、德儀、高通約 −5%，應材 −4%（Investopedia）。</p><div class="data">費半 ETF −3.28%</div></article>
+      <article class="card"><div class="top"><h3>記憶體</h3><span class="tag">等財報</span></div><p>美光 12/17 公布財報，市場預估每股盈餘 38.28 美元。</p><div class="data">美光 12/14 −2.26%</div></article>
+      <article class="card"><div class="top"><h3>資料中心</h3><span class="tag bad">融資卡關</span></div><p>Nscale 曾尋求輝達擔保，並與 Applied Digital 涉訟（Newsquawk 引述紐時、金融時報）。</p><div class="data">CoreWeave CDS 逾 1,000 基點（10 月）</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 09 taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 對台灣的影響</div>
+      <h2>台股 12/15 再跌 926 點，投信賣得比外資兇</h2>
+      <p>「現在看得到的影響」為報導事實；「接下來要注意」為推論。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>指數：</b>12/15 收 36,102.06 點，跌 926.11 點（−2.50%），盤中最低 35,980.87 點；成交 6,020 億元（經濟日報、NOWnews）。</li>
+        <li><b>台積電：</b>收 2,000 元（−2.44%），盤中 1,995 元，中央社稱一度跌破 2,000 元。</li>
+        <li><b>法人：</b>三大法人賣超 298.43 億元，投信 −213.99 億、外資 −89.77 億、自營商 +5.33 億。</li>
+        <li><b>甲骨文效應：</b>經濟日報稱財報讓 AI 供應鏈「鬆口氣」，但台股相關股當天仍收黑。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>伺服器訂單：</b>甲骨文資本支出 900～950 億美元不變，台灣伺服器與零組件廠的訂單基本面仍在。</li>
+        <li><b>中國出貨：</b>若輝達暫停對中國出貨屬實，台灣代工的相關板卡與伺服器出貨可能減少。</li>
+        <li><b>投信動向：</b>投信大賣可能與年底結帳、ETF 贖回有關，需觀察是否持續。</li>
+        <li><b>市場解讀：</b>Newtalk 引述楊惠宇：「台股呈現基本面與技術面脫鉤的現象。」</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 新聞重點比較</div>
+      <h2>同一份財報，有人看「訂單首降」，有人看「雲端暴增」</h2>
+      <p>CNBC 先強調 RPO 低於預期，隔天改寫「分析師喝采、股價大漲 10%」；台灣媒體以「AI 鏈鬆口氣」為主軸。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>CNBC（12/14）</td><td>RPO 低於預期</td><td>微軟未續約、政府新規</td></tr>
+          <tr><td>CNBC（12/15）</td><td>股價大漲 10%</td><td>分析師稱「烏雲開始散去」</td></tr>
+          <tr><td>Yahoo Finance</td><td>財報優於預期</td><td>新簽 Google、Meta 合約</td></tr>
+          <tr><td>財星</td><td>AI 舉債潮乾涸</td><td>違約機率 29%、傳染風險</td></tr>
+          <tr><td>路透（CNBC 轉載）</td><td>輝達暫停中國出貨</td><td>逾 350 億美元訂單</td></tr>
+          <tr><td>經濟日報</td><td>AI 鏈鬆口氣</td><td>資本支出約 310 億美元</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>盤後漲幅</td><td>+0.57%（Investing.com）、約 +1%（CNBC）</td><td>「一度漲逾 6%」（經濟日報）</td><td>讀取時點不同。</td></tr>
+          <tr><td>RPO 解讀</td><td>年增 1,150 億美元</td><td>季減約 4%</td><td>比較基準不同，兩者皆正確。</td></tr>
+          <tr><td>今年跌幅</td><td>約 43%</td><td>約 44%</td><td>CNBC 不同文章。</td></tr>
+          <tr><td>12/14 標普跌幅</td><td>−1.15%</td><td>−1.17%（Newsquawk）</td><td>收盤資料源不同。</td></tr>
+          <tr><td>季度資本支出</td><td>308 億美元（Investing.com）</td><td>約 310 億美元（經濟日報）</td><td>新聞稿未列，媒體推算。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下公開資料，資料截至 2026 年 12 月 16 日（台灣時間）。甲骨文官網拒絕讀取，改用 SEC 文件；12/15 美股收盤與核心 PPI 僅見搜尋摘要；信用違約交換利差為 10 月資料。</p>
+    </div>
+    <ol class="sources">
+      <li><a href="https://www.sec.gov/Archives/edgar/data/0001341439/000119312526495937/orcl-ex99_1.htm" target="_blank" rel="noopener">甲骨文新聞稿（SEC 8-K 附件 99.1）（12/14）</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html" target="_blank" rel="noopener">CNBC — Oracle Q2 earnings report 2027（12/14）</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/15/oracle-stock-earnings.html" target="_blank" rel="noopener">CNBC — Oracle pops 10% as analysts applaud earnings momentum（12/15）</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/oracle-stock-climbs-q2-earnings-215354095.html" target="_blank" rel="noopener">Yahoo Finance — Oracle stock climbs as Q2 earnings top estimates（12/15）</a></li>
+      <li><a href="https://www.investing.com/news/company-news/oracle-q2-fy27-slides-cloud-infrastructure-surges-146-beats-estimates-93CH-5086064" target="_blank" rel="noopener">Investing.com — Oracle Q2 FY27 slides（12/14）</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dow-p-133813134.html" target="_blank" rel="noopener">Investopedia（Yahoo Finance）— Markets News, Dec. 14, 2026</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/14/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC — Stock market today live updates（12/14）</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/15/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC — Stock market today live updates（12/15）</a></li>
+      <li><a href="https://www.newsquawk.com/headlines/newsquawk-us-market-wrap---stocks-slide-and-treasuries-gain-amid-lingering-ai-concerns-ahead-of-ppi" target="_blank" rel="noopener">Newsquawk — US Market Wrap（12/14）</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/15/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say.html" target="_blank" rel="noopener">路透（CNBC 轉載）— Nvidia halts China shipments of several AI chips（12/15）</a></li>
+      <li><a href="https://fortune.com/2026/12/12/ai-debt-boom-hyperscaler-bond-stock-offerings-fed-rate-hikes-credit-bust-contagion-circular-financing/" target="_blank" rel="noopener">財星 — The AI boom's debt bonanza is drying up（12/12）</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/ai-credit-default-insurance-costs-140727215.html" target="_blank" rel="noopener">Yahoo Finance — AI credit default insurance costs surge（10/15，背景）</a></li>
+      <li><a href="https://www.cna.com.tw/news/afe/202612150062.aspx" target="_blank" rel="noopener">中央社 — 美科技股重挫拖累，台積電一度破 2000 元（12/15）</a></li>
+      <li><a href="https://news.pchome.com.tw/finance/nownews/20261215/index-79731318649518207003.html" target="_blank" rel="noopener">NOWnews（PChome）— 台股終場重挫 926 點（12/15）</a></li>
+      <li><a href="https://udn.com/news/story/7251/9941506" target="_blank" rel="noopener">經濟日報 — 投信砍 213 億，三大法人賣超 298 億（12/15）</a></li>
+      <li><a href="https://newtalk.tw/news/view/2026-12-15/1077007" target="_blank" rel="noopener">Newtalk — 台股開盤賣壓出籠（12/15）</a></li>
+      <li><a href="https://money.udn.com/money/story/5612/9942385" target="_blank" rel="noopener">經濟日報 — 甲骨文財報亮麗，AI 鏈鬆口氣（12/16）</a></li>
+      <li><a href="https://admiralmarkets.com/analytics/traders-blog/micron-earnings-17-december-2026" target="_blank" rel="noopener">Admiral Markets — Micron Earnings 17 December 2026</a></li>
+      <li><a href="https://stockanalysis.com/stocks/orcl/history/" target="_blank" rel="noopener">Stock Analysis — ORCL、NVDA、META 與相關美股歷史價格</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 16 日（台灣時間）。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+    var STOCKS = [
+    {l:'甲骨文（12/15）', s:'108.32 美元，財報後', v:9.86},
+    {l:'甲骨文', s:'98.60 美元', v:1.46},
+    {l:'Anthropic', s:'123.21 美元', v:1.29},
+    {l:'長天期美債 TLT', s:'82.34 美元', v:0.68},
+    {l:'Alphabet', s:'266.59 美元', v:-0.84},
+    {l:'標普 500 ETF', s:'697.43 美元', v:-1.11},
+    {l:'那斯達克 100 ETF', s:'631.80 美元', v:-1.37},
+    {l:'美光', s:'739.65 美元', v:-2.26},
+    {l:'台積電 ADR', s:'323.20 美元', v:-2.35},
+    {l:'微軟', s:'428.19 美元', v:-2.66},
+    {l:'AMD', s:'408.50 美元', v:-2.80},
+    {l:'輝達', s:'123.62 美元', v:-3.07},
+    {l:'費半 ETF SOXX', s:'129.36 美元', v:-3.28},
+    {l:'輝達（12/15）', s:'119.22 美元，今年新低', v:-3.56},
+    {l:'Meta', s:'659.14 美元', v:-4.03}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

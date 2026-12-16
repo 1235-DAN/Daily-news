@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>輝達延後季報與台股重挫解讀</title>
+<meta name="description" content="輝達 2026 年 12 月 4 日申請延後提交季報（10-Q），揭露內控重大缺失並重新評估台灣管制產品出貨；台股 12 月 7 日重挫 2,077 點、史上第 4 大跌點並失守年線。兩份證管會文件逐條看、台廠被點名與否認、AI 供應鏈各族群跌幅，以及審查結果的三種劇本。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#a8620c;
+  --accent-ink:#8a4f08;
+  --accent-wash:rgba(168,98,12,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#14110d;
+  --hero-ink:#f4f1ea;
+  --hero-ink-2:#a9a192;
+  --hero-accent:#e8a64c;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#e0a04a; --accent-ink:#ecb86e; --accent-wash:rgba(224,160,74,.14);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f0c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#e0a04a; --accent-ink:#ecb86e; --accent-wash:rgba(224,160,74,.14);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f0c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* single-series bars */
+.hbars{display:grid; gap:10px}
+.hbar{display:grid; grid-template-columns:9.5em minmax(60px,1fr) 4em; gap:12px; align-items:center; font-size:14px}
+.hbar .lab{color:var(--ink-2); line-height:1.3}
+.hbar .lab small{display:block; color:var(--muted); font-size:12px}
+.hbar .track{height:14px}
+.hbar .fill{height:100%; background:var(--accent); border-radius:0 4px 4px 0; min-width:3px}
+.hbar.muted-bar .fill{background:var(--neutral-bar)}
+.hbar.est .fill{opacity:.45}
+.hbar .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+  .hbar{grid-template-columns:7.5em minmax(50px,1fr) 3.5em; gap:8px; font-size:13px}
+  .stmt-row .v{font-size:15px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#filing">文件說了什麼</a></li>
+      <li><a class="link" href="#local">當事方影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">台股 · 輝達季報延遲 · 資料截至 2026 年 12 月 15 日（台灣時間）</p>
+      <h1>輝達延後交季報、重查台灣出貨：台股 12/7 重挫 2,077 點，史上第 4 大跌點、失守年線</h1>
+      <p class="lede">輝達 12 月 4 日（美國時間）向美國證管會申請延後提交季報（10-Q），理由包括內部控制有「重大缺失」、董事會正在獨立調查，以及「重新評估在台灣的部分管制產品出貨」。消息經週末發酵，台股 12 月 7 日加權指數收 38,886.28 點，跌 2,077.18 點（−5.07%），收在當天最低，跌破年線；台積電跌 120 元。輝達 12/9 在寬限期最後一天補交季報，說審查涉及「一個客戶」，罰款「可能重大」。</p>
+    </div>
+    <div class="stmt" aria-label="12 月 7 日台股">
+      <div class="k">12/7 加權指數</div>
+      <div class="range">−2,077<small>點</small></div>
+      <div class="was">收 38,886.28 點（−5.07%）· 史上收盤第 4 大跌點</div>
+      <div class="stmt-row">
+        <div><div class="v">−5.31%</div><div class="l">台積電，收 2,140 元</div></div>
+        <div><div class="v">−5.72%</div><div class="l">輝達 12/7 美股</div></div>
+        <div><div class="v">989 檔</div><div class="l">上市下跌家數</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>八個重點看懂這次輝達風暴</h2>
+      <p>一句話：問題不在輝達賺不賺錢，而在「管理層與出貨合不合規」；台股因為台灣客戶占輝達營收約 26%，首當其衝。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>延後的是季報，不是財報。</b>輝達第三季業績 11 月 17 日已公布；12/4 申請延後的是向證管會提交的 10-Q 正式文件，寬限期 5 天。</div></li>
+      <li><div><b>內控「重大缺失」。</b>輝達說高層沒有樹立適當的「高層基調」、沒有主動申報人際關係，舉報熱線的案件也沒有往上呈報。</div></li>
+      <li><div><b>重查台灣出貨。</b>原文：輝達正在「重新評估在台灣的部分管制產品出貨」是否符合美國法規。</div></li>
+      <li><div><b>美股先跌。</b>輝達 12/4 跌 7.81%、12/7 再跌 5.72%，收 130.87 美元；費半 ETF 兩天共跌約 10.5%（Stock Analysis）。</div></li>
+      <li><div><b>台股 12/7 重挫。</b>加權指數跌 2,077.18 點（−5.07%），中央社稱史上收盤第 4 大跌點；上市 989 檔下跌、僅 89 檔上漲。</div></li>
+      <li><div><b>權值股全倒。</b>台積電跌 120 元收 2,140 元（史上第 3 大跌點）；台達電、奇鋐跌停，日月光跌 6.39%。</div></li>
+      <li><div><b>12/9 補交季報。</b>10-Q 說審查涉及「一個客戶」，罰款「合理可能且可能重大」，金額無法估計；文件未點名任何台灣公司。</div></li>
+      <li><div><b>台廠否認。</b>華碩、仁寶 12/6 發重訊說出貨正常；技嘉 12/10 說未獲輝達通知是調查對象。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>從參院作證到延後交卷：三週內累積的三顆地雷</h2>
+      <p>第 1～3 點為報導事實，第 4 點含本報告推論。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>董事會獨立調查</h3><p>11 月 8 日起，輝達董事會針對執行長黃仁勳與前 Megaspeed 主管的關係、前執行副總 Ajay Puri 與前美超微業務主管的關係，以及可能的出口管制違規展開調查（12b-25 文件）。</p></div><div class="ev"><span class="tag">11/8 起</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>參院作證隔天爆雷</h3><p>黃仁勳 12/3 在參院銀行委員會被問到晶片走私；日經亞洲指出，延後申報正是作證後隔天。</p></div><div class="ev"><span class="tag">12/3 作證</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>過去報告「不應再被信賴」</h3><p>輝達 12/3 決定，2026 財年 10-K 的內控結論、資誠（PwC）的內控報告，以及前兩季 10-Q 的揭露控制結論都「不應再被信賴」；但財務數字本身沒有錯誤。</p></div><div class="ev"><span class="tag bad">內控失效</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>台灣為什麼最痛</h3><p>總部在台灣的客戶上季貢獻 303 億美元，占營收約 26%，前五大直接客戶占其中 91%（經濟日報）；出貨一旦被卡，台灣供應鏈訂單可能延後（推論）。</p></div><div class="ev"><span class="tag">占比 26%</span></div></div>
+    </div>
+    <div class="note">用考試來比喻：輝達的分數（營收）早就公布了，但交給教務處的正式成績單（10-Q）晚交，原因是監考流程（內控）出問題、還有幾份考卷（台灣出貨）要重新檢查。市場擔心的是「重查之後分數會不會變」（推論）。</div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>輝達</span><span><i class="g"></i>台灣與市場</span><span><i></i>預定時程</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-11-08</div><div class="what">輝達董事會啟動獨立調查。</div></li>
+        <li><div class="date">2026-11-17</div><div class="what">輝達公布第三季業績。</div></li>
+        <li class="geo"><div class="date">2026-11-27</div><div class="what">彭博追蹤一台 GB300 機櫃流向上海。</div></li>
+        <li class="key"><div class="date">2026-12-03</div><div class="what">黃仁勳參院作證；輝達認定過去內控結論不可信。</div></li>
+        <li class="key"><div class="date">2026-12-04</div><div class="what"><b>提交 12b-25 延後申報</b>，輝達跌 7.81%。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="geo"><div class="date">2026-12-06</div><div class="what">華碩、仁寶發重訊否認停止出貨。</div></li>
+        <li class="key"><div class="date">2026-12-07</div><div class="what"><b>台股重挫 2,077.18 點</b>，失守年線。</div></li>
+        <li class="key"><div class="date">2026-12-09</div><div class="what">輝達補交 10-Q，盤後漲 2.6%。</div></li>
+        <li class="geo"><div class="date">2026-12-10</div><div class="what">技嘉：未獲通知為調查對象。</div></li>
+        <li><div class="date">2027-01 中旬</div><div class="what">台積電法說會、AI 組裝廠月營收。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 filing -->
+<section id="filing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 文件說了什麼</div>
+      <h2>兩份證管會文件逐條看：12/4 延後通知與 12/9 季報</h2>
+      <p>引號內為文件原文的中文翻譯；來源為美國證管會 EDGAR，部分 10-Q 內容經 Implicator.ai、中央社轉述。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>文件</th><th>重點</th><th>市場解讀</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><b>12b-25（12/4）</b></td><td>季報無法「在不付出不合理努力或費用下」如期提交，將在 5 天寬限期內提交。</td><td>擔心延後代表數字要改。</td></tr>
+          <tr><td><b>12b-25（12/4）</b></td><td>內控有「重大缺失」，高層未主動申報關係，舉報未上呈。</td><td>治理風險升高。</td></tr>
+          <tr><td><b>12b-25（12/4）</b></td><td>「重新評估在台灣的部分管制產品出貨」是否符合美國法規。</td><td>台灣供應鏈被點名。</td></tr>
+          <tr><td><b>12b-25（12/4）</b></td><td>缺失沒有造成已發布財報的錯誤陳述。</td><td>數字本身沒錯。</td></tr>
+          <tr class="hl"><td><b>10-Q（12/9）</b></td><td>持續審查「涉及一個客戶」的部分台灣出貨；罰款「合理可能且可能重大」，目前無法估計，將自行申報違規。</td><td>範圍縮小到一個客戶，股價盤後反彈。</td></tr>
+          <tr><td><b>10-Q（12/9）</b></td><td>總部在台灣的客戶營收 303 億美元（一年前 138 億），占 1,158 億美元營收約 26%。</td><td>台灣曝險數字首度清楚。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note warn">截至 12/15，輝達的台灣出貨審查結果、可能罰款金額與董事會調查結論都尚未公布；文件沒有點名任何台灣公司，媒體對「一個客戶」的指認未獲證實。</div>
+  </div>
+</section>
+
+<!-- 04 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 對當事方的影響</div>
+      <h2>輝達市值蒸發、技嘉被點名、政府急著表態</h2>
+      <p>當事方包括輝達、被媒體點名的台灣伺服器廠，以及台美兩國政府。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">輝達兩日跌幅</div><div class="v">−13.1%</div><div class="d">150.57 → 130.87 美元</div></div>
+      <div class="tile"><div class="l">12/7 成交量</div><div class="v">3.26 億股</div><div class="d">高於 3 個月均量 64%</div></div>
+      <div class="tile"><div class="l">花旗目標價</div><div class="v">190 美元</div><div class="d">原 240 美元，維持買進</div></div>
+      <div class="tile"><div class="l">台灣客戶營收</div><div class="v">303 億美元</div><div class="d">約占 26%</div></div>
+      <div class="tile"><div class="l">三大法人 12/7</div><div class="v">−207.31 億</div><div class="d">外資 −107.07 億</div></div>
+      <div class="tile"><div class="l">新台幣 12/7</div><div class="v">32.955</div><div class="d">逆勢升 2.6 分</div></div>
+      <div class="tile"><div class="l">AI 伺服器成長</div><div class="v">36% → 約 30%</div><div class="d">TrendForce 下修 2027</div></div>
+      <div class="tile"><div class="l">訂單審查期</div><div class="v">4～8 週</div><div class="d">工商時報引業界</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>輝達</h3><ul class="plain">
+        <li>12/9 補交 10-Q，盤後漲 2.6%（自由財經）；Futurum 的 Daniel Newman 稱這份季報「好到不能再好」。</li>
+        <li>罰款金額、董事會調查與美方調查都還沒有結果。</li>
+      </ul></div>
+      <div class="card"><h3>技嘉</h3><ul class="plain">
+        <li>彭博 11/27 追蹤到一台技嘉製造的 GB300 機櫃出現在上海；技嘉說那是合法出口到馬來西亞的樣品。</li>
+        <li>董事長葉培城 12/10 稱嚴格遵守出口規定；當晚重訊稱未獲輝達通知是調查對象。</li>
+      </ul></div>
+      <div class="card"><h3>華碩、仁寶</h3><ul class="plain">
+        <li>金融時報 11 月報導輝達要求合作夥伴暫停出貨；兩家 12/6 發重訊否認，稱出貨正常。</li>
+        <li>華碩、技嘉、永擎自 11/19 起因美國新規暫停對 5 國的敏感 AI 伺服器出貨，協助客戶申請許可。</li>
+      </ul></div>
+      <div class="card"><h3>台灣政府</h3><ul class="plain">
+        <li>經濟部貿易署副署長胡啟娟 12/7 說，已有數件案件進入司法調查，並研究擴大先進晶片出口管制（公視）。</li>
+        <li>台灣 12/6 確認配合美方調查 AI 伺服器非法輸出（自由財經）。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 股價與市場反應</div>
+      <h2>AI 供應鏈一路倒：散熱、被動元件、記憶體跌得比台積電重</h2>
+      <p>圖為 12/7 單日漲跌（台股為台灣時間 12/7 收盤，輝達與台積電 ADR 為美國 12/7 收盤，Stock Analysis）；紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/7 台股與美股 AI 股單日漲跌</p>
+        <p class="chart-sub">台股以新台幣、美股以美元計</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>12/7 盤面紀錄</h3>
+        <ul class="plain small">
+          <li><b>開高走低：</b>開盤 40,456.67 點即為最高，收在最低 38,886.28 點。</li>
+          <li><b>成交值：</b>6,606.36 億元，比 12/4 少約 22%（理財周刊），屬「縮量重挫」。</li>
+          <li><b>跌破關卡：</b>40,000 點、11/30 低點 39,904 點與年線（約 39,977 點）。</li>
+          <li><b>千金股：</b>MoneyDJ 稱 16 檔千金股跌停，台光電、金像電、台燿、聯茂皆跌停。</li>
+          <li><b>夜盤：</b>台指期夜盤漲 312 點，站回 39,000 點。</li>
+          <li><b>12/8：</b>小漲 90.53 點至 38,976.81 點，外資再賣 249.46 億元。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 對世界的影響</div>
+      <h2>從「AI 賺多少」轉向「AI 晶片去了哪」</h2>
+      <p>第 1 張卡為報導事實，第 2、3 張含推論。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>美股與亞股</h3><ul class="plain small">
+        <li>12/7 標普 500 跌 1.02%、那斯達克跌 1.49%（Motley Fool）。</li>
+        <li>同日日、韓股跌幅都不到 1%，台股跌幅明顯較大（公視）。</li>
+      </ul></article>
+      <article class="card"><h3>出口管制加嚴</h3><ul class="plain small">
+        <li>美國調查走私晶片，供應鏈的「認識客戶」程序勢必加強（推論）。</li>
+        <li>中經院戴志言認為伺服器廠可能需要更深入的客戶查核（公視）。</li>
+      </ul></article>
+      <article class="card"><h3>公司治理</h3><ul class="plain small">
+        <li>全球最大市值之一的公司承認內控重大缺失，機構投資人對 AI 龍頭的治理要求會提高（推論）。</li>
+        <li>盛寶銀行 Charu Chanana 告訴彭博：輝達的問題正變成供應鏈風險，台灣尤其暴露。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 之後可能的影響</div>
+      <h2>三種劇本：審查結果決定台廠是虛驚還是缺貨兩個月</h2>
+      <p>以下劇本皆為本報告推論，不是預測，也不構成投資建議。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>罰款了事、出貨延後</h3><ul class="plain small">
+        <li>罰款由輝達承擔，台廠出貨因 4～8 週合規審查延後。</li>
+        <li>瀚亞投信姚宗宏：影響要到 2027 年 1 月才會明朗（鏡週刊）。</li>
+      </ul><p class="trig">觸發條件：審查限於「一個客戶」。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 擴大</div><h3>更多台廠被點名</h3><ul class="plain small">
+        <li>美方調查延伸到其他伺服器廠，訂單轉移或暫停。</li>
+        <li>台股 AI 族群評價進一步下修。</li>
+      </ul><p class="trig">觸發條件：司法調查起訴台灣公司或人員。</p></article>
+      <article class="card"><div class="prob">劇本 C · 虛驚</div><h3>審查很快結案</h3><ul class="plain small">
+        <li>輝達宣布審查完成、罰款有限。</li>
+        <li>啟發投顧容逸燊認為內控問題對台廠影響有限（中央社）。</li>
+      </ul><p class="trig">觸發條件：輝達或美方正式結案。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>輝達審查結果</b>：罰款金額與客戶身分。</li>
+      <li><b>台灣出口管制法制化</b>：經濟部研議中。</li>
+      <li><b>12 月、1 月月營收</b>：組裝廠是否出貨缺口。</li>
+      <li><b>台積電 1 月法說會</b>：AI 需求展望。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 各產業影響</div>
+      <h2>伺服器組裝首當其衝，散熱與電源反成法人首選</h2>
+      <p>12/7 股價取自 Stock Analysis 與鉅亨網；影響說明含推論。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>伺服器組裝</h3><span class="tag bad">審查衝擊</span></div><p>4～8 週合規審查可能延後出貨；工商時報稱鴻海、緯創未直接受影響。</p><div class="data">緯創 −4.27%、廣達 −2.96%</div></article>
+      <article class="card"><div class="top"><h3>晶圓代工</h3><span class="tag bad">權值重挫</span></div><p>台積電是 AI 晶片唯一代工，跟著輝達評價修正。</p><div class="data">台積電 −5.31%</div></article>
+      <article class="card"><div class="top"><h3>散熱與電源</h3><span class="tag bad">跌停</span></div><p>漲多的高價股賣壓最重，但瀚亞投信看好散熱、電源與 PCB 中長期。</p><div class="data">奇鋐 −9.98%、台達電 −10%</div></article>
+      <article class="card"><div class="top"><h3>PCB 與 CCL</h3><span class="tag bad">跌停</span></div><p>台光電、金像電、台燿、聯茂同步跌停。</p><div class="data">台光電 4,025 元跌停</div></article>
+      <article class="card"><div class="top"><h3>記憶體與被動元件</h3><span class="tag bad">跟跌</span></div><p>南亞科、國巨跌幅超過 6%。</p><div class="data">南亞科 −6.83%</div></article>
+      <article class="card"><div class="top"><h3>IC 設計服務</h3><span class="tag">跌幅較小</span></div><p>ASIC 客戶與輝達無關，跌幅相對溫和。</p><div class="data">世芯 −3.20%、創意 −4.01%</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 09 taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 對台灣的影響</div>
+      <h2>台股回到 11 月低點以下，國安基金擴編卡在立法院</h2>
+      <p>「現在看得到的影響」為報導事實；「接下來要注意」為推論。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>指數：</b>12/7 收 38,886.28 點，比 11/30 低點 39,904 點還低；12/11 再跌 2,065.73 點至 36,814.39 點。</li>
+        <li><b>法人：</b>12/7 三大法人賣超 207.31 億元；分析師葉育碩指外資賣超只有約 107 億，跌幅大與融資斷頭連鎖有關（搜尋摘要）。</li>
+        <li><b>政策：</b>立法院財委會 12/7 審國安基金擴編，12/14 召開公聽會；金管會 11/23 起的禁空令仍在。</li>
+        <li><b>新台幣：</b>12/7 收 32.955 元，盤中一度貶破 33 元。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>出貨缺口：</b>若審查期 4～8 週，12 月與 1 月組裝廠營收可能出現落差。</li>
+        <li><b>出口數據：</b>台灣對東南亞的伺服器出口若因許可制放慢，會反映在 2027 年初出口統計。</li>
+        <li><b>治理成本：</b>台廠可能需要增加出口合規人力與第三方查核費用。</li>
+        <li><b>投資人：</b>融資比重高的 AI 高價股，波動可能持續放大。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 新聞重點比較</div>
+      <h2>中文媒體寫「延後財報」，英文媒體寫「延後 10-Q」</h2>
+      <p>不少中文標題寫「延後財報」，容易誤解為業績延後公布；實際延後的是 10-Q 正式申報。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>日經亞洲</td><td>調查台灣出貨</td><td>作證隔天延後申報</td></tr>
+          <tr><td>Implicator.ai</td><td>罰款風險</td><td>台灣客戶 303 億美元</td></tr>
+          <tr><td>ABC News</td><td>壓線補交</td><td>市場焦慮等待文件</td></tr>
+          <tr><td>中央社</td><td>台股收盤紀錄</td><td>史上第 4 大跌點</td></tr>
+          <tr><td>工商時報</td><td>哪些台廠受影響</td><td>4～8 週合規審查</td></tr>
+          <tr><td>鏡週刊</td><td>出貨空窗</td><td>約 2 個月空窗期</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>延後什麼</td><td>「延後財報」（部分中文媒體）</td><td>延後 10-Q（12b-25 文件）</td><td>業績 11/17 已公布。</td></tr>
+          <tr><td>輝達 12/7 跌幅</td><td>−5.72%（Motley Fool）</td><td>約 6%（ABC）、約 7%（標題）</td><td>收盤價 vs 盤中低點。</td></tr>
+          <tr><td>年線位置</td><td>約 39,977 點</td><td>約 39,980 點、12/8 約 40,022 點</td><td>計算日不同。</td></tr>
+          <tr><td>被點名台廠</td><td>華碩、仁寶（重訊）</td><td>「和碩」（部分英文報導）</td><td>英文報導誤譯。</td></tr>
+          <tr><td>跌停家數</td><td>16 檔千金股跌停（MoneyDJ）</td><td>上市櫃合計 108 檔（未證實）</td><td>統計範圍不同。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下公開資料，資料截至 2026 年 12 月 15 日（台灣時間）。東森新聞網拒絕讀取；12/7 上市櫃跌停總家數未證實。</p>
+    </div>
+    <ol class="sources">
+      <li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm" target="_blank" rel="noopener">美國證管會 EDGAR — NVIDIA Form 12b-25（12/4）</a></li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm" target="_blank" rel="noopener">美國證管會 EDGAR — NVIDIA 10-Q（12/9）</a></li>
+      <li><a href="https://asia.nikkei.com/business/technology/artificial-intelligence/nvidia-probes-taiwan-shipments-delays-earnings-filing" target="_blank" rel="noopener">日經亞洲 — Nvidia probes Taiwan shipments, delays earnings filing（12/5）</a></li>
+      <li><a href="https://www.implicator.ai/nvidia-taiwan-deliveries-export-fines/" target="_blank" rel="noopener">Implicator.ai — Nvidia Warns of Material Export Fines Over Taiwan Deliveries</a></li>
+      <li><a href="https://abcnews.com/Business/nvidia-delayed-release-latest-quarterly-report/story?id=138751083" target="_blank" rel="noopener">ABC News — Nvidia releases latest quarterly report after delay（12/9）</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/stock-market-today-dec-7-225328092.html" target="_blank" rel="noopener">Motley Fool（Yahoo Finance）— Stock Market Today, Dec. 7</a></li>
+      <li><a href="https://www.ibtimes.com.au/nvidia-shares-fall-control-weaknesses-delayed-filing-1879982" target="_blank" rel="noopener">IBTimes — Citi Cuts Price Target to $190（12/8）</a></li>
+      <li><a href="https://focustaiwan.tw/business/202612100010" target="_blank" rel="noopener">Focus Taiwan — Gigabyte says it followed export rules（12/10）</a></li>
+      <li><a href="https://www.cna.com.tw/news/afe/202612070113.aspx" target="_blank" rel="noopener">中央社 — 台股跌 2077.18 點（12/7）</a></li>
+      <li><a href="https://www.cna.com.tw/news/afe/202612070143.aspx" target="_blank" rel="noopener">中央社 — 三大法人賣超台股 207.31 億元（12/7）</a></li>
+      <li><a href="https://news.cnyes.com/news/id/6682945" target="_blank" rel="noopener">鉅亨網 — 台股盤後：台積電跌 120 元（12/7）</a></li>
+      <li><a href="https://udn.com/news/story/6811/9922175" target="_blank" rel="noopener">經濟日報 — 輝達重查台灣出貨究竟查什麼（12/5）</a></li>
+      <li><a href="https://www.ctee.com.tw/news/20261207700040-439901" target="_blank" rel="noopener">工商時報 — 輝達嚴查台灣出貨，台鏈誰會受影響（12/7）</a></li>
+      <li><a href="https://www.moneyweekly.com.tw/ArticleData/Info/Article/268218" target="_blank" rel="noopener">理財周刊 — 台股縮量重挫 2,077 點失守年線（12/7）</a></li>
+      <li><a href="https://news.pts.org.tw/article/839022" target="_blank" rel="noopener">公視新聞 — 台股重挫 2077 點跌破年線（12/7）</a></li>
+      <li><a href="https://ec.ltn.com.tw/article/breakingnews/5668384" target="_blank" rel="noopener">自由財經 — 輝達財報壓線補交，盤後上漲 2.6%（12/10）</a></li>
+      <li><a href="https://tw.news.yahoo.com/輝達出口管制審查-技嘉-未獲通知為調查對象-102954978.html" target="_blank" rel="noopener">中央社（Yahoo 新聞）— 技嘉：未獲通知為調查對象（12/10）</a></li>
+      <li><a href="https://mirrormedia.mg/story/20261212-185mon-120818" target="_blank" rel="noopener">鏡週刊 — 輝達重審訂單恐卡出貨 2 個月（12/13）</a></li>
+      <li><a href="https://stockanalysis.com/stocks/nvda/history/" target="_blank" rel="noopener">Stock Analysis — NVDA、TSM、SOXX 與台股個股歷史價格</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 15 日（台灣時間）。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+    var STOCKS = [
+    {l:'聯發科', s:'3,725 元', v:-3.25},
+    {l:'世芯-KY', s:'4,085 元', v:-3.20},
+    {l:'廣達', s:'262 元', v:-2.96},
+    {l:'鴻海', s:'214 元', v:-4.04},
+    {l:'緯創', s:'157 元', v:-4.27},
+    {l:'元大台灣 50', s:'91.65 元', v:-4.93},
+    {l:'台積電 ADR（美股）', s:'340.80 美元', v:-4.91},
+    {l:'台積電', s:'2,140 元', v:-5.31},
+    {l:'輝達（美股）', s:'130.87 美元', v:-5.72},
+    {l:'國巨', s:'360.5 元', v:-6.12},
+    {l:'日月光投控', s:'542 元', v:-6.39},
+    {l:'南亞科', s:'334 元', v:-6.83},
+    {l:'智邦', s:'1,455 元', v:-7.03},
+    {l:'奇鋐', s:'2,570 元', v:-9.98},
+    {l:'台達電', s:'1,080 元', v:-10.00}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
