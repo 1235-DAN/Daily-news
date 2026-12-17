@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台股美股反彈解讀</title>
+<meta name="description" content="美股 2026 年 12 月 16 日晶片股大漲、標普 500 漲 1.17%，台股 12/17 跟漲 1,400.71 點收 38,267.23 點、兩天彈回 2,165 點；蘋果美光 85 億美元協議、川習晚宴晶片說法、外資仍賣超、投信撐盤，以及盤後央行升息半碼的影響與三種劇本。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#1f7a5a;
+  --accent-ink:#17614a;
+  --accent-wash:rgba(31,122,90,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#0e1311;
+  --hero-ink:#f3f4f0;
+  --hero-ink-2:#9fa8a2;
+  --hero-accent:#6fd0a6;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#43b58a; --accent-ink:#6fd0a6; --accent-wash:rgba(67,181,138,.14);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#101513;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#43b58a; --accent-ink:#6fd0a6; --accent-wash:rgba(67,181,138,.14);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#101513;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* single-series bars */
+.hbars{display:grid; gap:10px}
+.hbar{display:grid; grid-template-columns:9.5em minmax(60px,1fr) 4em; gap:12px; align-items:center; font-size:14px}
+.hbar .lab{color:var(--ink-2); line-height:1.3}
+.hbar .lab small{display:block; color:var(--muted); font-size:12px}
+.hbar .track{height:14px}
+.hbar .fill{height:100%; background:var(--accent); border-radius:0 4px 4px 0; min-width:3px}
+.hbar.muted-bar .fill{background:var(--neutral-bar)}
+.hbar.est .fill{opacity:.45}
+.hbar .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+  .hbar{grid-template-columns:7.5em minmax(50px,1fr) 3.5em; gap:8px; font-size:13px}
+  .stmt-row .v{font-size:15px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#cbc">央行升息</a></li>
+      <li><a class="link" href="#local">當事方影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">台股・美股 · 12 月 16～17 日反彈 · 資料截至 2026 年 12 月 17 日 20:10（台灣時間）</p>
+      <h1>美股晶片股大漲 6%、台股兩天彈 2,165 點：反彈靠的是投信與記憶體，外資仍在賣</h1>
+      <p class="lede">美股 12 月 16 日（美東時間）標普 500 漲 1.17%、那斯達克漲 1.48%，費城半導體指數漲近 6%，是 11/27 以來最好的一天；導火線是蘋果與美光簽下 85 億美元記憶體協議，加上中國外交部說川普願意多賣晶片給中國。台股 12/17 跟漲 1,400.71 點（+3.80%）收 38,267.23 點，兩天合計彈回 2,165 點；但外資當天仍賣超 96.22 億元，撐盤的是投信的 168.78 億元。收盤後央行宣布升息半碼，新台幣收 33.12 元、逾 3 週新低。</p>
+    </div>
+    <div class="stmt" aria-label="12 月 17 日加權指數">
+      <div class="k">12/17 加權指數</div>
+      <div class="range">+1,401<small>點</small></div>
+      <div class="was">收 38,267.23 點（+3.80%）· 兩天合計 +2,165 點</div>
+      <div class="stmt-row">
+        <div><div class="v">+1.17%</div><div class="l">標普 500（12/16）</div></div>
+        <div><div class="v">+168.8 億</div><div class="l">投信買超</div></div>
+        <div><div class="v">−96.2 億</div><div class="l">外資賣超</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>八個重點看懂這波台美股反彈</h2>
+      <p>一句話：美國晶片股的好消息一夜傳到台北，但資金面還沒翻多，這是「跌深反彈」還是「止跌」，要看外資什麼時候回來。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>美股 12/16 全面收紅。</b>標普 500 收 6,974.08 點（+1.17%）、那指 23,448.50 點（+1.48%）、道瓊 47,916.42 點（+0.43%）；標普是 11/27 以來最大漲幅。</div></li>
+      <li><div><b>晶片股是主角。</b>AMD +9.30%、美光 +7.87%、輝達 +3.41%、台積電 ADR +5.04%；晶片股貢獻標普漲幅約 53 個基點（約 0.53 個百分點）。</div></li>
+      <li><div><b>兩個利多。</b>蘋果與美光簽 85 億美元記憶體協議（CNBC）；中國外交部稱川普 12/15 晚宴表示願對中國出口更多晶片，白宮說政策「沒有改變」。</div></li>
+      <li><div><b>台股 12/17 大漲 1,400.71 點。</b>收 38,267.23 點（+3.80%），盤中最高 38,411.45 點；上市 853 家上漲、196 家下跌。</div></li>
+      <li><div><b>兩天彈回 2,165 點。</b>12/16 先漲 764.46 點（+2.12%），台新投顧黃文清稱為「破底翻」。</div></li>
+      <li><div><b>記憶體與 PCB 領漲。</b>華邦電、欣興漲停，南亞科 +5.83%、台達電 +6.59%、台積電 +3.47% 收 2,090 元。</div></li>
+      <li><div><b>外資還在賣。</b>三大法人買超 129.5 億元，但外資賣超 96.22 億元，投信買超 168.78 億元。</div></li>
+      <li><div><b>盤後央行升息半碼。</b>重貼現率升到 2.125%、18 年新高，12/18 生效；新台幣收 33.12 元、貶 2.2 分。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>連跌之後，美國晶片股先找到兩個買進理由</h2>
+      <p>第 1～3 點為報導事實，第 4 點含本報告推論。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>蘋果加碼美國記憶體</h3><p>蘋果 12/16 宣布與美光簽 85 億美元協議，由美光維吉尼亞廠為蘋果自研數據機生產特殊記憶體，2028 年投產、支撐 3,100 多個工作；美光當天漲 7.87% 收 801.79 美元（CNBC、Stock Analysis）。</p></div><div class="ev"><span class="tag">美光 +7.87%</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>川習晚宴談晶片</h3><p>川普與習近平 12/15 晚在佛州多拉爾共進約 2.5 小時晚宴；中國外交部說川普表示美國「願意向中國出口更多晶片」。白宮官員回應「晶片與半導體出口政策沒有改變」（華盛頓時報、CNN）。</p></div><div class="ev"><span class="tag">未獲白宮證實</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>跌得夠深</h3><p>12/16 前，標普 500 本週已連跌兩天（−1.15%、−1.30%），12 月以來跌逾 5%，距 10/6 歷史高點 7,818.93 點低約 11%（Portfolio Terminal）。</p></div><div class="ev"><span class="tag">12 月 −5.05%</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>台股為什麼跟得特別兇</h3><p>台股前十大市值多數是 AI 與半導體股；前一晚費半漲近 6%、台積電 ADR 漲 5.04%，台股開盤就有補漲壓力；12/16 才剛「破底翻」，反彈空間也比美股大（推論）。</p></div><div class="ev"><span class="tag">台積電 ADR +5.04%</span></div></div>
+    </div>
+    <div class="note">把股市想成彈簧：連壓幾天、壓得越深，一放手彈得越高。12/16 美國晶片股的好消息就是「放手」那一下；但彈簧會不會再被壓回去，要看賣壓（外資）是不是真的停了（推論）。</div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>台股</span><span><i class="g"></i>美國與政策</span><span><i></i>後續</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-12-15</div><div class="what">台股收 36,102.06 點；美股標普當天再跌 1.30%。</div></li>
+        <li class="geo"><div class="date">2026-12-15 晚（美）</div><div class="what">川習多拉爾晚宴，中方稱川普願多賣晶片。</div></li>
+        <li class="key"><div class="date">2026-12-16</div><div class="what">台股「破底翻」，收漲 764.46 點（+2.12%）。</div></li>
+        <li class="geo"><div class="date">2026-12-16（美）</div><div class="what">蘋果、美光宣布 85 億美元協議；標普 +1.17%、費半漲近 6%。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-12-17 13:30</div><div class="what"><b>台股收漲 1,400.71 點</b>，收 38,267.23 點。</div></li>
+        <li class="geo"><div class="date">2026-12-17 盤後</div><div class="what">央行升息半碼、放寬 4 項房市管制，12/18 生效。</div></li>
+        <li><div class="date">2026-12-17（美）</div><div class="what">商務部長盧特尼克赴參院作證；盤後美光財報。</div></li>
+        <li><div class="date">2027-01-10</div><div class="what">美中關稅休兵到期（Swingfolio 引 Kiplinger）。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 central bank -->
+<section id="cbc">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 收盤後的央行升息</div>
+      <h2>台股收盤後央行才宣布升息半碼：12/17 的漲勢還沒反映這件事</h2>
+      <p>台股 13:30 收盤，央行理監事會決議在下午記者會公布（聯合報 16:53 起報導），所以 12/17 的漲幅與這次升息無關。</p>
+    </div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>項目</th><th>升息前</th><th>升息後（12/18 起）</th></tr></thead>
+        <tbody>
+          <tr><td>重貼現率</td><td class="num">2.000%</td><td class="num">2.125%</td></tr>
+          <tr><td>擔保放款融通利率</td><td class="num">2.375%</td><td class="num">2.500%</td></tr>
+          <tr><td>短期融通利率</td><td class="num">4.250%</td><td class="num">4.375%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>央行怎麼說</h3><ul class="plain">
+        <li>理事一致同意升息半碼（0.125 個百分點），理由是通膨壓力擴散、明年景氣仍強，要「防範第二輪通膨效應」（中央社、今周刊）。</li>
+        <li>總裁楊金龍定調為「預防性升息」，「尚難斷言步入升息循環」，之後逐季觀察（中央社）。</li>
+        <li>預估 2026 年 CPI 年增 2.03%～2.07%、2027 年 1.83%～2.02%（今周刊）。</li>
+      </ul></div>
+      <div class="card"><h3>和股市、匯市的關係</h3><ul class="plain">
+        <li>楊金龍說新台幣走貶「主要的原因還不是利差」，而是外資在台股獲利了結後匯出（今周刊）。</li>
+        <li>同時放寬 4 項房市信用管制，包括取消自然人第 2 戶貸款成數上限（中央社）。</li>
+        <li>升息讓借錢買股、房貸族的成本略增，但幅度只有 0.125 個百分點；放寬房貸管制可抵銷部分衝擊（推論）。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 對當事方的影響</div>
+      <h2>投信撐盤、外資轉賣，股匯走勢不同調</h2>
+      <p>當事方包括台股三大法人、投資人、美國晶片公司與央行。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">外資及陸資</div><div class="v">−96.22 億</div><div class="d">元，12/17</div></div>
+      <div class="tile"><div class="l">投信</div><div class="v">+168.78 億</div><div class="d">元</div></div>
+      <div class="tile"><div class="l">自營商</div><div class="v">+56.94 億</div><div class="d">元</div></div>
+      <div class="tile"><div class="l">成交值</div><div class="v">7,366.66 億</div><div class="d">元</div></div>
+      <div class="tile"><div class="l">櫃買指數</div><div class="v">+4.37%</div><div class="d">收 303.62 點</div></div>
+      <div class="tile"><div class="l">新台幣</div><div class="v">33.12</div><div class="d">貶 2.2 分</div></div>
+      <div class="tile"><div class="l">標普 500</div><div class="v">6,974.08</div><div class="d">12/16 +1.17%</div></div>
+      <div class="tile"><div class="l">VIX 恐慌指數</div><div class="v">23.77</div><div class="d">12/16 −6.42%</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>外資</h3><ul class="plain">
+        <li>12/17 轉為賣超 96.22 億元，減碼主動式 ETF 與金融股，賣超第一名是統一台股增長主動式 ETF，約 2.81 萬張（中央社）。</li>
+        <li>匯銀人士說外資仍在匯出，央行尾盤進場調節（中央社）。</li>
+      </ul></div>
+      <div class="card"><h3>投信與自營商</h3><ul class="plain">
+        <li>投信單日買超 168.78 億元，是當天最大買盤；自營商買超 56.94 億元（中央社）。</li>
+        <li>成交量前五名全是 ETF，包括元大台灣 50 正 2 與反 1（中央社）。</li>
+      </ul></div>
+      <div class="card"><h3>美國晶片公司</h3><ul class="plain">
+        <li>美光拿到蘋果長約，盤後 12/17（美東時間）公布財報（Swingfolio）。</li>
+        <li>Jabil 財報優於預期並上調財測，大漲 20.99%，2009 年 3 月以來最好的一天（Swingfolio）。</li>
+      </ul></div>
+      <div class="card"><h3>央行</h3><ul class="plain">
+        <li>收盤後升息半碼，終結連 10 季按兵不動（聯合報）。</li>
+        <li>匯銀人士認為升息對新台幣「影響應該不太大」，短線看 33～33.2 元（中央社）。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 股價與市場反應</div>
+      <h2>記憶體兩地同步大漲，蘋果是少數下跌的大型科技股</h2>
+      <p>圖為單日漲跌：美股為 12/16 收盤、台股為 12/17 收盤（Stock Analysis，台股 12/17 為 13:30 延遲報價，與中央社核對一致）；紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">美股 12/16、台股 12/17 單日漲跌</p>
+        <p class="chart-sub">美股以美元計、台股以新台幣計</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>盤面紀錄</h3>
+        <ul class="plain small">
+          <li><b>台股走勢：</b>開盤 37,487.85 點即當日最低，盤中最高 38,411.45 點、漲逾 1,544 點（中央社）。</li>
+          <li><b>類股：</b>電子 +4.02%、半導體 +3.7%、航運 +3.33%；食品類小跌 0.63%（中央社）。</li>
+          <li><b>漲停：</b>華邦電、南亞、台玻、欣興、景碩、啟碁、穩懋、京元電子等 12 檔（周刊王）；高價股信驊、健策、穎崴亦漲停（中央社）。</li>
+          <li><b>欣興：</b>開盤約 8 分鐘就鎖漲停 656 元，11 月營收 197.5 億元、年增 71.1% 創新高（台灣好新聞、周刊王）。</li>
+          <li><b>美股類股：</b>科技類 +2.99% 最強，非必需消費 −0.29% 最弱；SanDisk +11.87%（Swingfolio）。</li>
+          <li><b>其他資產：</b>10 年期美債殖利率升到 4.895%、美元指數約 106.6，布蘭特原油漲 3.61%（Portfolio Terminal、Strategitz）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table class="stocks">
+        <thead><tr><th>指數 / 股票</th><th>收盤</th><th>單日</th><th>12/11→最新</th></tr></thead>
+        <tbody>
+          <tr><td>加權指數（12/17）</td><td class="num">38,267.23</td><td class="num up">+3.80%</td><td class="num">—</td></tr>
+          <tr><td>標普 500（12/16）</td><td class="num">6,974.08</td><td class="num up">+1.17%</td><td class="num">—</td></tr>
+          <tr><td>台積電（12/17）</td><td class="num">2,090 元</td><td class="num up">+3.47%</td><td class="num up">+3.98%</td></tr>
+          <tr><td>台積電 ADR（12/16）</td><td class="num">333.40 美元</td><td class="num up">+5.04%</td><td class="num up">+0.73%</td></tr>
+          <tr><td>輝達（12/16）</td><td class="num">123.28 美元</td><td class="num up">+3.41%</td><td class="num down">−3.33%</td></tr>
+          <tr><td>美光（12/16）</td><td class="num">801.79 美元</td><td class="num up">+7.87%</td><td class="num up">+5.95%</td></tr>
+          <tr><td>華邦電（12/17）</td><td class="num">112.5 元</td><td class="num up">+9.76%</td><td class="num up">+11.39%</td></tr>
+          <tr><td>元大台灣 50（12/17）</td><td class="num">89.95 元</td><td class="num up">+3.99%</td><td class="num up">+4.41%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">「12/11→最新」為本報告依 Stock Analysis 收盤自行計算：台股以 12/11 收盤對 12/17，美股以 12/11 收盤對 12/16。輝達即使反彈，仍比 12/11 低 3.33%。</div>
+  </div>
+</section>
+
+<!-- 06 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 對世界的影響</div>
+      <h2>晶片股帶頭，但歐股、黃金與比特幣沒跟上</h2>
+      <p>第 1 張卡為報導事實，第 2、3 張含推論。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>各市場 12/16</h3><ul class="plain small">
+        <li>韓國 ETF（EWY）+3.47%；歐股 STOXX 600 −0.89%（Strategitz、Eurasia Business News）。</li>
+        <li>黃金 ETF −1.19%、比特幣 ETF −3.54%（Portfolio Terminal）。</li>
+        <li>美元指數升到 106 以上，為去年 3 月初以來最高（中央社）。</li>
+      </ul></article>
+      <article class="card"><h3>晶片地緣政治</h3><ul class="plain small">
+        <li>中方說法若成真，美國對中國晶片出口可能放寬到「非頂級」等級；川普對路透說「非頂級晶片，我們很樂意」（CNN）。</li>
+        <li>但白宮說政策沒變，國會兩黨又想收緊管制，方向仍不明（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>利率環境</h3><ul class="plain small">
+        <li>10 年期美債殖利率當天升約 6 個基點，強勢美元讓亞洲貨幣承壓（Strategitz、中央社）。</li>
+        <li>聯準會、台灣央行都在升息，股市的反彈是在「錢變貴」的環境下發生（推論）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 07 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 之後可能的影響</div>
+      <h2>三種劇本：美光財報與外資動向決定反彈能走多遠</h2>
+      <p>以下劇本皆為本報告推論，不是預測，也不構成投資建議。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>反彈後震盪</h3><ul class="plain small">
+        <li>台股在 36,000～40,000 點之間來回，黃文清說上檔壓力先看 4 萬點（中央社）。</li>
+        <li>外資賣超縮小但還沒轉買。</li>
+      </ul><p class="trig">觸發條件：美光財報大致符合預期。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 反彈失敗</div><h3>回測 12/16 低點</h3><ul class="plain small">
+        <li>美光財報或盧特尼克作證出現利空，晶片股再度回落。</li>
+        <li>升息、強勢美元讓外資繼續匯出。</li>
+      </ul><p class="trig">觸發條件：美股晶片股回吐 12/16 漲幅。</p></article>
+      <article class="card"><div class="prob">劇本 C · 止跌回升</div><h3>站回 4 萬點</h3><ul class="plain small">
+        <li>記憶體需求強勁、美中晶片出口鬆綁獲白宮證實。</li>
+        <li>外資回補，台股本益比從約 12 倍回升（野村林浩詳說是 2022 年來最低）。</li>
+      </ul><p class="trig">觸發條件：外資連續買超。</p></article>
+    </div>
+    <div class="note warn">截至 12/17 20:10（台灣時間），美股 12/17 尚未開盤（台灣時間 22:30 開盤），美股期貨走勢未查到；美光第 1 季財報要到美東時間 12/17 收盤後才公布，台灣時間約 12/18 清晨。</div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>美光財報</b>：記憶體報價與 AI 需求的最新說法。</li>
+      <li><b>盧特尼克作證</b>：晶片出口與輝達海外銷售的政策訊號。</li>
+      <li><b>外資買賣超</b>：12/17 轉賣 96 億元後能否轉買。</li>
+      <li><b>新台幣</b>：33～33.2 元區間能否守住。</li>
+      <li><b>1/10 關稅休兵到期</b>：美中是否延長。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 各產業影響</div>
+      <h2>記憶體、PCB、電源最受惠，蘋果供應鏈反應平淡</h2>
+      <p>漲跌取自中央社、周刊王與 Stock Analysis；影響說明含推論。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>記憶體</h3><span class="tag">兩地齊漲</span></div><p>美光拿到蘋果長約、SanDisk 漲 11.87%；台股華邦電漲停、南亞科 +5.83%。記憶體缺貨讓買方願意簽長約，供應商議價力提高（推論）。</p><div class="data">華邦電 +9.76%</div></article>
+      <article class="card"><div class="top"><h3>PCB 與載板</h3><span class="tag">漲停</span></div><p>欣興 11 月營收年增 71.1%，AI 伺服器需要高階 ABF 載板；欣興、景碩漲停。</p><div class="data">欣興 +9.88%</div></article>
+      <article class="card"><div class="top"><h3>電源與散熱</h3><span class="tag">強彈</span></div><p>台達電漲 6.59% 收 1,035 元，站回千元；野村林浩詳看好晶片功耗上升帶動高階散熱。</p><div class="data">台達電 +6.59%</div></article>
+      <article class="card"><div class="top"><h3>晶圓代工</h3><span class="tag">跟漲</span></div><p>台積電漲 70 元收 2,090 元；ADR 前一晚漲 5.04%，台股只補漲一部分。</p><div class="data">台積電 +3.47%</div></article>
+      <article class="card"><div class="top"><h3>AI 伺服器組裝</h3><span class="tag">溫和</span></div><p>鴻海 +1.89%、廣達 +2.46%，漲幅落後大盤；輝達海外伺服器「只租不賣」的新模式引發接單疑慮（周刊王引野村）。</p><div class="data">廣達 +2.46%</div></article>
+      <article class="card"><div class="top"><h3>金融</h3><span class="tag">外資減碼</span></div><p>金融類漲 2.03%，但外資賣超名單中有凱基金等金融股；升息理論上有利銀行利差（推論）。</p><div class="data">金融 +2.03%</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 09 taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 對台灣的影響</div>
+      <h2>帳面回血一部分，但升息與弱勢新台幣同時到來</h2>
+      <p>「現在看得到的影響」為報導事實；「接下來要注意」為推論。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>股市：</b>兩天彈回 2,165 點，但盤中高點 38,411.45 點離 4 萬點仍差約 1,600 點（中央社）。</li>
+        <li><b>利率：</b>12/18 起重貼現率 2.125%，銀行房貸、信貸利率可能跟著微調（央行）。</li>
+        <li><b>匯率：</b>新台幣 33.12 元、逾 3 週新低，進口品與出國旅遊成本略升（中央社）。</li>
+        <li><b>評價：</b>野村林浩詳說台股未來 12 個月本益比約 12 倍，是 2022 年來最低（周刊王）。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>房貸族：</b>升息半碼，以 1,000 萬元房貸、20 年期估算，每月本息約多數百元；放寬第 2 戶貸款成數則讓換屋族較好借。</li>
+        <li><b>ETF 族：</b>0050 兩天漲約 5.8%，但成交量前幾名有正 2 與反 1，多空看法仍分歧。</li>
+        <li><b>出口商：</b>新台幣走弱對出口報價有利，但外資匯出若加速，央行可能持續調節。</li>
+        <li><b>年底消費：</b>股市回血有助信心，但升息與股市大幅波動可能讓家庭花錢更保守。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 新聞重點比較</div>
+      <h2>台灣媒體看「漲停股」，美國媒體看「晶片與蘋果」</h2>
+      <p>中央社著重收盤數據與法人；周刊王、台灣好新聞聚焦漲停個股；美國財經網站把功勞給晶片股與蘋果美光協議，部分分析師提醒是「死貓反彈」（Eurasia Business News 引 Seeking Alpha 的 Daniel Jones）。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>中央社</td><td>收盤、法人、匯率</td><td>外資轉賣超 96 億元、股匯不同調</td></tr>
+          <tr><td>周刊王（PChome）</td><td>12 檔漲停</td><td>台股本益比 2022 年來最低</td></tr>
+          <tr><td>台灣好新聞</td><td>欣興漲停鎖死</td><td>AI 伺服器帶動載板</td></tr>
+          <tr><td>CNBC</td><td>蘋果美光協議</td><td>美國製記憶體、2028 年投產</td></tr>
+          <tr><td>Swingfolio</td><td>晶片股貢獻漲幅</td><td>Jabil 大漲 21%、零售銷售</td></tr>
+          <tr><td>華盛頓時報、CNN</td><td>川習晚宴</td><td>中方說法與白宮否認政策改變</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>12/17 成交值</td><td>7,366.66 億元（中央社）</td><td>7,566.72 億元（台灣好新聞）、7,377.33 億元（周刊王）</td><td>統計時點不同，以中央社收盤數據為準。</td></tr>
+          <tr><td>漲停家數</td><td>12 檔（周刊王列名）</td><td>收盤 7 檔、盤中最多 10 檔（台灣好新聞）</td><td>是否含上櫃、統計範圍不同。</td></tr>
+          <tr><td>蘋果美光協議內容</td><td>生產數據機用特殊記憶體（CNBC）</td><td>「在美國製造記憶體晶片」（Eurasia Business News）</td><td>後者描述較籠統，以 CNBC 為準。</td></tr>
+          <tr><td>美股是「最好的一天」</td><td>標普 11/27 以來最大漲幅（Portfolio Terminal）</td><td>「數週來最好的一天」（Strategitz）</td><td>兩者一致，只是說法不同。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 11 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下公開資料，資料截至 2026 年 12 月 17 日 20:10（台灣時間）。美股 12/17 尚未開盤，期貨與美光財報未查到。</p>
+    </div>
+    <ol class="sources">
+      <li><a href="https://www.cna.com.tw/news/afe/202612170145.aspx" target="_blank" rel="noopener">中央社 — 台股漲 1400.71 點（12/17）</a></li>
+      <li><a href="https://www.cna.com.tw/news/afe/202612170159.aspx" target="_blank" rel="noopener">中央社 — 台股終場漲 1400 點收復 10 日線，台積電收 2090 元（12/17）</a></li>
+      <li><a href="https://www.cna.com.tw/news/afe/202612170178.aspx" target="_blank" rel="noopener">中央社 — 外資轉賣超 96 億元，減碼主動式 ETF 與金融股（12/17）</a></li>
+      <li><a href="https://www.cna.com.tw/news/afe/202612170291.aspx" target="_blank" rel="noopener">中央社 — 新台幣貶 2.2 分收 33.12 元（12/17）</a></li>
+      <li><a href="https://tw.stock.yahoo.com/news/%E6%AB%83%E8%B2%B7%E7%9B%A4%E5%BE%8C-%E6%BC%B212-7%E9%BB%9E-055639873.html" target="_blank" rel="noopener">中央社（Yahoo 股市）— 櫃買盤後漲 12.7 點、三大法人買賣超（12/17）</a></li>
+      <li><a href="https://news.pchome.com.tw/finance/m00361/20261217/index-79749376149377361003.html" target="_blank" rel="noopener">周刊王（PChome）— 台積漲 70 元台股反攻 1400 點，12 檔漲停（12/17）</a></li>
+      <li><a href="https://www.taiwanhot.net/news/1157402/AI%E8%82%A1%E5%8A%9B%E6%8C%BA%E5%8F%B0%E8%82%A117%E6%97%A5%E5%A4%A7%E6%BC%B21400%E9%BB%9E++%E6%AC%A3%E8%88%88%E7%BA%8C%E6%BC%B2%E7%9B%A4%E4%B8%AD%E6%BC%B2%E5%81%9C%E9%8E%96%E6%AD%BB" target="_blank" rel="noopener">台灣好新聞 — AI 股力挺台股大漲 1400 點，欣興漲停鎖死（12/17）</a></li>
+      <li><a href="https://www.cna.com.tw/news/afe/202612170338.aspx" target="_blank" rel="noopener">中央社 — 楊金龍定調預防性升息半碼（12/17）</a></li>
+      <li><a href="https://udn.com/news/story/7239/9946684" target="_blank" rel="noopener">聯合報 — 央行宣布升息半碼，終結利率連十凍結（12/17）</a></li>
+      <li><a href="https://www.businesstoday.com.tw/article/category/183017/post/202612170041/" target="_blank" rel="noopener">今周刊 — 央行升息半碼、信用管制鬆綁理由（12/17）</a></li>
+      <li><a href="https://portfolio-terminal.com/markets/stock-market-close/december-16-2026" target="_blank" rel="noopener">Portfolio Terminal — Stock Market Close December 16, 2026</a></li>
+      <li><a href="https://swingfolio.com/daily/us/2026-12-16/afternoon" target="_blank" rel="noopener">Swingfolio — US Close 16 December 2026</a></li>
+      <li><a href="https://strategitz.substack.com/p/global-markets-close-121626-chips" target="_blank" rel="noopener">Strategitz — Global Markets Close 12/16/26: Chips Lead the Best Day in Weeks</a></li>
+      <li><a href="https://eurasiabusinessnews.com/2026/12/17/stock-market-at-close-december-16-2026-nasdaq-jumps-1-5-as-micron-apple-deal-sparks-tech-rebound/" target="_blank" rel="noopener">Eurasia Business News — Nasdaq Jumps 1.5% as Micron-Apple Deal Sparks Tech Rebound（12/17）</a></li>
+      <li><a href="https://www.cnbc.com/2026/12/16/apple-micron-memory-deal.html" target="_blank" rel="noopener">CNBC — Apple announces $8.5 billion deal with Micron for memory（12/16）</a></li>
+      <li><a href="https://www.washingtontimes.com/news/2026/dec/16/us-willing-export-chips-china-beijing-says-trump-xi-meeting/" target="_blank" rel="noopener">華盛頓時報 — U.S. willing to export more chips to China, Beijing says（12/16）</a></li>
+      <li><a href="https://sg.news.yahoo.com/trump-told-xi-willing-export-131623430.html" target="_blank" rel="noopener">CNN（Yahoo 新加坡）— Little clarity on AI guardrails following Trump and Xi's dinner（12/17）</a></li>
+      <li><a href="https://stockanalysis.com/stocks/mu/history/" target="_blank" rel="noopener">Stock Analysis — 美股與台股個股歷史價格</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 17 日 20:10（台灣時間）。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+    var STOCKS = [
+    {l:'AMD（美）', s:'454.45 美元', v:9.30},
+    {l:'欣興', s:'656 元', v:9.88},
+    {l:'華邦電', s:'112.5 元', v:9.76},
+    {l:'美光（美）', s:'801.79 美元', v:7.87},
+    {l:'台達電', s:'1,035 元', v:6.59},
+    {l:'南亞科', s:'317.5 元', v:5.83},
+    {l:'台積電 ADR（美）', s:'333.40 美元', v:5.04},
+    {l:'元大台灣 50', s:'89.95 元', v:3.99},
+    {l:'台積電', s:'2,090 元', v:3.47},
+    {l:'輝達（美）', s:'123.28 美元', v:3.41},
+    {l:'博通（美）', s:'360.68 美元', v:3.07},
+    {l:'聯發科', s:'3,610 元', v:2.85},
+    {l:'廣達', s:'270.5 元', v:2.46},
+    {l:'鴻海', s:'216 元', v:1.89},
+    {l:'標普 500 ETF（美）', s:'696.15 美元', v:1.10},
+    {l:'蘋果（美）', s:'326.57 美元', v:-0.34}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
