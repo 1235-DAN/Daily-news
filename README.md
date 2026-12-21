@@ -11,6 +11,7 @@
 
 | 日期 | 主題 | 報告 |
 |------|------|------|
+| 2026-12-18 | Anthropic 不讓 Claude 幫人「造下一個 AI」：下一代 Opus 封鎖預訓練研究，自家內部卻不受限，矽谷喊出 #DeClaude | [`anthropic-pretraining-block-2026-12/`](anthropic-pretraining-block-2026-12/index.html) |
 | 2026-12-17 | 美股晶片股大漲 6%、台股兩天彈 2,165 點：反彈靠的是投信與記憶體，外資仍在賣 | [`tw-us-stocks-rally-2026-12-17/`](tw-us-stocks-rally-2026-12-17/index.html) |
 | 2026-12-17 | 國安基金護盤 41 天：指數仍低於進場日，操盤手說「點火沒人跟」，朝野同意把銀彈加倍到 1 兆元 | [`taiwan-stabilization-fund-2026-12/`](taiwan-stabilization-fund-2026-12/index.html) |
 | 2026-12-16 | 美國 4 州把 AI 當成「炸藥」來告：不要錢，要 OpenAI、阿里巴巴等 9 家公司的高風險模型先過獨立檢查才能訓練 | [`states-ai-lawsuit-2026-12/`](states-ai-lawsuit-2026-12/index.html) |
@@ -128,6 +129,10 @@
 | 2026-09-22 | 荷莫茲海峽封鎖：全球能源咽喉危機 | [`hormuz-2026-09/`](hormuz-2026-09/index.html) |
 | 2026-09-16 | 聯準會三年來首度升息至 3.75%–4.00% | [`fed-2026-09/`](fed-2026-09/index.html) |
 | 2026-09-09 | Apple 2026 發布會全景報告 | [`apple-2026/`](apple-2026/index.html) |
+
+### Anthropic 限制 Claude 協助預訓練研究解讀（anthropic-pretraining-block-2026-12）
+
+Anthropic 共同創辦人 Sam McCandlish 2026 年 12 月 18 日（美東）宣布，從下一代 Opus 起 Claude 將封鎖 LLM 預訓練資料、分詞器、模型架構、優化器與規模化研究，App 內被擋時自動改用較舊模型，Anthropic 內部研究模型不受限；同時下一次大型預訓練延後至少 6 週、測試 14 天等待期。報告解釋預訓練是什麼，並整理理由、#DeClaude 反彈、股價（ANT 12/18 大漲早於公告）與台灣影響（資料截至 12/21；報告由 Claude 協助整理，Claude 為新規對象，已於文中揭露）。詳見 [`anthropic-pretraining-block-2026-12/`](anthropic-pretraining-block-2026-12/index.html)。
 
 ### 台股美股反彈解讀（tw-us-stocks-rally-2026-12-17）
 

@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic 限制 Claude 協助預訓練研究解讀</title>
+<meta name="description" content="Anthropic 2026 年 12 月 18 日宣布，下一代 Opus 模型起，Claude 將封鎖大型語言模型預訓練研究（資料、分詞器、架構、優化器、規模化），內部模型不受限。本報告解釋什麼是預訓練、Anthropic 為何這樣做、#DeClaude 反彈、股市反應，以及對產業與台灣的影響。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#2a78d6;
+  --accent-ink:#1f62b3;
+  --accent-wash:rgba(42,120,214,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#0f1115;
+  --hero-ink:#f5f4f0;
+  --hero-ink-2:#a9a8a2;
+  --hero-accent:#7fb2f0;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#141518;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#141518;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#explain">預訓練是什麼</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">AI 解讀 · Anthropic 安全新規 · 資料截至 2026 年 12 月 21 日</p>
+      <h1>Anthropic 不讓 Claude 幫人「造下一個 AI」：下一代 Opus 封鎖預訓練研究，自家內部卻不受限，矽谷喊出 #DeClaude</h1>
+      <p class="lede">Anthropic 共同創辦人、負責任擴展長 Sam McCandlish 美東 2026 年 12 月 18 日（台灣時間 19 日）發文宣布：從下一代 Opus 模型開始，Claude 將封鎖大型語言模型（LLM）的「預訓練」研究，包括訓練資料、分詞器、模型架構、優化器與規模化，不論模型大小；被擋的請求在 Anthropic 自家 App 會自動改由較舊的 Claude 模型回答。理由是這類研究能大幅省下訓練所需晶片，一旦外流可能讓沒有安全措施的模型擴散、讓中國追上，也可能讓 AI 進步快過人類掌控。但 Anthropic 內部研究模型不受限，Hugging Face、輝達、馬斯克與 Meta 的楊立昆等人批評這是打壓競爭，#DeClaude（棄用 Claude）一天內出現 4,114 則貼文。接下來要看：下一代 Opus 何時推出、封鎖範圍是否擴大到強化學習，以及 OpenAI、Google 會不會跟進。</p>
+    </div>
+    <div class="stmt" aria-label="Anthropic 新規關鍵數字">
+      <div class="k">被封鎖的預訓練研究項目</div>
+      <div class="range">5<small>類</small></div>
+      <div class="was">資料、分詞器、架構、優化器、規模化 · 不限模型大小</div>
+      <div class="stmt-row">
+        <div><div class="v">≥6 週</div><div class="l">下一次大型預訓練延後</div></div>
+        <div><div class="v">14 天</div><div class="l">新模型用於研發前的等待期（測試中）</div></div>
+        <div><div class="v">4,114</div><div class="l">12/19 #DeClaude 相關貼文</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>9 個重點看懂 Anthropic 的「預訓練封鎖令」</h2>
+      <p>懶人包：Anthropic 擔心 AI 幫忙研發 AI 會失控、會幫到對手，所以把最核心的「造模型配方」研究擋在門外；批評者則認為這是拿安全當護城河。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>擋什麼：預訓練的 5 類研究。</b>McCandlish 12 月 18 日發文，下一代 Opus 起封鎖 LLM 預訓練資料、分詞器、模型架構、優化器與規模化研究，「不限模型大小」。</div></li>
+      <li><div><b>不擋什麼。</b>非 LLM 的機器學習（金融模型、推薦系統、詐騙偵測）不受影響；下一代 Opus 上大多數強化學習與 kernel（底層運算程式）工作也不擋，但強化學習之後可能加入。員工 Edwin Arbus 補充：微調現有模型不是目標，現有 Opus 5.5 仍可使用。</div></li>
+      <li><div><b>被擋會怎樣。</b>封鎖會讓使用者看得到；在 Anthropic App 內自動改由較舊的 Claude 回答，API 開發者可選擇加入這個備援。預設套用所有使用者，Anthropic 承認會誤擋部分正當研究。</div></li>
+      <li><div><b>模型本身也被「少教一點」。</b>從 Claude Fable 5.2 起，公開模型的訓練已刻意放慢在預訓練方法、架構與 kernel 上的進步；Anthropic 稱誠實度評分 1,137 對 1,118、幻覺與一般寫程式能力在誤差範圍內。</div></li>
+      <li><div><b>內部模型不受限。</b>Anthropic 自家研究用模型沒有這些限制，這是外界批評「雙重標準」的主要原因。</div></li>
+      <li><div><b>理由：省晶片的「算力倍增器」。</b>一個中等的改良可能讓同樣能力少用一半晶片，三個疊加就只需 1/8；Anthropic 擔心這類點子外流會繞過晶片出口管制，並稱美國頂尖實驗室領先中國最佳模型「很少超過 6～12 個月」。</div></li>
+      <li><div><b>配套：延後、等待、立法。</b>下一次大型預訓練延後至少 6 週（據報從 11 月延到 1 月）；測試新模型先等 14 天才用於能力研究；支持立法要求所有前沿業者等待約 60～90 天。</div></li>
+      <li><div><b>反彈很大。</b>Hugging Face 執行長 Delangue 稱「非常糟的決定」；輝達官方帳號貼黃仁勳影片：「限制研究讓我們困惑」；馬斯克說這類防護「波及範圍太大」；楊立昆喊「是時候 DeClaude 了」。TechCrunch 引述統計，374 則回應中 291 則反對、8 則支持。</div></li>
+      <li><div><b>股市：漲在公告之前。</b>Anthropic（ANT）12/18 大漲 12.78% 收 155.07 美元、市值首破 2 兆美元，主因是隔週一納入那斯達克 100 指數與分析師調升，公告在當天收盤後才發布；12/21 港股智譜、MiniMax 盤中上漲，Longbridge 歸因於需求可能轉向開源模型。</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="explain">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 預訓練是什麼</div>
+      <h2>先搞懂：「預訓練」就是讓 AI 讀完整座圖書館、學會猜下一個字</h2>
+      <p>大型語言模型的訓練分兩大階段。這次被封鎖的是第一階段，也是最花錢、最決定模型「底子」的階段。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>用學生來比喻</h3><ul class="plain small">
+        <li><b>預訓練（pretraining）</b>像讓學生從小讀遍所有書：模型讀進數兆個 token（字詞片段，中文約一個字、英文約 3/4 個單字），一直練習「猜下一個字」，猜錯就修正。數兆次之後，它學會文法、知識、推理模式和程式碼，成為「基礎模型」。</li>
+        <li><b>後訓練（post-training）</b>像畢業後的職前訓練：監督式微調（SFT）用範例對話教它回答格式，強化學習（RLHF／RL）教它有用、安全、會長時間推理。</li>
+        <li><b>這次封鎖</b>的是預訓練的「配方研究」；強化學習與微調大多仍可用 Claude 協助。</li>
+      </ul></div>
+      <div class="card"><h3>預訓練有多大、多貴</h3><ul class="plain small">
+        <li><b>Meta Llama 3.1 405B</b>：約 15.6 兆 token、最多約 1.6 萬張 H100 GPU（論文）。</li>
+        <li><b>DeepSeek-V3</b>：6,710 億參數（每次啟用 370 億）、14.8 兆 token、約 278.8 萬 H800 GPU 小時。</li>
+        <li><b>成長速度</b>：Epoch AI 估計前沿模型訓練算力自 2020 年起每年約成長 5 倍。</li>
+        <li><b>Claude</b>：Anthropic 首席科學官 Jared Kaplan 12 月 4 日表示，2026 年發布的 Claude 大多用不到 10²⁶ 次浮點運算。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">被封鎖的 5 類研究，各是什麼</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>白話解釋</th><th>為什麼重要</th></tr></thead>
+        <tbody>
+          <tr><td><b>預訓練資料</b></td><td>挑哪些文字、怎麼清洗、怎麼混合比例</td><td>同樣算力下，資料品質決定模型聰明程度</td></tr>
+          <tr><td><b>分詞器（tokenizer）</b></td><td>把文字切成 token 的規則</td><td>切得好，同樣長度能裝更多資訊、中文等語言更省成本</td></tr>
+          <tr><td><b>模型架構</b></td><td>神經網路的設計圖，例如混合專家（MoE）</td><td>DeepSeek-V3 只啟用約 5.5% 參數，就是架構省算力的例子</td></tr>
+          <tr><td><b>優化器</b></td><td>每次猜錯後「怎麼修正」的演算法</td><td>修得更快更穩，就能少花訓練時間</td></tr>
+          <tr><td><b>規模化（scaling）</b></td><td>模型大小、資料量、算力要怎麼搭配</td><td>Kaplan 2020 年「規模法則」與 2022 年 Chinchilla（每個參數約配 20 個 token）就是這類研究</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:16px">揭露：本報告由 Anthropic 開發的 AI 模型 Claude 協助整理，而 Claude 正是本次新規的對象。報告的事實以 Anthropic 官方文章與第三方報導為準，支持與批評雙方的說法並列呈現，不做立場判斷。</div>
+  </div>
+</section>
+
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 前因後果</div>
+      <h2>為什麼是現在？AI 開始能自己研發 AI，而 Anthropic 不想當加速器</h2>
+      <p>第 1～3 點是 Anthropic 官方說法；第 4、5 點是媒體與批評者的觀察。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>AI 研發 AI 的速度太快</h3><p>官方文章說，過去人類要花一年以上的研究任務，模型可能幾小時就完成。McCandlish 寫道，他不希望 Claude「助長人類無法控制的智慧爆炸」。執行長 Amodei 11 月 30 日也提出放慢「遞迴自我改進」（AI 不斷改良下一代 AI）的措施。</p></div><div class="ev"><span class="tag">一年 → 幾小時</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>算力倍增器管不住</h3><p>晶片可以管出口，點子不行。一個好的架構或資料配方可能讓所需晶片減半，三個疊加就是 1/8；中國實驗室若能用 Claude 找到這些點子，就不需要再「蒸餾」（用 Claude 的回答訓練自家模型）。Anthropic 2 月曾指控 DeepSeek、月之暗面、MiniMax 透過約 2.4 萬個假帳號進行超過 1,600 萬次對話。</p></div><div class="ev"><span class="tag">÷8 晶片</span><span class="tag">1,600 萬次蒸餾</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>從「偷偷降級」改成「明著封鎖」</h3><p>6 月 Fortune 揭露 Claude Fable 5 會在使用者不知情下降低 AI 研發回答品質（約 0.03% 流量），Anthropic 道歉。這次文章承認當時「隱形觸發是錯的選擇」，改成看得見的封鎖加上自動改用舊模型。</p></div><div class="ev"><span class="tag">6 月爭議</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>業界在吵「AI 限速」</h3><p>OpenAI 首席科學家 Pachocki 11 月 22 日提議以預訓練損失值當業界共同限速；Kaplan 12 月 4 日公開 Claude 歷代損失曲線反駁，指損失值不足以衡量能力，主張改用能力測試與外部稽核。</p></div><div class="ev"><span class="tag">OpenAI 提案</span><span class="tag">Kaplan 反駁</span></div></div>
+      <div class="reason"><div class="n">5</div><div><h3>監管壓力升高</h3><p>12 月 16 日美國 4 州控告 Anthropic、OpenAI 等 9 家公司，要求高風險模型先過獨立監督；12 月初 Anthropic 也已封鎖 Claude 協助研究破解主流加密。</p></div><div class="ev"><span class="tag">4 州訴訟</span><span class="tag">加密研究封鎖</span></div></div>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>Anthropic 政策</span><span><i class="g"></i>外界反應與市場</span><span><i></i>其他</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li><div class="date">2020 / 2022</div><div class="what">Kaplan 規模法則、Chinchilla 研究奠定預訓練「配方學」</div></li>
+        <li class="geo"><div class="date">2026-02-23</div><div class="what">Anthropic 指控 3 家中國實驗室大規模蒸餾 Claude</div></li>
+        <li class="key"><div class="date">2026-06-10</div><div class="what">Fortune 揭露 Fable 5 隱形降級 AI 研發回答，Anthropic 道歉</div></li>
+        <li><div class="date">2026-11-18</div><div class="what">Anthropic 上市，IPO 價 83 美元</div></li>
+        <li class="key"><div class="date">2026-11-30</div><div class="what">Amodei：下一次預訓練延後至少 6 週、測試 14 天等待期</div></li>
+        <li><div class="date">2026-12-04</div><div class="what">Kaplan 公開 Claude 歷代預訓練損失曲線</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="geo"><div class="date">2026-12-16</div><div class="what">美國 4 州控告 9 家 AI 公司</div></li>
+        <li class="key"><div class="date">2026-12-18</div><div class="what"><b>McCandlish 發文：下一代 Opus 封鎖預訓練研究</b>（美東收盤後）</div></li>
+        <li class="geo"><div class="date">2026-12-19</div><div class="what">#DeClaude 貼文 4,114 則；「MIT + NO CLAUDE」授權條款上架 GitHub</div></li>
+        <li class="geo"><div class="date">2026-12-20</div><div class="what">輝達貼黃仁勳影片：「限制研究讓我們困惑」</div></li>
+        <li><div class="date">2026-12-21</div><div class="what">ANT 納入那斯達克 100 首日；港股智譜、MiniMax 盤中走高</div></li>
+        <li><div class="date">未定</div><div class="what">下一代 Opus 推出、新規正式生效（日期未公布）</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 對發生地與相關國家的影響</div>
+      <h2>美國：開發者與研究者被迫換工具；中國：被點名卻可能變成受益者</h2>
+      <p>直接受影響的是用 Claude 做 AI 研究的研究者、新創與開源社群，以及被 Anthropic 視為競爭威脅的中國實驗室。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">反對 vs 支持</div><div class="v">291 : 8</div><div class="d">374 則回應統計（TechCrunch 引述）</div></div>
+      <div class="tile"><div class="l">MIT + NO CLAUDE 授權</div><div class="v">10,005</div><div class="d">GitHub 星數，12/21（VOCO）</div></div>
+      <div class="tile"><div class="l">美中差距（官方說法）</div><div class="v">6–12 月</div><div class="d">美國頂尖實驗室領先幅度「很少超過」</div></div>
+      <div class="tile"><div class="l">被封鎖使用者人數</div><div class="v">未查到</div><div class="d">Anthropic 未公布</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>美國研究者與企業</h3><ul class="plain">
+        <li>Anthropic 自己承認「預期這個做法不受歡迎，已經讓部分客戶不滿」。</li>
+        <li>有使用者公開取消每月 200 美元的 Max 方案；有開發者推出「MIT + NO CLAUDE」授權，禁止用 Claude 處理該程式碼。</li>
+        <li>Notion 共同創辦人 Charriere 則稱這是「完全理性的商業決定」，預測 OpenAI、Google 可能在 3～6 個月內跟進。</li>
+        <li>前白宮 AI 顧問 David Sacks 批評 Anthropic「把競爭本身變成安全議題」。</li>
+      </ul></div>
+      <div class="card"><h3>中國實驗室</h3><ul class="plain">
+        <li>官方文章點名中國追趕是三大風險之一；DeepSeek、阿里通義等截至查證時未回應。</li>
+        <li>中國媒體多解讀為「開源與國產模型的機會」；虎嗅以《三體》的「智子」比喻，批評 Anthropic 以安全為名建立商業護城河。</li>
+        <li>若研究者轉向開源模型協助研發，中國開源模型可能受惠（推論）。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 股價與市場反應</div>
+      <h2>Anthropic 股價先漲了：公告在收盤後才發，市場真正的反應要看 12/21</h2>
+      <p>圖表為 12/18 美股收盤，港股與台股為 12/21（港股為盤中數字）。紅漲綠跌依台灣慣例。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/18 美股、12/21 港台股相關股價與指數漲跌幅</p>
+        <p class="chart-sub">漲跌（%）</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>Anthropic：</b>12/18 +12.78% 收 155.07 美元創新高、市值首破 2 兆美元，原因是 12/21 納入那斯達克 100 前的卡位買盤，以及 Piper Sandler（目標價 170 美元）、Barclays、摩根士丹利等看好；公告在當天收盤後發布，盤後報 153.91 美元。</li>
+          <li><b>美股大盤：</b>12/17 那指 +4.1%、輝達 +11.8%，因財長 Bessent 表示比 H200 更先進的晶片不會核准出口中國，晶片股反彈；12/18 美光財測不如部分預期跌 6.22%。</li>
+          <li><b>港股：</b>12/21 Longbridge 上午報智譜 +4.8%、MiniMax +4.02%，稱需求可能轉向開源模型；稍晚另有報導稱漲幅擴大到約 9%～13%，收盤價未查到。</li>
+          <li><b>台股：</b>12/21 加權指數 +1,083.31 點、台積電 +3.29%、聯發科 +5.51%，報導未提及 Anthropic 新規。</li>
+          <li><b>解讀：</b>封鎖令影響的是研究用途，不是一般企業與消費者用途，對 Anthropic 營收的短期衝擊可能有限；但若開發者大規模轉向對手，長期市占可能受影響（推論）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>最新收盤</th><th>當日漲跌</th><th>期間走勢</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">ANT</td><td><b>Anthropic</b></td><td>美股</td><td class="num">155.07（12/18）</td><td class="num up">+12.78%</td><td class="period">IPO 價 83 美元起約 +87%；12/21 收盤未查到</td><td>納入那指 100、分析師看好（早於公告）</td></tr>
+          <tr><td class="num">NVDA</td><td><b>輝達</b></td><td>美股</td><td class="num">141.22（12/18）</td><td class="num up">+2.50%</td><td class="period">12/17 +11.8%</td><td>晶片股反彈；官方帳號批評限制研究</td></tr>
+          <tr><td class="num">MSFT</td><td><b>微軟</b></td><td>美股</td><td class="num">未查到</td><td class="num up">+2.95%</td><td class="period">12/17 +4%</td><td>隨科技股上漲</td></tr>
+          <tr><td class="num">GOOGL</td><td><b>Alphabet</b></td><td>美股</td><td class="num">未查到</td><td class="num up">+0.92%</td><td class="period">—</td><td>競爭對手；同日發布 Gemini Helium（單一來源）</td></tr>
+          <tr><td class="num">AMZN</td><td><b>Amazon</b></td><td>美股</td><td class="num">未查到</td><td class="num up">+1.91%</td><td class="period">—</td><td>Anthropic 投資方</td></tr>
+          <tr><td class="num">MU</td><td><b>美光</b></td><td>美股</td><td class="num">806.37（12/18）</td><td class="num down">−6.22%</td><td class="period">—</td><td>財測約 680 億美元，不如部分預期</td></tr>
+          <tr><td class="num">2513</td><td><b>智譜</b></td><td>港股</td><td class="num">534.5 港元（12/21 盤中）</td><td class="num up">+4.8%</td><td class="period">稍晚報導約 +9.4%</td><td>市場預期需求轉向開源模型</td></tr>
+          <tr><td class="num">0100</td><td><b>MiniMax</b></td><td>港股</td><td class="num">227.6 港元（12/21 盤中）</td><td class="num up">+4.02%</td><td class="period">稍晚報導約 +12.9%</td><td>同上</td></tr>
+          <tr><td class="num">TAIEX</td><td><b>加權指數</b></td><td>台股</td><td class="num">39,520.69（12/21）</td><td class="num up">+2.82%</td><td class="period">12/18 +0.44%</td><td>電子權值股走強，與新規無關</td></tr>
+          <tr><td class="num">2330</td><td><b>台積電</b></td><td>台股</td><td class="num">2,195（12/21）</td><td class="num up">+3.29%</td><td class="period">12/18 +1.67%</td><td>隨大盤與費半</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">美股為 12/18 收盤；港股為 12/21 盤中，不同時點報導漲幅差異大（見第 10 節）；台股為 12/21 收盤。來源：Swingfolio、The Closing Print、Beinsure、Zacks（Yahoo）、Longbridge、ChainCatcher、經濟日報、ETtoday。</p>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 對世界的影響</div>
+      <h2>AI 業界的老問題被攤開：安全與開放研究，能不能兼得？</h2>
+      <p>影響透過研究社群、開源生態、美中競爭與監管模式擴散。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>開放科學 vs. 封閉安全</h3><ul class="plain small">
+        <li>批評者指出 Anthropic 自己建立在數十年公開發表的 AI 研究上；開源研究者 Nathan Lambert 說這違反科學一直以來的運作方式。</li>
+        <li>前 OpenAI 政策研究員 Miles Brundage 則提醒「延後不等於暫停」。</li>
+      </ul></article>
+      <article class="card"><h3>權力集中疑慮</h3><ul class="plain small">
+        <li>內部模型不受限，等於只有 Anthropic 能用最強的 Claude 做預訓練研究；Delangue 認為這會讓極端能力集中在少數人手上。</li>
+      </ul></article>
+      <article class="card"><h3>開源模型的機會</h3><ul class="plain small">
+        <li>開發者轉向開源或其他商用模型協助研究；DeClaude.app 等遷移工具出現。</li>
+        <li>輝達正在收購 Hugging Face（CNBC），兩家都公開反對這項新規。</li>
+      </ul></article>
+      <article class="card"><h3>美中競爭</h3><ul class="plain small">
+        <li>Anthropic 認為封鎖能延緩中國追趕；批評者認為中國實驗室本來就靠自家與開源模型研究，限制主要傷到美國研究者（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>產業規範可能跟進</h3><ul class="plain small">
+        <li>Anthropic 支持立法要求 60～90 天等待期與政府叫停權；若其他實驗室跟進，「AI 研發 AI」可能成為新的監管類別（推論）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>以下依官方文章與評論整理，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>新規照走，範圍微調</h3><ul class="plain small">
+        <li>下一代 Opus 上線時封鎖生效，Anthropic 補充說明、降低誤擋；多數企業客戶不受影響，研究型用戶部分流失。</li>
+      </ul><p class="trig">觸發條件：下一代 Opus 推出、誤擋率被控制。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 擴大與分裂</div><h3>封鎖延伸到強化學習，開發者大舉出走</h3><ul class="plain small">
+        <li>官方已說強化學習之後可能加入；若範圍擴大，研究者轉向開源與對手，Anthropic 在開發者市場的地位受影響。</li>
+      </ul><p class="trig">觸發條件：再發布新封鎖、DeClaude 遷移數據上升。</p></article>
+      <article class="card"><div class="prob">劇本 C · 業界跟進</div><h3>OpenAI、Google 採取類似限制或立法</h3><ul class="plain small">
+        <li>若其他前沿實驗室跟進，或國會通過等待期立法，Anthropic 的做法會變成產業標準。</li>
+      </ul><p class="trig">觸發條件：其他實驗室宣布類似措施、聯邦 AI 安全法案推進。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>下一代 Opus 的推出日期</b>：新規正式生效的時點，截至查證時未公布。</li>
+      <li><b>下一次大型預訓練</b>：據報 1 月啟動，是否再延後。</li>
+      <li><b>OpenAI、Google DeepMind、Meta 的回應</b>：截至查證時都沒有正式聲明。</li>
+      <li><b>ANT 納入那指 100 後的股價</b>：市場對新規的真正反應。</li>
+      <li><b>4 州訴訟</b>：Anthropic 的自我限制是否被法院視為安全措施的參考。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 各產業影響</div>
+      <h2>誰受傷、誰受惠</h2>
+      <p>標籤為中長期方向判斷；卡片下方是實際數據。這些判斷都是本報告的推論。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>AI 新創與研究機構</h3><span class="tag bad">利空</span></div><p>用最強 Claude 協助設計自家模型的路被堵住，要改用舊模型或其他工具。</p><div class="data">預設套用所有使用者，無審核豁免機制</div></article>
+      <article class="card"><div class="top"><h3>開源模型與平台</h3><span class="tag good">受惠</span></div><p>研究者轉向開源模型，Hugging Face 等平台使用量可能增加。</p><div class="data">12/21 智譜、MiniMax 盤中走高</div></article>
+      <article class="card"><div class="top"><h3>其他商用模型（OpenAI、Google）</h3><span class="tag good">短期受惠</span></div><p>承接出走的研究型用戶；但若之後跟進限制，優勢會消失。</p><div class="data">Charriere 預測 3～6 個月內可能跟進</div></article>
+      <article class="card"><div class="top"><h3>AI 晶片與雲端</h3><span class="tag">好壞參半</span></div><p>算力倍增器研究放慢，代表達到同樣能力需要更多晶片；但若整體前沿研發放慢，需求成長也可能趨緩。</p><div class="data">12/17 輝達 +11.8%、費半 +8.7%（與新規無關）</div></article>
+      <article class="card"><div class="top"><h3>一般企業軟體開發</h3><span class="tag good">影響小</span></div><p>寫一般程式、非 LLM 的機器學習不在封鎖範圍。</p><div class="data">金融模型、推薦系統、詐騙偵測不受限</div></article>
+      <article class="card"><div class="top"><h3>AI 安全與稽核</h3><span class="tag good">受惠</span></div><p>等待期、外部評估者、政府叫停權若入法，需要第三方評估服務。</p><div class="data">支持 60～90 天等待期立法</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 對台灣的影響</div>
+      <h2>台灣影響不在股市，而在研究者的工具箱</h2>
+      <p>台灣的主權 AI 計畫多以開源模型為基礎做「延續預訓練」，受影響的主要是用 Claude 當研究助手的工程師與學者。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li>12/21 台股大漲 1,083.31 點、台積電 +3.29%，報導未提及 Anthropic 新規。</li>
+        <li>國科會 TAIDE 是在開源基礎模型（早期 Llama 2、2025 年底起 Gemma-3）上做延續預訓練，瓶頸是授權資料、繁中語料與預算，不是 Claude。</li>
+        <li>數位時代、TechOrange、鉅亨網、自由時報、知新聞等 12/19～21 報導，焦點多在「安全還是打壓競爭」與黃仁勳回應。</li>
+        <li>國科會、TAIDE、鴻海 FoxBrain、聯發科 Breeze 對本案的回應未查到。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li>用 Claude 或 Claude Code 寫資料清洗管線、分詞器、架構實驗的研究者，下一代 Opus 上線後可能被擋，要改用舊模型或其他工具。</li>
+        <li>繁體中文分詞器改良正是台灣主權 AI 的重點之一，這類工作可能被誤擋。</li>
+        <li>若各實驗室跟進限制，開源模型對台灣主權 AI 的重要性會更高。</li>
+      </ul></div>
+    </div>
+    <div class="note warn" style="margin-top:16px">截至查證時，下一代 Opus 尚未推出，新規尚未正式生效；台灣官方與研究機構的回應未查到。</div>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>AI 研究者與學生</b></td><td><span class="tag bad">受限</span></td><td>預訓練相關作業與論文實驗無法用最新 Claude 協助。</td></tr>
+          <tr><td><b>主權 AI 計畫</b></td><td><span class="tag">影響有限</span></td><td>以開源模型為基礎，但研發工具選擇變少。</td></tr>
+          <tr><td><b>一般工程師與企業</b></td><td><span class="tag good">影響小</span></td><td>一般程式開發與非 LLM 機器學習不受限。</td></tr>
+          <tr><td><b>AI 硬體供應鏈</b></td><td><span class="tag">短期無感</span></td><td>台股 12/21 上漲與新規無關。</td></tr>
+          <tr><td><b>一般使用者</b></td><td><span class="tag good">不受影響</span></td><td>日常問答、寫作不受封鎖影響。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 新聞重點比較</div>
+      <h2>同一件事，各家媒體怎麼報</h2>
+      <p>官方強調安全與透明，美國科技媒體強調反彈，中國媒體強調「開源機會」與商業動機，台灣媒體聚焦黃仁勳回應。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>Anthropic 官方</td><td>安全政策</td><td>擴大 AI 研究的防護措施</td><td>算力倍增器、三大風險、承認 6 月錯誤</td></tr>
+          <tr><td>Interesting Engineering</td><td>科技</td><td>下一代 Opus 不協助預訓練研究</td><td>封鎖範圍、備援機制</td></tr>
+          <tr><td>The Next Web／TechCrunch</td><td>產業反應</td><td>安全還是「拖垮對手」？</td><td>291：8 反對統計、Sacks 批評</td></tr>
+          <tr><td>IBTimes</td><td>地緣政治</td><td>美國對中領先縮到 6～12 個月，引發 DeClaude</td><td>國安框架、楊立昆批評</td></tr>
+          <tr><td>People Matters</td><td>人物</td><td>Anthropic 限制 Claude 協助預訓練</td><td>馬斯克、Delangue、黃仁勳</td></tr>
+          <tr><td>數位時代</td><td>台灣科技</td><td>黃仁勳不忍了？輝達 PO 片反擊</td><td>開源從根本上必要</td></tr>
+          <tr><td>鉅亨網</td><td>財經</td><td>Claude 將封鎖預訓練研究、下一代延後至少 6 週</td><td>政策細節</td></tr>
+          <tr><td>虎嗅</td><td>中國評論</td><td>Anthropic 想成為 AI 封殺人類的「智子」</td><td>商業護城河、連結加密研究封鎖</td></tr>
+          <tr><td>鳳凰網科技</td><td>中國科技</td><td>楊立昆喊出「DeClaude」</td><td>矽谷反彈</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>12 月 18 日由 McCandlish 發布，從下一代 Opus 開始。</li>
+        <li>封鎖 5 類預訓練研究、App 內自動改用舊模型、內部模型不受限。</li>
+        <li>馬斯克、Delangue、輝達公開批評。</li>
+      </ul></div>
+      <div class="card"><h4>報導差異與閱讀提醒</h4><ul class="plain small">
+        <li><b>kernel 是否被擋：</b>People Matters 寫成會封鎖，官方原文是「大多數 kernel 工作不擋」，只在訓練上放慢進步。</li>
+        <li><b>「全球適用」：</b>IBTimes 寫「不分國籍全球適用」，官方原文是「預設套用所有使用者」。</li>
+        <li><b>股價漲跌與公告無關：</b>ANT 12/18 大漲發生在公告之前。</li>
+        <li><b>日期：</b>美東 12/18 晚間，亞洲媒體多寫 12/19。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>美中差距</td><td>「很少超過 6～12 個月」（官方）</td><td>「縮小到 6～12 個月」（IBTimes 標題）</td><td>媒體改寫成趨勢</td></tr>
+          <tr><td>智譜 12/21 漲幅</td><td>+4.8%（Longbridge 上午）</td><td>+9.41%（ChainCatcher 稍晚）</td><td>盤中不同時點</td></tr>
+          <tr><td>MIT + NO CLAUDE 星數</td><td>2,864（12/20，CellCog）</td><td>10,005（12/21，VOCO）</td><td>統計時點不同，持續增加</td></tr>
+          <tr><td>輝達影片觀看數</td><td>約 300 萬（虎嗅）</td><td>逾 440 萬（數位時代）</td><td>統計時點不同</td></tr>
+          <tr><td>預訓練延後</td><td>至少 6 週（官方）</td><td>延到 1 月（媒體引 Amodei）</td><td>同一件事，從 11 月起算約 6 週以上</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下官方文件、論文與公開報導，資料截至 2026 年 12 月 21 日。不同媒體的數字可能因時間點不同略有出入（見第 10 節）。</p>
+    </div>
+    <div class="src-group">官方資料與論文</div>
+    <ol class="sources">
+      <li><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic — Expanding our safeguards on AI research（12/18）</a></li>
+      <li><a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks" target="_blank" rel="noopener">Anthropic — 偵測與防範蒸餾攻擊（2/23）</a></li>
+      <li><a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Kaplan et al. — Scaling Laws for Neural Language Models（2020）</a></li>
+      <li><a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al. — Chinchilla 運算最佳化訓練（2022）</a></li>
+      <li><a href="https://arxiv.org/abs/2412.19437" target="_blank" rel="noopener">DeepSeek-V3 技術報告</a></li>
+      <li><a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">Meta — The Llama 3 Herd of Models</a></li>
+    </ol>
+    <div class="src-group">國際媒體</div>
+    <ol class="sources" start="7">
+      <li><a href="https://interestingengineering.com/ai-robotics/anthropic-claude-restricts-llm-research-capabilities" target="_blank" rel="noopener">Interesting Engineering — 下一代 Opus 禁止協助預訓練研究（12/18）</a></li>
+      <li><a href="https://finance.yahoo.com/news/anthropic-adds-safeguards-limit-claude-084754942.html" target="_blank" rel="noopener">Verdict（Yahoo Finance）— Anthropic 新增限制 Claude 研究的防護（12/21）</a></li>
+      <li><a href="https://me.peoplemattersglobal.com/news/ai-and-emerging-tech/anthropic-to-restrict-claude-from-helping-pretrain-new-ai-models-over-safety-concerns-54062" target="_blank" rel="noopener">People Matters — 馬斯克、Delangue、黃仁勳的反應（12/21）</a></li>
+      <li><a href="https://mx.ibtimes.com/anthropic-claude-declaude-backlash-7655" target="_blank" rel="noopener">IBTimes — DeClaude 反彈（12/20）</a></li>
+      <li><a href="https://thenextweb.com/news/anthropic-claude-pretraining-research-block-next-opus" target="_blank" rel="noopener">The Next Web — 預訓練封鎖與業界反應</a></li>
+      <li><a href="https://fortune.com/2026/06/10/anthropic-accu-claude-fable-5-limits-capabilities-ai-researchers-developers/" target="_blank" rel="noopener">Fortune — Anthropic 撤回 Fable 5 隱形限制（6/10）</a></li>
+      <li><a href="https://decrypt.co/384274/anthropic-delays-next-ai-models-training-puts-speed-limit-self-improving-ai" target="_blank" rel="noopener">Decrypt — Anthropic 延後下一代模型訓練（11/30）</a></li>
+      <li><a href="https://www.tao.media/anthropic-shares-claude-loss-curve-argues-ai-speed-limits-need-broader-measures/" target="_blank" rel="noopener">Tao Media — Anthropic 公開 Claude 損失曲線（12/4）</a></li>
+      <li><a href="https://cellcog.ai/blog/anthropic-blocks-claude-ai-research/" target="_blank" rel="noopener">CellCog — 社群反應數據整理（12/19～21，競爭業者觀點）</a></li>
+    </ol>
+    <div class="src-group">台灣／中文媒體</div>
+    <ol class="sources" start="16">
+      <li><a href="https://www.bnext.com.tw/article/93583/anthropic-blocks-claude-llm-pretraining-research" target="_blank" rel="noopener">數位時代 — 黃仁勳不忍了？輝達 PO 片反擊（12/21）</a></li>
+      <li><a href="https://techorange.com/2026/12/21/anthropic-blocks-claude-pretraining-research/" target="_blank" rel="noopener">TechOrange — 為了安全還是打壓競爭？（12/21）</a></li>
+      <li><a href="https://news.cnyes.com/news/id/6699107" target="_blank" rel="noopener">鉅亨網 — Claude 將封鎖預訓練研究、下一代延後至少 6 週</a></li>
+      <li><a href="https://ai.ltn.com.tw/article/breakingnews/5678821" target="_blank" rel="noopener">自由時報 — Anthropic 坦言正當研究也會遭攔阻</a></li>
+      <li><a href="https://www.huxiu.com/article/4915250.html" target="_blank" rel="noopener">虎嗅 — Anthropic 想要成為 AI 封殺人類的「智子」（12/21）</a></li>
+      <li><a href="https://tech.ifeng.com/c/8yxWpcp7RWW" target="_blank" rel="noopener">鳳凰網科技 — 楊立昆喊出「DeClaude」（12/20）</a></li>
+      <li><a href="https://news.vocofm.com/%E7%BE%8E%E5%9C%8B%E6%96%B0%E8%81%9E/223515/" target="_blank" rel="noopener">VOCO — DeClaude 數據與 ANT 週末行情（12/21）</a></li>
+      <li><a href="https://news.pts.org.tw/article/778942" target="_blank" rel="noopener">公視 — TAIDE 與台灣主權 AI</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="24">
+      <li><a href="https://swingfolio.com/daily/us/2026-12-18/afternoon" target="_blank" rel="noopener">Swingfolio — 12/18 美股收盤</a></li>
+      <li><a href="https://beinsure.com/news/anthropic-stock-jumps-as-market-value-surpasses-2tn/" target="_blank" rel="noopener">Beinsure — Anthropic 市值突破 2 兆美元（12/18）</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/stock-market-news-dec-18-140800609.html" target="_blank" rel="noopener">Zacks（Yahoo Finance）— 12/17 美股晶片反彈</a></li>
+      <li><a href="https://longbridge.com/en/news/309321312" target="_blank" rel="noopener">Longbridge — 港股智譜、MiniMax 走高（12/21）</a></li>
+      <li><a href="https://money.udn.com/money/story/5607/9953143" target="_blank" rel="noopener">經濟日報 — 12/21 台股收盤</a></li>
+      <li><a href="https://finance.ettoday.net/news/3291047" target="_blank" rel="noopener">ETtoday — 12/18 台股收盤</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀，由 Anthropic 的 AI 模型 Claude 協助整理（Claude 為本次新規的對象，Anthropic 為當事公司）；標示「推論」的內容為分析判斷。股價僅作事件影響說明，不構成投資建議。資料截至 2026 年 12 月 21 日。</p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'Anthropic（12/18）', s:'ANT', v:12.78},
+    {l:'微軟（12/18）', s:'MSFT', v:2.95},
+    {l:'輝達（12/18）', s:'NVDA', v:2.50},
+    {l:'那斯達克（12/18）', s:'24,888.18', v:1.92},
+    {l:'Amazon（12/18）', s:'AMZN', v:1.91},
+    {l:'S&P 500（12/18）', s:'7,301.33', v:1.46},
+    {l:'Alphabet（12/18）', s:'GOOGL', v:0.92},
+    {l:'美光（12/18）', s:'MU', v:-6.22},
+    {l:'智譜（港，12/21 盤中）', s:'2513', v:4.8},
+    {l:'MiniMax（港，12/21 盤中）', s:'0100', v:4.02},
+    {l:'加權指數（12/21）', s:'39,520.69', v:2.82},
+    {l:'台積電（12/21）', s:'2330', v:3.29}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
