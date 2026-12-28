@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>輝達遭標普降評解讀（財經版）</title>
+<meta name="description" content="標普全球 2026 年 12 月 22 日將輝達長期信評由 AA 降至 AA−、展望負向：降評理由、再降條件、1,180 億美元資料中心擔保、股價與債券反應、穆迪立場，以及對台灣 AI 供應鏈的影響。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#6b4bb8;
+  --accent-ink:#553a9a;
+  --accent-wash:rgba(107,75,184,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#121019;
+  --hero-ink:#f3f1f7;
+  --hero-ink-2:#a6a0b5;
+  --hero-accent:#b9a6ef;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f16;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f16;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* single-series bars */
+.hbars{display:grid; gap:10px}
+.hbar{display:grid; grid-template-columns:9.5em minmax(60px,1fr) 4em; gap:12px; align-items:center; font-size:14px}
+.hbar .lab{color:var(--ink-2); line-height:1.3}
+.hbar .lab small{display:block; color:var(--muted); font-size:12px}
+.hbar .track{height:14px}
+.hbar .fill{height:100%; background:var(--accent); border-radius:0 4px 4px 0; min-width:3px}
+.hbar.muted-bar .fill{background:var(--neutral-bar)}
+.hbar.est .fill{opacity:.45}
+.hbar .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+  .hbar{grid-template-columns:7.5em minmax(50px,1fr) 3.5em; gap:8px; font-size:13px}
+  .stmt-row .v{font-size:15px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#triggers">再降條件</a></li>
+      <li><a class="link" href="#local">當事方影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">標普全球降評輝達 · 12 月 22 日（美東時間） · 資料截至 2026 年 12 月 28 日 12:30（台灣時間）</p>
+      <h1>標普把輝達信評從 AA 降到 AA−：不是還不出錢，是「管不好自己」</h1>
+      <p class="lede">標普全球評級 12 月 22 日把輝達長期信用評等從 AA 調降一級到 AA−，展望維持負向，理由是高層監督不足、內控重大缺失與出口管制調查，不是財務變差。輝達手上現金與債券約 535 億美元，長期負債 324 億美元。同一天國會剛通過晶片出口管制法案，股價跌 4.60% 收 134.93 美元；兩天後回到 141.83 美元。</p>
+    </div>
+    <div class="stmt" aria-label="標普長期信評">
+      <div class="k">標普長期信評</div>
+      <div class="range">AA−<small></small></div>
+      <div class="was">原 AA · 展望負向 · 仍屬高等級投資級</div>
+      <div class="stmt-row">
+        <div><div class="v">−4.60%</div><div class="l">輝達 12/22</div></div>
+        <div><div class="v">535 億</div><div class="l">現金與債券（美元）</div></div>
+        <div><div class="v">1,180 億</div><div class="l">對外擔保上限（美元）</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>八個重點看懂輝達降評</h2>
+      <p>一句話：輝達還是很會賺錢，但標普不再相信它的管理制度夠穩。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>降一級到 AA−。</b>標普 12/22 宣布，展望維持負向，代表還可能再降（CNBC、路透）。</div></li>
+      <li><div><b>仍是好學生。</b>AA− 是標普第四高等級，屬高等級投資級，還款能力仍被形容為「非常強」。</div></li>
+      <li><div><b>理由是治理。</b>高層沒有確保內部疑慮往上通報，也沒建立適當的「上層基調」。</div></li>
+      <li><div><b>內控有重大缺失。</b>輝達已揭露財報內控缺失，但稱沒有造成財報錯誤。</div></li>
+      <li><div><b>調查還沒結論。</b>聯邦與州政府調查出口合規與管理階層行為，目前都沒有認定違規。</div></li>
+      <li><div><b>錢很夠。</b>現金與債券 535 億美元，長期負債 324 億美元（Stock Analysis）。</div></li>
+      <li><div><b>擔保很大。</b>替合作夥伴的資料中心擔保上限 1,180 億美元，至今沒有賠付。</div></li>
+      <li><div><b>股價跌了又回。</b>12/22 跌 4.60%，12/23 漲 4.36%，12/24 收 141.83 美元。</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>從一樁醜聞到一次降評，花了 40 天</h2>
+      <p>第 1～3 點為報導事實，第 4 點含推論。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>黃仁勳辭職又復職</h3><p>11 月 12 日黃仁勳因緋聞辭去執行長，對象之一被部分美國官員指與中國情報有關，北京否認。11 月 17 日董事長表示無意讓他回任，11 月 23 日卻一致通過復職。</p></div><div class="ev"><span class="tag">11/23 復職</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>內控自己承認有問題</h3><p>輝達 12 月延後交季報，後來揭露重大缺失，並重新檢視部分出口管制產品對台灣的出貨。</p></div><div class="ev"><span class="tag">12/9 補交季報</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>標普早就警告</h3><p>11 月 25 日標普列入負向觀察，說 90 天內可能降一級；點名幾位董事從 1990 年代任職至今，以及過度依賴黃仁勳一人。</p></div><div class="ev"><span class="tag">90 天內</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>為什麼選在 12/22</h3><p>國會前一天通過晶片出口管制法案，違規代價變大（民事罰款上限提高到交易額 4 倍）。治理弱、規則又變嚴，風險同時上升（推論）。</p></div><div class="ev"><span class="tag">法案 331 比 0</span></div></div>
+    </div>
+    <div class="note">信用評等像房東查房客的信用：房客薪水很高、存款也多，但最近家裡吵架、帳單亂放，還被警察問話。房東不會趕人，但會在紀錄上記一筆，下次租約利息可能高一點（推論）。</div>
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>輝達</span><span><i class="g"></i>評等與政策</span><span><i></i>後續</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li><div class="date">2026-06</div><div class="what">標普升評到 AA 後不久，輝達發行 250 億美元公司債。</div></li>
+        <li class="key"><div class="date">2026-11-12</div><div class="what">黃仁勳辭職，股價跌 4.34%。</div></li>
+        <li class="geo"><div class="date">2026-11-18</div><div class="what">穆迪維持 Aa1，展望由正向改穩定。</div></li>
+        <li class="key"><div class="date">2026-11-23</div><div class="what">董事會讓黃仁勳復職，股價漲 31.48%。</div></li>
+        <li class="geo"><div class="date">2026-11-25</div><div class="what">標普列入負向觀察。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-12-03</div><div class="what">黃仁勳赴參議院作證。</div></li>
+        <li class="key"><div class="date">2026-12-09</div><div class="what">輝達補交季報（10-Q）。</div></li>
+        <li class="geo"><div class="date">2026-12-20～21</div><div class="what">參眾兩院通過出口管制現代化法案。</div></li>
+        <li class="geo"><div class="date">2026-12-22</div><div class="what"><b>標普降評到 AA−</b>。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="triggers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 標普開出的條件</div>
+      <h2>什麼情況會再降一級，什麼情況能回到穩定</h2>
+      <p>整理自 Stock Analysis 對標普報告的摘要。</p>
+    </div>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table><thead><tr><th>方向</th><th>條件</th><th>目前狀況</th></tr></thead><tbody>
+        <tr><td>再降</td><td>認定違反出口規定，或低報、誤導中國曝險</td><td>調查進行中，未認定</td></tr>
+        <tr><td>再降</td><td>客戶流失、調查干擾營運而失去市占</td><td>未見明顯跡象</td></tr>
+        <tr><td>再降</td><td>負債超過 EBITDA 的 1.5 倍</td><td>現金多於長期負債</td></tr>
+        <tr><td>展望回穩</td><td>調查沒有嚴重結果、競爭力守住、現金多於負債</td><td>等待調查結果</td></tr>
+      </tbody></table>
+    </div>
+    <div class="note">EBITDA 是「還沒扣利息、稅與折舊的獲利」，常用來看公司有沒有能力還債。負債是它的 1.5 倍，等於用一年半的這種獲利才還得清。</div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 對當事方的影響</div>
+      <h2>短期借錢不成問題，長期成本會慢慢變高</h2>
+      <p>當事方包括輝達、債券持有人、合作夥伴與董事會。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">新評等</div><div class="v">AA−</div><div class="d">標普</div></div>
+      <div class="tile"><div class="l">穆迪評等</div><div class="v">Aa1</div><div class="d">比 AA− 高兩級</div></div>
+      <div class="tile"><div class="l">長期負債</div><div class="v">324 億</div><div class="d">美元</div></div>
+      <div class="tile"><div class="l">現金與債券</div><div class="v">535 億</div><div class="d">美元</div></div>
+      <div class="tile"><div class="l">擔保上限</div><div class="v">1,180 億</div><div class="d">美元，10 月底</div></div>
+      <div class="tile"><div class="l">其中 SB Energy</div><div class="v">1,050 億</div><div class="d">美元，俄亥俄資料中心</div></div>
+      <div class="tile"><div class="l">2031 年債殖利率</div><div class="v">5.71%</div><div class="d">12/22 升近 8 個基點</div></div>
+      <div class="tile"><div class="l">股價 12/24</div><div class="v">141.83</div><div class="d">美元</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>輝達</h3><ul class="plain">
+        <li>路透指降評「不太可能立刻影響」融資，但再降就會墊高借款成本。</li>
+        <li>截至 CNBC 截稿未回應降評；11 月已設董事會層級的國安與出口合規委員會，標普說成效還看不出來。</li>
+      </ul></article>
+      <article class="card"><h3>債券投資人</h3><ul class="plain">
+        <li>5 年期信用違約交換（替債券買的保險）報價升到 126.852，保險費變貴。</li>
+        <li>美國高評級債指數中約有 325 億美元輝達債（彭博，CNBC 引述）。</li>
+      </ul></article>
+      <article class="card"><h3>資料中心夥伴</h3><ul class="plain">
+        <li>輝達幫忙擔保，夥伴才借得到便宜的錢；擔保人評等下降，夥伴的融資條件可能變緊（推論）。</li>
+        <li>其他晶片公司也可能被要求更嚴的授信條件（Mahoney 資產管理執行長，CNBC）。</li>
+      </ul></article>
+      <article class="card"><h3>董事會</h3><ul class="plain">
+        <li>標普點名部分董事任期過長，改組壓力增加。</li>
+        <li>治理評估從中性降到「中度負面」。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 股價與市場反應</div>
+      <h2>當天跌的不只輝達，主因還有晶片法案</h2>
+      <p>圖為 12/22 單日漲跌（Stock Analysis 歷史價格）；紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12 月 22 日單日漲跌</p>
+        <p class="chart-sub">美股以美元計、台股以新台幣計</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card"><h3>盤面紀錄</h3><ul class="plain small">
+        <li><b>先跌後降評：</b>國會通過法案後股價盤前就走低，標普消息公布時已下跌（IBTimes）。</li>
+        <li><b>AMD 跌更多：</b>沒被降評的 AMD 跌 5.80%，說明法案才是主因（MarketAnalysis 看法）。</li>
+        <li><b>隔天反彈：</b>12/23 美中延長貿易休兵，輝達漲 4.36%。</li>
+        <li><b>費半：</b>12/22 跌約 4.6%（NBC）。</li>
+        <li><b>波動背景：</b>輝達 12/17 單日漲 11.75%，股價本來就大起大落。</li>
+      </ul></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table class="stocks"><thead><tr><th>股票</th><th>12/22 收盤</th><th>單日</th><th>12/21→12/24</th></tr></thead><tbody>
+        <tr><td>輝達（NVDA）</td><td class="num">134.93 美元</td><td class="num down">−4.60%</td><td class="num up">+0.28%</td></tr>
+        <tr><td>AMD</td><td class="num">475.64 美元</td><td class="num down">−5.80%</td><td class="num down">−4.72%</td></tr>
+        <tr><td>博通（AVGO）</td><td class="num">388.94 美元</td><td class="num down">−2.71%</td><td class="num down">−0.35%</td></tr>
+        <tr><td>台積電 ADR（TSM）</td><td class="num">347.09 美元</td><td class="num down">−3.06%</td><td class="num down">−2.77%</td></tr>
+        <tr><td>台積電（2330）</td><td class="num">2,145 元</td><td class="num down">−2.28%</td><td class="num down">−3.42%</td></tr>
+        <tr><td>廣達（2382）</td><td class="num">286.5 元</td><td class="num up">+0.35%</td><td class="num up">+3.68%</td></tr>
+        <tr><td>半導體 ETF（SOXX）</td><td class="num">140.61 美元</td><td class="num down">−4.68%</td><td class="num down">−3.90%</td></tr>
+      </tbody></table>
+    </div>
+    <div class="note">「12/21→12/24」為本報告自行計算。台股 12/22 收盤時美國 12/22 盤還沒開，反映的是法案通過的消息，不是降評。</div>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 對世界的影響</div>
+      <h2>AI 投資靠輝達的信用撐著，信用打折會往外傳</h2>
+      <p>第 1 張卡為報導事實，第 2、3 張含推論。</p>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <article class="card"><h3>評等公司說法</h3><ul class="plain small">
+        <li>標普說輝達業務與財務基本面仍強。</li>
+        <li>穆迪 11/18 維持 Aa1，只把展望調為穩定。</li>
+      </ul></article>
+      <article class="card"><h3>AI 融資鏈</h3><ul class="plain small">
+        <li>1,180 億美元擔保主要支撐 OpenAI 相關的俄亥俄資料中心。</li>
+        <li>擔保若要真的付錢，會直接侵蝕現金（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>監管環境</h3><ul class="plain small">
+        <li>評等公司把出口合規當成信用風險，其他晶片公司也得交代中國曝險（推論）。</li>
+        <li>歐洲、日本對美國法案的域外效力同樣不滿。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 之後可能的影響</div>
+      <h2>三種劇本：調查結果決定評等往哪走</h2>
+      <p>以下劇本皆為本報告推論，不是預測，也不構成投資建議。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>停在 AA−</h3><ul class="plain small">
+        <li>融資成本小升，營運不受影響。</li>
+        <li>展望維持負向一段時間。</li>
+      </ul><p class="trig">觸發條件：調查拖到 2027 年，沒有重大認定</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 偏壞情境</div><h3>再降到 A+ 級</h3><ul class="plain small">
+        <li>罰款、客戶轉單與借款成本一起上升。</li>
+        <li>擔保的資料中心案也要重新談條件。</li>
+      </ul><p class="trig">觸發條件：認定違反出口規定或低報中國曝險</p></article>
+      <article class="card"><div class="prob">劇本 C · 偏好情境</div><h3>展望回穩</h3><ul class="plain small">
+        <li>標普把展望調回穩定。</li>
+        <li>董事會改組換來市場信任。</li>
+      </ul><p class="trig">觸發條件：調查無嚴重結果、內控修補完成</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>調查進度</b>：大陪審團與出口罰款的消息。</li>
+      <li><b>內控修補</b>：下一份年報是否仍列重大缺失。</li>
+      <li><b>出口管制法案生效</b>：1 月初自動成為法律後的執行細則。</li>
+      <li><b>擔保金額</b>：是否繼續高於手上現金。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 各產業影響</div>
+      <h2>晶片股一起受審視，雲端大廠幾乎不受影響</h2>
+      <p>影響說明含推論。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>AI 晶片</h3><span class="tag">合規成本</span></div><p>法案要求防轉運與位置驗證，降評讓市場更在意合規。</p><div class="data">AMD −5.80%</div></article>
+      <article class="card"><div class="top"><h3>晶圓代工</h3><span class="tag">訂單仍在</span></div><p>輝達財務穩，下單能力不變；風險在出口規定。</p><div class="data">台積電 ADR −3.06%</div></article>
+      <article class="card"><div class="top"><h3>伺服器組裝</h3><span class="tag">查驗變多</span></div><p>輝達重查台灣出貨，代工廠要提供更多終端客戶資料。</p><div class="data">廣達 +0.35%</div></article>
+      <article class="card"><div class="top"><h3>資料中心開發</h3><span class="tag">融資變緊</span></div><p>靠輝達擔保的案子，借款條件可能變嚴。</p><div class="data">1,050 億美元擔保</div></article>
+      <article class="card"><div class="top"><h3>公司債市場</h3><span class="tag">小幅重定價</span></div><p>高評級科技債供給多，降評讓利差略升。</p><div class="data">殖利率 5.71%</div></article>
+      <article class="card"><div class="top"><h3>雲端大廠</h3><span class="tag">影響小</span></div><p>自有現金多，不靠輝達擔保。</p><div class="data">自有現金多</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 對台灣的影響</div>
+      <h2>訂單沒變，但「賣給誰」要交代得更清楚</h2>
+      <p>「現在看得到的影響」為報導事實；「接下來要注意」為推論。</p>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>出貨審查：</b>輝達正在檢視部分出口管制產品對台灣的出貨（路透、IBTimes）。</li>
+        <li><b>股價：</b>台積電 12/22 收 2,145 元跌 2.28%，12/23 再跌 3.73%。</li>
+        <li><b>官方看法：</b>經濟部說台廠主要客戶是美國企業，晶片法案影響有限（聯合新聞網）。</li>
+      </ul></article>
+      <article class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>台灣供應鏈：</b>合約可能加上終端用途證明，二線廠行政成本增加。</li>
+        <li><b>持股輝達的投資人：</b>降評本身影響小，調查結果才是大變數。</li>
+        <li><b>AI 訂單：</b>若資料中心融資變貴，部分建置時程可能延後。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 新聞重點比較</div>
+      <h2>CNBC 寫出口違規，路透寫高層失職</h2>
+      <p>同一份標普報告，各家標題挑的重點不同。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table><thead><tr><th>媒體</th><th>主要切入點</th><th>特別強調</th></tr></thead><tbody>
+        <tr><td>CNBC</td><td>潛在出口違規</td><td>信用違約交換與債券殖利率</td></tr>
+        <tr><td>路透（Investing.com）</td><td>治理疑慮</td><td>融資短期不受影響</td></tr>
+        <tr><td>Stock Analysis</td><td>內控與調查</td><td>再降條件、1,180 億美元擔保</td></tr>
+        <tr><td>IBTimes UK</td><td>醜聞期間首次降評</td><td>穆迪沒有跟進</td></tr>
+        <tr><td>NBC</td><td>法案衝擊晶片股</td><td>費半跌 4.6%</td></tr>
+        <tr><td>MarketAnalysis</td><td>降評影響小</td><td>AMD 才是法案的乾淨指標</td></tr>
+      </tbody></table>
+    </div>
+    <div class="sub-h">數字或說法不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table><thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead><tbody>
+        <tr><td>先前治理評估</td><td>中性（路透、CNBC）</td><td>11 月前為正面（Stock Analysis 同文另一處）</td><td>同篇文章前後不一，本報告採「中性降到中度負面」。</td></tr>
+        <tr><td>2031 年債殖利率</td><td>5.71%、升近 8 個基點（CNBC）</td><td>約 5.69%、升 5 個基點（Stock Analysis）</td><td>報價時間不同。</td></tr>
+        <tr><td>當天跌幅</td><td>盤中近 5%（路透、IBTimes）</td><td>收盤 −4.60%（Stock Analysis）</td><td>盤中與收盤差異。</td></tr>
+        <tr><td>降評主因</td><td>出口管制（CNBC 標題）</td><td>高層監督（路透開頭）</td><td>標普報告兩者都有寫。</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下公開資料，資料截至 2026 年 12 月 28 日 12:30（台灣時間）。標普原始報告未直接取得，內容依媒體轉述。</p>
+    </div>
+    <ol class="sources">
+      <li><a href="https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html" target="_blank" rel="noopener">CNBC — Nvidia credit rating cut by S&P（12/22）</a></li>
+      <li><a href="https://www.investing.com/news/stock-market-news/sp-downgrades-nvidia-by-one-notch-amid-governance-concerns-export-scrutiny-5100827" target="_blank" rel="noopener">路透（Investing.com）— S&P downgrades Nvidia by one notch（12/22）</a></li>
+      <li><a href="https://stockanalysis.com/news/nvidia-credit-rating-cut-sp-aa-minus/" target="_blank" rel="noopener">Stock Analysis — S&P cuts Nvidia from AA to AA-（12/22）</a></li>
+      <li><a href="https://www.ibtimes.co.uk/nvidia-credit-rating-cut-sp-export-control-risks-1840517" target="_blank" rel="noopener">IBTimes UK — NVIDIA Hit by Credit Rating Downgrade（12/23）</a></li>
+      <li><a href="https://www.cnbc.com/2026/11/26/nvidia-market-governance-risk.html" target="_blank" rel="noopener">CNBC — S&P warns Nvidia credit rating could be cut（11/26）</a></li>
+      <li><a href="https://thetechcapital.com/nvidia-118-billion-infrastructure-guarantees-sp-downgrade" target="_blank" rel="noopener">The Tech Capital — Nvidia's $118 billion infrastructure guarantees face scrutiny（12/28，付費牆，只讀到開頭）</a></li>
+      <li><a href="https://www.nbcnews.com/business/markets/export-controls-nvidia-asml-trump-stocks-rcna615947" target="_blank" rel="noopener">NBC News — New export controls put global AI chip industry on edge（12/22）</a></li>
+      <li><a href="https://marketanalysis.com/chip-stocks-fall-export-controls-modernization-act-nvidia-rating/" target="_blank" rel="noopener">MarketAnalysis — Chip Stocks Fall as Congress Passes China Export Curbs（12/23）</a></li>
+      <li><a href="https://udn.com/news/story/6656/9960224" target="_blank" rel="noopener">聯合新聞網 — 經濟部：台廠東南亞客戶占比低，影響有限（12/24）</a></li>
+      <li><a href="https://stockanalysis.com/stocks/nvda/history/" target="_blank" rel="noopener">Stock Analysis — 輝達等美股歷史價格</a></li>
+      <li><a href="https://stockanalysis.com/quote/tpe/2330/history/" target="_blank" rel="noopener">Stock Analysis — 台積電、廣達歷史價格</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 28 日 12:30（台灣時間）。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+    var STOCKS = [
+    {l:'標普 500 ETF（美）', s:'728.70 美元', v:-0.38},
+    {l:'那斯達克 100 ETF（美）', s:'669.19 美元', v:-1.30},
+    {l:'台積電', s:'2,145 元', v:-2.28},
+    {l:'博通（美）', s:'388.94 美元', v:-2.71},
+    {l:'台積電 ADR（美）', s:'347.09 美元', v:-3.06},
+    {l:'ASML（美）', s:'1,350.00 美元', v:-4.16},
+    {l:'輝達（美）', s:'134.93 美元', v:-4.60},
+    {l:'半導體 ETF（美）', s:'140.61 美元', v:-4.68},
+    {l:'AMD（美）', s:'475.64 美元', v:-5.80}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

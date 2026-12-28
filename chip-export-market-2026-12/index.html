@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美國晶片出口管制法案解讀（財經版）</title>
+<meta name="description" content="美國《2026 年出口管制現代化法案》參眾兩院通過、川普 12 月 27 日表示不簽署也不否決：法案內容、生效日怎麼算、晶片門檻與設備條款、中國反制、輝達與台股反應，以及對台灣晶圓代工與伺服器廠的影響。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#a8620c;
+  --accent-ink:#8a4f08;
+  --accent-wash:rgba(168,98,12,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#14110d;
+  --hero-ink:#f4f1ea;
+  --hero-ink-2:#a9a192;
+  --hero-accent:#e8a64c;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#e0a04a; --accent-ink:#ecb86e; --accent-wash:rgba(224,160,74,.14);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f0c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#e0a04a; --accent-ink:#ecb86e; --accent-wash:rgba(224,160,74,.14);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f0c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* single-series bars */
+.hbars{display:grid; gap:10px}
+.hbar{display:grid; grid-template-columns:9.5em minmax(60px,1fr) 4em; gap:12px; align-items:center; font-size:14px}
+.hbar .lab{color:var(--ink-2); line-height:1.3}
+.hbar .lab small{display:block; color:var(--muted); font-size:12px}
+.hbar .track{height:14px}
+.hbar .fill{height:100%; background:var(--accent); border-radius:0 4px 4px 0; min-width:3px}
+.hbar.muted-bar .fill{background:var(--neutral-bar)}
+.hbar.est .fill{opacity:.45}
+.hbar .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+  .hbar{grid-template-columns:7.5em minmax(50px,1fr) 3.5em; gap:8px; font-size:13px}
+  .stmt-row .v{font-size:15px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#law">法案內容</a></li>
+      <li><a class="link" href="#local">當事方影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">2026 年出口管制現代化法案 · 12 月 20～27 日 · 資料截至 2026 年 12 月 28 日 12:30（台灣時間）</p>
+      <h1>川普不簽也不否決，史上最嚴晶片管制法案 1 月初自動上路：中國揚言反制，台廠要查到「客戶的客戶」</h1>
+      <p class="lede">美國參眾兩院 12 月 20 日、21 日先後通過《2026 年出口管制現代化法案》，眾議院票數是 331 比 0。它把最高階 AI 晶片賣給中國的禁令寫進法律，也管到雲端遠端使用與晶片設備。川普 12/24 說會簽，12/27 又在 Truth Social 改口：不簽、也不否決，讓它期限一到自動成為法律，時間點落在 2027 年 1 月 1 日到 2 日。法案通過後，輝達 12/22 跌 4.60%、AMD 跌 5.80%，台股兩天跌掉 2,250 點。</p>
+    </div>
+    <div class="stmt" aria-label="眾議院表決">
+      <div class="k">眾議院表決</div>
+      <div class="range">331:0<small></small></div>
+      <div class="was">參議院 12/20 無異議通過 · 1 月初自動生效</div>
+      <div class="stmt-row">
+        <div><div class="v">10 天</div><div class="l">總統考慮期限（不含週日）</div></div>
+        <div><div class="v">−4.60%</div><div class="l">輝達 12/22</div></div>
+        <div><div class="v">−2,250</div><div class="l">台股兩天跌點</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>八個重點看懂晶片管制法案</h2>
+      <p>一句話：以前是行政命令，總統談判時可以放寬；現在變成法律，誰當總統都不能輕易鬆手。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>全票通過。</b>參議院 12/20 無異議、眾議院 12/21 以 331 比 0 通過，101 人未投票。</div></li>
+      <li><div><b>三部法案合一。</b>AI 監督法案、晶片安全法案、管設備的 MATCH 法案。</div></li>
+      <li><div><b>最高階晶片全面禁售中國。</b>次一級要申請許可，銷量也有上限。</div></li>
+      <li><div><b>雲端也要管。</b>遠端租用美國 AI 晶片算力，也要納入許可制度。</div></li>
+      <li><div><b>設備要盟友跟進。</b>荷蘭、日本等有 150 天對齊，可再延最多 90 天。</div></li>
+      <li><div><b>川普不簽也不否決。</b>12/27 他說法案「沒有必要」，會嚴重傷害與中國的關係，但會放行。</div></li>
+      <li><div><b>1 月初上路。</b>多數報導寫期限到 1/1、1/2 自動成為法律。</div></li>
+      <li><div><b>股市先反應。</b>12/22 輝達 −4.60%、AMD −5.80%、費半約 −4.6%；台股 12/23 跌 3.61%。</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼國會突然全票通過</h2>
+      <p>第 1～3 點為報導事實，第 4 點含本報告推論。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>晶片還是流進中國</h3><p>有證據顯示中國企業在現有管制下仍取得輝達 AI 晶片，兩黨都批評商務部執行鬆散；華爾街日報報導，跨部會小組曾建議把 20～30 家企業列黑名單，商務部擱置一年多。</p></div><div class="ev"><span class="tag">擱置逾 1 年</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>黃仁勳風波</h3><p>輝達執行長 11 月因緋聞辭職又復職，對象之一被部分官員指與中國情報有關，北京否認。議員把它當成國安漏洞的例子。</p></div><div class="ev"><span class="tag">11/12 辭職</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>不信任川普會守住</h3><p>川普 12/15 與習近平晚宴後，中方說美國願意賣更多晶片。國會決定把規定寫成法律，不讓晶片變成談判籌碼。</p></div><div class="ev"><span class="tag">法律取代命令</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>為什麼川普不乾脆否決</h3><p>票數遠超過推翻否決所需的三分之二，否決只會再輸一次；不簽則能對北京說「這不是我要的」（推論）。</p></div><div class="ev"><span class="tag">331 票</span></div></div>
+    </div>
+    <div class="note">把它想成學校的手機規定：以前是老師口頭說「上課不能用手機」，老師心情好可以通融；現在寫進校規，還規定保管箱、借用登記，老師也不能自己放行（推論）。</div>
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>國會與白宮</span><span><i class="g"></i>中國與盟友</span><span><i></i>後續</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-12-17</div><div class="what">商務部長盧特尼克在參議院作證，談中國稀土威脅。</div></li>
+        <li class="key"><div class="date">2026-12-20</div><div class="what">參議院無異議通過（S. 6088）。</div></li>
+        <li class="key"><div class="date">2026-12-21</div><div class="what">眾議院 331 比 0 通過，當天送交總統。</div></li>
+        <li class="geo"><div class="date">2026-12-21～22</div><div class="what">荷蘭、歐盟表達不滿；中國商務部揚言反制。</div></li>
+        <li class="geo"><div class="date">2026-12-23</div><div class="what">美中延長貿易休兵半年，但不涵蓋出口管制。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-12-24</div><div class="what">川普受訪說「我會簽」。</div></li>
+        <li class="key"><div class="date">2026-12-27</div><div class="what"><b>川普改口不簽也不否決</b>。</div></li>
+        <li><div class="date">2027-01-01～02</div><div class="what">期限屆滿，自動成為法律。</div></li>
+        <li><div class="date">2027 年中</div><div class="what">盟友 150 天期限屆滿（以 1 月初起算）。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="law">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 法案內容</div>
+      <h2>管晶片、管雲端、管設備，三層一起收緊</h2>
+      <p>門檻數字來自 MarketAnalysis 與 BigGo 整理，本報告未逐條核對國會公布的條文。</p>
+    </div>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table><thead><tr><th>範圍</th><th>規定</th><th>時程或罰則</th></tr></thead><tbody>
+        <tr><td>最高階 AI 晶片</td><td>總運算力（TPP）達 21,000 或記憶體頻寬 6,500 GB/s 以上，不得核准賣中國</td><td>門檻凍結 18 個月</td></tr>
+        <tr><td>次一級 AI 晶片</td><td>TPP 4,800 以上或 1,400 GB/s 以上須許可；對中數量約以美國客戶出貨的一半為上限</td><td>核准前 15 天通知國會</td></tr>
+        <tr><td>雲端遠端使用</td><td>跨境租用 AI 算力納入許可架構</td><td>約 60 天內訂規則（Asia Times）</td></tr>
+        <tr><td>晶片防轉運</td><td>內建安全功能、位置驗證與稽核</td><td>商務部 1 年內訂規則</td></tr>
+        <tr><td>晶片製造設備</td><td>盟友須對齊，否則美國管制延伸到其設備</td><td>150 天，可延最多 90 天</td></tr>
+        <tr><td>罰則</td><td>民事罰款上限 120 萬美元或交易額 4 倍</td><td>追訴期延長到 10 年</td></tr>
+      </tbody></table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>1 月 1 日還是 1 月 2 日？</h3><ul class="plain">
+        <li>國會紀錄顯示法案 12/21 送交總統。總統有 10 天，週日不算。</li>
+        <li>從 12/22 起算、扣掉 12/27 週日，第 10 天是 1/1；過了這天沒動作就成為法律，所以有人寫 1/1、有人寫 1/2（本報告推算）。</li>
+      </ul></article>
+      <article class="card"><h3>TPP 是什麼</h3><ul class="plain">
+        <li>「總處理效能」，把晶片算力換算成單一分數，美國用它決定能不能賣。</li>
+        <li>分數越高越接近最先進的 AI 訓練晶片。</li>
+      </ul></article>
+    </div>
+    <div class="note warn">不簽署而成為法律，前提是國會沒有因休會而退件（口袋否決）。世界新聞網指參議院假期間有排短會，因此不適用口袋否決。</div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 對當事方的影響</div>
+      <h2>輝達少了彈性，設備商夾在中間，中國要選怎麼還手</h2>
+      <p>當事方包括美國晶片商、設備商、中國、盟友與川普政府。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">眾院贊成</div><div class="v">331</div><div class="d">共和 166、民主 165</div></div>
+      <div class="tile"><div class="l">參院</div><div class="v">無異議</div><div class="d">12/20</div></div>
+      <div class="tile"><div class="l">輝達 12/22</div><div class="v">−4.60%</div><div class="d">134.93 美元</div></div>
+      <div class="tile"><div class="l">AMD 12/22</div><div class="v">−5.80%</div><div class="d">475.64 美元</div></div>
+      <div class="tile"><div class="l">ASML 12/22</div><div class="v">−4.16%</div><div class="d">1,350 美元</div></div>
+      <div class="tile"><div class="l">民事罰款</div><div class="v">4 倍</div><div class="d">交易額，原 2 倍</div></div>
+      <div class="tile"><div class="l">盟友期限</div><div class="v">150 天</div><div class="d">可延最多 90 天</div></div>
+      <div class="tile"><div class="l">ASML 中國占比</div><div class="v">約 1/4</div><div class="d">分析師估</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>輝達、AMD</h3><ul class="plain">
+        <li>分析師指兩家早已大致被擋在中國資料中心市場外，直接營收影響有限（BigGo）。</li>
+        <li>長期影響在於連放寬的可能性都沒了（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>設備商 ASML</h3><ul class="plain">
+        <li>公司說正在評估影響，規定可能削弱它在中國維修機台的能力。</li>
+        <li>分析師估，中國占銷售約四分之一，其中約一半可能受衝擊。</li>
+      </ul></article>
+      <article class="card"><h3>中國</h3><ul class="plain">
+        <li>商務部指美國過度延伸國安概念，將「堅決反制」。</li>
+        <li>選項包括全面限制稀土出口；美國官員說北京可能等到執行後才動手。</li>
+      </ul></article>
+      <article class="card"><h3>盟友</h3><ul class="plain">
+        <li>荷蘭首相 Rob Jetten 說是企業與消費者的壞消息；歐盟表示遺憾。</li>
+        <li>日本經產大臣赤澤亮正擔心破壞合作前提。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 股價與市場反應</div>
+      <h2>法案通過後的 12/22，晶片股全面下跌</h2>
+      <p>圖為 12/22 單日漲跌（Stock Analysis）；紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12 月 22 日單日漲跌</p>
+        <p class="chart-sub">美股以美元計、台股以新台幣計</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card"><h3>盤面紀錄</h3><ul class="plain small">
+        <li><b>費半：</b>12/22 跌約 4.6%；標普只跌約 0.4%、那斯達克約 1.0%（NBC）。</li>
+        <li><b>稀土股逆勢：</b>MP Materials 漲 13.95%，市場押中國會用稀土反制。</li>
+        <li><b>不只法案：</b>同一天標普調降輝達信評，油價也漲 3.6%。</li>
+        <li><b>台股：</b>12/22 跌 853.20 點、12/23 跌 1,396.36 點，12/24 彈 768.89 點。</li>
+        <li><b>12/27 貼文後：</b>美股夜間交易輝達跌逾 1%、AMD 與英特爾各跌逾 2%（StockTwits）。</li>
+      </ul></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table class="stocks"><thead><tr><th>股票</th><th>12/22 收盤</th><th>單日</th><th>12/21→12/24</th></tr></thead><tbody>
+        <tr><td>輝達（NVDA）</td><td class="num">134.93 美元</td><td class="num down">−4.60%</td><td class="num up">+0.28%</td></tr>
+        <tr><td>AMD</td><td class="num">475.64 美元</td><td class="num down">−5.80%</td><td class="num down">−4.72%</td></tr>
+        <tr><td>ASML</td><td class="num">1,350.00 美元</td><td class="num down">−4.16%</td><td class="num down">−4.55%</td></tr>
+        <tr><td>英特爾（INTC）</td><td class="num">56.87 美元</td><td class="num down">−3.94%</td><td class="num down">−3.60%</td></tr>
+        <tr><td>台積電 ADR（TSM）</td><td class="num">347.09 美元</td><td class="num down">−3.06%</td><td class="num down">−2.77%</td></tr>
+        <tr><td>台積電（2330）</td><td class="num">2,145 元</td><td class="num down">−2.28%</td><td class="num down">−3.42%</td></tr>
+        <tr><td>MP Materials</td><td class="num">40.83 美元</td><td class="num up">+13.95%</td><td class="num up">+15.99%</td></tr>
+      </tbody></table>
+    </div>
+    <div class="note">「12/21→12/24」為本報告自行計算，起點是眾議院表決當天收盤。輝達兩天就漲回來，AMD 與 ASML 沒有；市場擔心的是設備與替代供應商，不是輝達的中國生意（推論）。</div>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 對世界的影響</div>
+      <h2>美國國內法要管到荷蘭和日本的工廠</h2>
+      <p>第 1 張卡為報導事實，第 2、3 張含推論。</p>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <article class="card"><h3>域外效力爭議</h3><ul class="plain small">
+        <li>不對齊的國家，自家設備也可能被美國管制。</li>
+        <li>歐盟說域外管制不是夥伴間該有的做法（NBC）。</li>
+      </ul></article>
+      <article class="card"><h3>稀土反制</h3><ul class="plain small">
+        <li>若中國全面禁止稀土，汽車、國防、電子都會缺料。</li>
+        <li>貿易休兵到 2027/7/10，給雙方留了緩衝。</li>
+      </ul></article>
+      <article class="card"><h3>中國自主化</h3><ul class="plain small">
+        <li>威剛董事長陳立白認為管制會「反效果」，加快中國 AI 自主。</li>
+        <li>短期算力吃緊，中長期扶植出更多中國對手（推論）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 之後可能的影響</div>
+      <h2>三種劇本：關鍵在細則寫多嚴、中國還手多重</h2>
+      <p>以下劇本皆為本報告推論，不是預測，也不構成投資建議。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>法律上路、執行放軟</h3><ul class="plain small">
+        <li>商務部壓線公布規則，許可審查慢慢來。</li>
+        <li>晶片股震盪後回穩，合規成本上升。</li>
+      </ul><p class="trig">觸發條件：川普政府用細則保留彈性</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 偏壞情境</div><h3>中國重手反制</h3><ul class="plain small">
+        <li>供應鏈斷料，股市重挫，貿易休兵破局。</li>
+        <li>美國恢復關稅施壓。</li>
+      </ul><p class="trig">觸發條件：宣布稀土禁令或把美企列黑名單</p></article>
+      <article class="card"><div class="prob">劇本 C · 偏好情境</div><h3>盟友談出共同規則</h3><ul class="plain small">
+        <li>設備商知道界線在哪裡，不確定性下降。</li>
+        <li>中國市場縮小，但其他地區擴產補上。</li>
+      </ul><p class="trig">觸發條件：荷蘭、日本在 150 天內達成協議</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>1/1～1/2</b>：法案是否如期成為法律。</li>
+      <li><b>中國商務部公告</b>：稀土、實體清單與關稅。</li>
+      <li><b>雲端許可細則</b>：租算力給中國客戶的定義。</li>
+      <li><b>荷蘭與日本</b>：是否同意對齊設備管制。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 各產業影響</div>
+      <h2>設備商壓力最大，合規與驗證服務反而有商機</h2>
+      <p>影響說明含推論。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>AI 晶片</h3><span class="tag">放寬無望</span></div><p>原本期待的對中解禁空間沒了，但現有中國營收已低。</p><div class="data">AMD −5.80%</div></article>
+      <article class="card"><div class="top"><h3>半導體設備</h3><span class="tag">最難受</span></div><p>維修中國機台受限，且中國是大客戶。</p><div class="data">ASML −4.16%</div></article>
+      <article class="card"><div class="top"><h3>晶圓代工</h3><span class="tag">間接受限</span></div><p>替中國客戶代工高階晶片會受美國法律約束。</p><div class="data">台積電 ADR −3.06%</div></article>
+      <article class="card"><div class="top"><h3>雲端服務</h3><span class="tag">要查租客</span></div><p>出租算力得確認使用者是誰、在哪裡。</p><div class="data">約 60 天訂規則</div></article>
+      <article class="card"><div class="top"><h3>伺服器組裝</h3><span class="tag">文件變多</span></div><p>再出口要交代最終用途，二線廠負擔較重。</p><div class="data">緯創 12/22 −2.95%</div></article>
+      <article class="card"><div class="top"><h3>稀土與磁材</h3><span class="tag">題材升溫</span></div><p>反制想像推升美國礦商股價。</p><div class="data">MP +13.95%</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 對台灣的影響</div>
+      <h2>訂單影響有限，但每一批貨都要說得清楚</h2>
+      <p>「現在看得到的影響」為報導事實；「接下來要注意」為推論。</p>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>官方評估：</b>經濟部貿易署副署長胡啟娟說，台廠主要客戶在美國，受管制的東南亞客戶占比低，初估影響有限。</li>
+        <li><b>溝通機制：</b>行政院發言人李慧芝說，台美已有出口管制合作機制。</li>
+        <li><b>業者負擔：</b>台經院劉佩真指，審查延伸到「客戶的客戶」，二線廠較難負擔行政成本。</li>
+        <li><b>安全話題：</b>川普貼文寫「幾乎所有晶片都是在中國（台灣！）製造」；白宮幕僚也向議員警告法案可能讓中國攻台（今周刊引述華爾街日報、Axios）。</li>
+      </ul></article>
+      <article class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>代工廠：</b>接中國客戶的先進製程訂單前，要先確認是否踩到新門檻。</li>
+        <li><b>伺服器廠：</b>出貨到東南亞的機櫃，最終使用者文件要更完整。</li>
+        <li><b>投資人：</b>細則公布前，消息面會讓半導體股波動變大。</li>
+        <li><b>稀土：</b>若中國反制，馬達、散熱風扇、硬碟零件廠可能缺磁鐵。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 新聞重點比較</div>
+      <h2>美國媒體看股市與盟友，台灣媒體看川普改口與台廠</h2>
+      <p>同一部法案，連生效日期都有不同寫法。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table><thead><tr><th>媒體</th><th>主要切入點</th><th>特別強調</th></tr></thead><tbody>
+        <tr><td>NBC News</td><td>市場震盪與盟友反彈</td><td>荷蘭、歐盟、ASML</td></tr>
+        <tr><td>BigGo Finance</td><td>法案細節與倒數</td><td>150 天、罰款 4 倍</td></tr>
+        <tr><td>MarketAnalysis</td><td>門檻與評等</td><td>21,000 TPP、半量上限</td></tr>
+        <tr><td>StockTwits（Yahoo）</td><td>川普「危險的法案」</td><td>夜間交易跌幅</td></tr>
+        <tr><td>世界新聞網</td><td>川普長文</td><td>不適用口袋否決</td></tr>
+        <tr><td>自由時報</td><td>不簽也不否決</td><td>三項配套法案</td></tr>
+        <tr><td>今周刊</td><td>川普又轉彎</td><td>白宮台海警告</td></tr>
+        <tr><td>聯合新聞網</td><td>台廠影響</td><td>經濟部：影響有限</td></tr>
+      </tbody></table>
+    </div>
+    <div class="sub-h">數字或說法不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table><thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead><tbody>
+        <tr><td>生效日期</td><td>1 月 1 日前到期（BigGo、世界新聞網）</td><td>1 月 2 日生效（中央社標題、新頭殼）</td><td>10 天期限到 1/1 結束，隔天成為法律；兩種寫法都合理。</td></tr>
+        <tr><td>川普立場</td><td>會簽（12/24，NBC 訪問）</td><td>不簽也不否決（12/27 貼文）</td><td>三天內改口，以最新說法為準。</td></tr>
+        <tr><td>ASML 跌 4.2% 是哪天</td><td>12/21（NBC）</td><td>12/22（BigGo、Stock Analysis）</td><td>歷史價格顯示 12/22 跌 4.16%、12/21 跌 1.80%。</td></tr>
+        <tr><td>輝達跌約 5%</td><td>隔夜盤 −5.04%（TradingKey）</td><td>正式收盤 −4.60%（Stock Analysis）</td><td>隔夜與正式交易時段不同。</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下公開資料，資料截至 2026 年 12 月 28 日 12:30（台灣時間）。</p>
+    </div>
+    <ol class="sources">
+      <li><a href="https://www.nbcnews.com/business/markets/export-controls-nvidia-asml-trump-stocks-rcna615947" target="_blank" rel="noopener">NBC News — New export controls put global AI chip industry on edge（12/22）</a></li>
+      <li><a href="https://finance.biggo.com/news/12ec5d0c-2de6-4e4a-bec1-33cee9732d3a" target="_blank" rel="noopener">BigGo Finance — Trump Says He Will Sign Sweeping Chip Export Controls Bill（12/24）</a></li>
+      <li><a href="https://finance.yahoo.com/markets/stocks/articles/trump-says-china-chip-bill-015220510.html" target="_blank" rel="noopener">StockTwits（Yahoo 財經）— Trump Says China Chip Bill Is 'Bad And Dangerous' But Will Let It Pass（12/28）</a></li>
+      <li><a href="https://marketanalysis.com/chip-stocks-fall-export-controls-modernization-act-nvidia-rating/" target="_blank" rel="noopener">MarketAnalysis — Chip Stocks Fall as Congress Passes China Export Curbs（12/23）</a></li>
+      <li><a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262357601-house-chip-bill-nvidia-amd-tsmc-broadcom-ai-tradingkey" target="_blank" rel="noopener">TradingKey — House Passes Chip Control Bill（12/22）</a></li>
+      <li><a href="https://asiatimes.com/2026/12/us-china-trade-truce-extension-dispels-fears-of-rare-earth-ban/" target="_blank" rel="noopener">Asia Times — 法案期限與稀土（12/25）</a></li>
+      <li><a href="https://www.worldjournal.com/wj/story/121468/9965414" target="_blank" rel="noopener">世界新聞網 — 川普發長文：不會簽署晶片管制法案，但會放行（12/27）</a></li>
+      <li><a href="https://newtalk.tw/news/view/2026-12-28/1079006" target="_blank" rel="noopener">新頭殼 — 川普不簽署也不否決，預計 1/2 自動生效（12/28）</a></li>
+      <li><a href="https://ec.ltn.com.tw/article/breakingnews/5685406" target="_blank" rel="noopener">自由時報 — 晶片管制法案逾 10 天期限將自動生效（12/28）</a></li>
+      <li><a href="https://businesstoday.com.tw/article/category/183025/post/202612280001" target="_blank" rel="noopener">今周刊 — 川普又轉彎！不簽署晶片管制法案（12/28）</a></li>
+      <li><a href="https://udn.com/news/story/6656/9960224" target="_blank" rel="noopener">聯合新聞網 — 經濟部：台廠東南亞客戶占比低，影響有限（12/24）</a></li>
+      <li><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=cea41c24-f478-4462-91c4-e599d05cac5c" target="_blank" rel="noopener">MoneyDJ — 晶片管制法案對台灣經濟成長影響有限（12/24）</a></li>
+      <li><a href="https://life.tw/article/%E7%BE%8E%E4%B8%AD%E8%B2%BF%E6%98%93%E4%BC%91%E6%88%B0%E5%BB%B6%E8%87%B3%E6%98%8E%E5%B9%B47%E6%9C%88-%E5%8F%B0%E7%B6%93%E9%99%A2%E4%BC%B0%E5%8F%B0%E7%81%A3ai%E4%BC%BA%E6%9C%8D%E5%99%A8%E5%BB%A0%E6%9F%A5%E6%A0%B8%E6%88%90%E6%9C%AC%E4%BB%8D-3282468" target="_blank" rel="noopener">LIFE 生活網 — 台經院：伺服器廠查核成本仍會升高（12/24）</a></li>
+      <li><a href="https://money.udn.com/money/story/5607/9962961" target="_blank" rel="noopener">經濟日報 — 12 月 26 日五件財經大事（12/26）</a></li>
+      <li><a href="https://cna.com.tw/news/afe/202612280011.aspx" target="_blank" rel="noopener">中央社 — 台股封關倒數與晶片法案（12/28）</a></li>
+      <li><a href="https://stockanalysis.com/stocks/amd/history/" target="_blank" rel="noopener">Stock Analysis — 美股與台積電歷史價格</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 28 日 12:30（台灣時間）。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+    var STOCKS = [
+    {l:'MP Materials（美）', s:'40.83 美元', v:13.95},
+    {l:'標普 500 ETF（美）', s:'728.70 美元', v:-0.38},
+    {l:'台積電', s:'2,145 元', v:-2.28},
+    {l:'博通（美）', s:'388.94 美元', v:-2.71},
+    {l:'台積電 ADR（美）', s:'347.09 美元', v:-3.06},
+    {l:'美光（美）', s:'773.92 美元', v:-3.26},
+    {l:'英特爾（美）', s:'56.87 美元', v:-3.94},
+    {l:'ASML（美）', s:'1,350.00 美元', v:-4.16},
+    {l:'輝達（美）', s:'134.93 美元', v:-4.60},
+    {l:'半導體 ETF（美）', s:'140.61 美元', v:-4.68},
+    {l:'AMD（美）', s:'475.64 美元', v:-5.80}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本央行 12 月升息解讀</title>
+<meta name="description" content="日本央行 2026 年 12 月 18 日以 7 比 2 升息 1 碼到 1.5%、31 年新高：反對委員理由、植田和男談話、日圓為何不升、日股反應、利差交易風險，以及對台灣換匯族、出口業與央行的影響。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#2a78d6;
+  --accent-ink:#1f62b3;
+  --accent-wash:rgba(42,120,214,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#0f1115;
+  --hero-ink:#f5f4f0;
+  --hero-ink-2:#a9a8a2;
+  --hero-accent:#7fb2f0;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#141518;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#141518;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* single-series bars */
+.hbars{display:grid; gap:10px}
+.hbar{display:grid; grid-template-columns:9.5em minmax(60px,1fr) 4em; gap:12px; align-items:center; font-size:14px}
+.hbar .lab{color:var(--ink-2); line-height:1.3}
+.hbar .lab small{display:block; color:var(--muted); font-size:12px}
+.hbar .track{height:14px}
+.hbar .fill{height:100%; background:var(--accent); border-radius:0 4px 4px 0; min-width:3px}
+.hbar.muted-bar .fill{background:var(--neutral-bar)}
+.hbar.est .fill{opacity:.45}
+.hbar .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+  .hbar{grid-template-columns:7.5em minmax(50px,1fr) 3.5em; gap:8px; font-size:13px}
+  .stmt-row .v{font-size:15px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當事方影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">日本央行・日圓 · 12 月 18 日決議 · 資料截至 2026 年 12 月 28 日 12:30（台灣時間）</p>
+      <h1>日本央行升息到 1.5%、31 年新高：一年三度升息，日圓卻還在 161 附近</h1>
+      <p class="lede">日本央行 12 月 18 日以 7 比 2 決議，把政策利率從 1.25% 調高到 1.5%，是 1995 年以來最高，也是 37 年來第一次在一年內升息三次。市場早就料到，日圓幾乎沒動，當天在 1 美元兌 161 日圓上下；日經 225 指數反而漲 1.20% 收 60,482.35 點。總裁植田和男說沒有預設升息步調，下一次會議在 2027 年 1 月 21～22 日。</p>
+    </div>
+    <div class="stmt" aria-label="日本政策利率">
+      <div class="k">日本政策利率</div>
+      <div class="range">1.5<small>%</small></div>
+      <div class="was">原 1.25% · 12/21 生效 · 1995 年以來最高</div>
+      <div class="stmt-row">
+        <div><div class="v">7 比 2</div><div class="l">表決結果</div></div>
+        <div><div class="v">約 161</div><div class="l">美元兌日圓</div></div>
+        <div><div class="v">+1.20%</div><div class="l">日經 225（12/18）</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>八個重點看懂日本央行升息</h2>
+      <p>一句話：利率升到 31 年新高，但日本和美國的利差還有 2.5 個百分點以上，所以日圓沒有跟著變強。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>升息 1 碼到 1.5%。</b>一碼是 0.25 個百分點；新利率 12 月 21 日生效，是 1995 年以來最高（日本央行、investingLive）。</div></li>
+      <li><div><b>7 比 2 通過。</b>淺田東一郎、佐藤綾乃主張維持 1.25%，和 9 月會議的票數相同。</div></li>
+      <li><div><b>今年第三次。</b>6 月、9 月、12 月各升一次，是 1989 年以來、37 年來首次一年升三次（今周刊、聯合新聞網）。</div></li>
+      <li><div><b>通膨是主因。</b>日本 11 月核心 CPI（不含生鮮食品）年增 2.6%，高於 10 月的 2.2%，是一年來最快。</div></li>
+      <li><div><b>日圓沒升。</b>決議後約 161.1～161.3，紐約尾盤一度回到 161.71（Admirals、TMGM）。</div></li>
+      <li><div><b>日股照漲。</b>日經 225 漲 716.39 點（+1.20%）收 60,482.35 點，重返 6 萬點。</div></li>
+      <li><div><b>植田不給時間表。</b>他說對步調沒有任何預設想法，每次會議看數據，包括 1 月。</div></li>
+      <li><div><b>市場看 3 月。</b>路透調查預估 2027 年 3 月底前到 1.75%、2028 年前到 2%。</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>通膨變快、日圓太弱，日本央行不能再等</h2>
+      <p>第 1～3 點為報導事實，第 4 點含本報告推論。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>物價又加速</h3><p>11 月核心 CPI 年增 2.6%、整體 CPI 2.5%，扣除生鮮與能源也有 2.2%，都高於 2% 目標。央行聲明提到企業物價持續偏高。</p></div><div class="ev"><span class="tag">核心 CPI 2.6%</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>日圓弱到影響物價</h3><p>美元兌日圓 12 月 16 日一度突破 162。日圓越弱，進口的油、糧食越貴；植田說匯率可能透過通膨預期影響物價。</p></div><div class="ev"><span class="tag">12/16 破 162</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>利率仍算低</h3><p>聲明說實質利率（扣掉物價後的利率）仍低、金融環境仍寬鬆。日本央行估中立利率約 1.1%～2.5%，1.5% 還在區間下半段（今周刊）。</p></div><div class="ev"><span class="tag">中立 1.1%～2.5%</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>為什麼日圓不領情</h3><p>聯準會 12 月 9 日也升到 4.00%～4.25%，美日利差仍約 2.5～2.75 個百分點。升息早在預期內，決議前市場已押約 86% 機率，等於「消息出來前就漲完了」（推論）。</p></div><div class="ev"><span class="tag">利差約 2.5 個百分點</span></div></div>
+    </div>
+    <div class="note">把利差想成水位差：日本把水位抬高一點，但美國水位還高出一大截，錢照樣往美國流。日本升 0.25 個百分點，改變的是方向感，不是落差本身（推論）。</div>
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>日本央行</span><span><i class="g"></i>匯率與美國</span><span><i></i>後續</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="key"><div class="date">2025-12-19</div><div class="what">升到 0.75%，全體一致。</div></li>
+        <li class="geo"><div class="date">2026-04-30～05-06</div><div class="what">日本財務省進場買日圓 11.73 兆日圓。</div></li>
+        <li class="key"><div class="date">2026-06-16</div><div class="what">升到 1.0%，7 比 1；植田當次缺席。</div></li>
+        <li class="geo"><div class="date">2026-07-30～08-03</div><div class="what">再度干預 15.40 兆日圓，7/31 與美國聯手。</div></li>
+        <li class="key"><div class="date">2026-09-18</div><div class="what">升到 1.25%，7 比 2。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-10-30</div><div class="what">按兵不動；高田創主張升到 1.5%，以 8 比 1 遭否決。</div></li>
+        <li class="geo"><div class="date">2026-12-09</div><div class="what">聯準會升息到 4.00%～4.25%。</div></li>
+        <li class="key"><div class="date">2026-12-18</div><div class="what"><b>升到 1.5%</b>，7 比 2，12/21 生效。</div></li>
+        <li><div class="date">2027-01-21～22</div><div class="what">下次會議與展望報告。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對當事方的影響</div>
+      <h2>銀行多賺利息，借錢的家庭與政府多付利息</h2>
+      <p>當事方包括日本央行、日本家庭與企業、財務省。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">政策利率</div><div class="v">1.50%</div><div class="d">原 1.25%</div></div>
+      <div class="tile"><div class="l">基本放款利率</div><div class="v">1.75%</div><div class="d">補充存款利率 1.5%</div></div>
+      <div class="tile"><div class="l">核心 CPI</div><div class="v">2.6%</div><div class="d">11 月，10 月 2.2%</div></div>
+      <div class="tile"><div class="l">10 年期日債</div><div class="v">約 2.7%</div><div class="d">12/18 小升</div></div>
+      <div class="tile"><div class="l">失業率</div><div class="v">2.5%</div><div class="d">11 月</div></div>
+      <div class="tile"><div class="l">日經 225</div><div class="v">60,482.35</div><div class="d">12/18 +1.20%</div></div>
+      <div class="tile"><div class="l">東證指數</div><div class="v">3,844.38</div><div class="d">12/18 +0.74%</div></div>
+      <div class="tile"><div class="l">東京核心 CPI</div><div class="v">3.1%</div><div class="d">12 月，18 個月新高</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>日本央行內部</h3><ul class="plain">
+        <li>淺田東一郎想再多花時間看先前升息的滯後效果；佐藤綾乃也主張先評估累積影響（Admirals、FX Detective）。</li>
+        <li>植田表示這不會是最後一次升息，但沒有預定步調（TMGM 轉述）。</li>
+      </ul></article>
+      <article class="card"><h3>家庭與企業</h3><ul class="plain">
+        <li>浮動房貸與企業短期借款成本會跟著上升；存款利息也會變多。</li>
+        <li>日圓仍弱，出口商換匯利益沒有消失，進口商壓力也沒有解除（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>日本財務省</h3><ul class="plain">
+        <li>今年已兩次進場，合計約 27 兆日圓。分析師認為若衝向 165 附近，可能再度干預。</li>
+        <li>利率越高，政府發債利息越重；10 年期日債殖利率已約 2.7%（investingLive）。</li>
+      </ul></article>
+      <article class="card"><h3>國際投資人</h3><ul class="plain">
+        <li>借日圓買美元資產的「利差交易」仍有不小的正利差（TMGM）。</li>
+        <li>但日債殖利率上升，讓日本資金留在國內的誘因變大（貝萊德，MoneyDJ 引述）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>日股、台股當天都漲，升息早已反映在價格裡</h2>
+      <p>圖為 12/18 單日漲跌；台股、日股取自 Stock Analysis，指數取自財經媒體收盤報導；紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12 月 18 日單日漲跌</p>
+        <p class="chart-sub">日股以日圓計、台股以新台幣計</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card"><h3>盤面紀錄</h3><ul class="plain small">
+        <li><b>日經 225：</b>盤中一度衝破 60,900 點，美光財報後股價下跌、拖累鎧俠，漲幅收窄（中國財經媒體收盤報導）。</li>
+        <li><b>豐田：</b>升息後一週走強，12/25 收 3,540 日圓，比 12/17 高 8.16%。</li>
+        <li><b>三菱日聯：</b>銀行股理論上受惠升息，但當天只漲 0.17%，因為市場已提前反映（推論）。</li>
+        <li><b>美元兌日圓：</b>12/15 為 162.10，決議後約 161.15。</li>
+        <li><b>台股：</b>加權指數 12/18 收 38,437.38 點，漲 170.15 點。</li>
+      </ul></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table class="stocks"><thead><tr><th>指數 / 股票</th><th>12/18 收盤</th><th>單日</th><th>12/17→12/25</th></tr></thead><tbody>
+        <tr><td>日經 225</td><td class="num">60,482.35</td><td class="num up">+1.20%</td><td class="num up">+0.80%</td></tr>
+        <tr><td>豐田（7203）</td><td class="num">3,314 日圓</td><td class="num up">+1.25%</td><td class="num up">+8.16%</td></tr>
+        <tr><td>三菱日聯（8306）</td><td class="num">2,997.5 日圓</td><td class="num up">+0.17%</td><td class="num up">+1.59%</td></tr>
+        <tr><td>台積電（2330）</td><td class="num">2,125 元</td><td class="num up">+1.67%</td><td class="num up">+1.44%</td></tr>
+        <tr><td>加權指數</td><td class="num">38,437.38</td><td class="num up">+0.44%</td><td class="num down">−0.59%</td></tr>
+      </tbody></table>
+    </div>
+    <div class="note">「12/17→12/25」為本報告自行計算；台股 12/25 休市，以 12/24 收盤計。日經 12/17 收盤由 12/18 收盤與漲點回推，12/25 收 60,245.04 點。豐田 12/22 單日漲 3.87%，本報告未查到該日漲因。</div>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>全球一起升息，便宜的日圓資金正在變貴</h2>
+      <p>第 1 張卡為報導事實，第 2、3 張含推論。</p>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <article class="card"><h3>各國利率 12 月</h3><ul class="plain small">
+        <li>聯準會 4.00%～4.25%（12/9 升）。</li>
+        <li>日本央行 1.5%（12/18 升）。</li>
+        <li>台灣央行重貼現率 2.125%（12/17 升半碼）。</li>
+      </ul></article>
+      <article class="card"><h3>利差交易</h3><ul class="plain small">
+        <li>2024 年 8 月 5 日日圓急升、利差交易平倉，東證指數一天跌 12%（國際清算銀行，Regards of Wallstreet 引述）。</li>
+        <li>這次日圓沒急升，平倉壓力有限；風險在於日圓若突然轉強（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>全球債市</h3><ul class="plain small">
+        <li>日本投資人是美債大買家；日債殖利率約 2.7%，留在國內的吸引力上升。</li>
+        <li>若資金回流日本，美國長天期利率可能再往上（推論）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>三種劇本：看 3 月升不升、日圓會不會衝破 165</h2>
+      <p>以下劇本皆為本報告推論，不是預測，也不構成投資建議。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>3 月再升到 1.75%</h3><ul class="plain small">
+        <li>符合路透調查與多數專家預期。</li>
+        <li>日圓在 155～163 之間波動。</li>
+      </ul><p class="trig">觸發條件：春季薪資談判結果不錯、核心 CPI 維持 2.5% 上下</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 偏壞情境</div><h3>日圓急貶、逼出干預</h3><ul class="plain small">
+        <li>日本財務省第三次進場，匯率單日劇烈波動。</li>
+        <li>央行被迫提前升息，股市承壓。</li>
+      </ul><p class="trig">觸發條件：美國 1 月再升息、美元衝向 165</p></article>
+      <article class="card"><div class="prob">劇本 C · 偏好情境</div><h3>日圓溫和回升</h3><ul class="plain small">
+        <li>利差縮小，日圓慢慢升值。</li>
+        <li>進口物價壓力下降，日本央行可以放慢。</li>
+      </ul><p class="trig">觸發條件：美國通膨降溫、聯準會停止升息</p></article>
+    </div>
+    <div class="note warn">截至 12/28，日本央行 12 月會議的「主要意見」與會議紀錄尚未納入本報告；聲明原文 PDF 無法讀取文字，字句依媒體轉述。</div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>1/21～22 會議</b>：會不會更新物價預測與升息暗示。</li>
+      <li><b>美元兌日圓 162～165</b>：日本財務省口頭警告與干預的敏感區。</li>
+      <li><b>東京 CPI</b>：12 月核心年增 3.1%，若延續會加快升息。</li>
+      <li><b>聯準會 1/26～27 會議</b>：市場估升息機率逾 85%。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>銀行與內需股受惠，靠便宜日圓的生意要重算成本</h2>
+      <p>影響說明含推論。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>日本銀行</h3><span class="tag">利差擴大</span></div><p>放款利率隨政策利率上升，存放款利差變寬；但股價已提前反映。</p><div class="data">三菱日聯 +0.17%</div></article>
+      <article class="card"><div class="top"><h3>汽車與出口</h3><span class="tag">仍受惠弱日圓</span></div><p>美元兌日圓 161 仍讓海外獲利換回更多日圓。</p><div class="data">豐田 +1.25%</div></article>
+      <article class="card"><div class="top"><h3>房地產</h3><span class="tag">成本上升</span></div><p>日本房貸多為浮動利率，利率連三升會壓低買氣（推論）。</p><div class="data">1.25%→1.5%</div></article>
+      <article class="card"><div class="top"><h3>半導體設備</h3><span class="tag">看美國臉色</span></div><p>日股半導體當天跟美股漲，和利率關係不大。</p><div class="data">日經 +1.20%</div></article>
+      <article class="card"><div class="top"><h3>旅遊</h3><span class="tag">日本仍便宜</span></div><p>1 元台幣可換約 4.77 日圓，赴日旅遊成本變化小。</p><div class="data">台銀 0.2093</div></article>
+      <article class="card"><div class="top"><h3>保險與資產管理</h3><span class="tag">資金調度</span></div><p>日債利息變好，海外投資的匯率避險成本要重算（推論）。</p><div class="data">10 年債約 2.7%</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>換日圓差不了多少，真正要看的是資金往哪裡流</h2>
+      <p>「現在看得到的影響」為報導事實；「接下來要注意」為推論。</p>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>換匯：</b>台銀日圓現金賣出價約 0.2093，換 10 萬日圓約 2 萬 930 元，升息前後差異很小。</li>
+        <li><b>利差：</b>台灣重貼現率 2.125%，和日本只差 0.625 個百分點（聯合新聞網）。</li>
+        <li><b>存款：</b>國銀 12/21 起調高存款利率，定存多加 0.125 個百分點（MoneyDJ）。</li>
+        <li><b>外資：</b>國泰世華首席經濟學家林啟超說，外資 10、11 月出現歷史級淨匯出（MoneyDJ）。</li>
+      </ul></article>
+      <article class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>哈日族：</b>日圓未必會一路升，分批換比猜低點實際。</li>
+        <li><b>日圓貸款或日本房產：</b>浮動利率的利息會再往上。</li>
+        <li><b>出口業：</b>日圓若轉強，工具機等與日本競爭的台廠報價壓力會減輕。</li>
+        <li><b>股市：</b>日圓若短期急升，利差交易平倉可能讓外資連台股一起賣。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>外媒看日圓為何不動，台灣媒體看換匯與利差</h2>
+      <p>匯市網站把焦點放在美元兌日圓，台灣媒體多寫「一年三度升息」與旅遊換匯。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table><thead><tr><th>媒體</th><th>主要切入點</th><th>特別強調</th></tr></thead><tbody>
+        <tr><td>日本央行</td><td>正式決議</td><td>12/21 生效、利率指引變更</td></tr>
+        <tr><td>investingLive</td><td>亞洲盤匯市</td><td>核心 CPI 2.6%、日債殖利率</td></tr>
+        <tr><td>Admirals</td><td>日圓為何在 161</td><td>利差 2.5～2.75 個百分點</td></tr>
+        <tr><td>TMGM</td><td>日圓疲弱</td><td>植田「不是最後一次」</td></tr>
+        <tr><td>今周刊</td><td>37 年來首見</td><td>中立利率與終點利率</td></tr>
+        <tr><td>聯合新聞網</td><td>台日利差</td><td>只差 0.625 個百分點</td></tr>
+        <tr><td>MoneyDJ</td><td>資金流向</td><td>日債吸引力上升、外資匯出</td></tr>
+      </tbody></table>
+    </div>
+    <div class="sub-h">數字或說法不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table><thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead><tbody>
+        <tr><td>決議後日圓方向</td><td>約 161.1，日圓小升（investingLive、Admirals）</td><td>紐約尾盤 161.71，比前一天弱（TMGM）</td><td>觀察時間不同：前者為亞洲盤，後者為紐約盤。</td></tr>
+        <tr><td>植田的語氣</td><td>對時間點「很少指引」（Admirals）</td><td>「不會是最後一次升息」（TMGM）</td><td>兩者不衝突：方向明確、時間不明。</td></tr>
+        <tr><td>佐藤綾乃反對理由</td><td>先評估過去升息的累積影響（Admirals）</td><td>認為經濟風險往兩個方向都增加（Regards of Wallstreet）</td><td>媒體轉述重點不同，聲明原文未能核對。</td></tr>
+        <tr><td>下次升息時點</td><td>多數預期 2027 年 3 月（今周刊）</td><td>市場完全反映要到 6 月（TMGM）</td><td>前者為專家調查，後者為利率交換價格。</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下公開資料，資料截至 2026 年 12 月 28 日 12:30（台灣時間）。</p>
+    </div>
+    <ol class="sources">
+      <li><a href="https://www.boj.or.jp/en/mopo/mpmdeci/state_2026/index.htm" target="_blank" rel="noopener">日本央行 — 2026 年金融政策決定一覽（12/18）</a></li>
+      <li><a href="https://investinglive.com/news/investinglive-asia-pacific-market-news-wrap-japan-raises-rates-to-a-31-year-high/" target="_blank" rel="noopener">investingLive — Japan raises rates to a 31-year high（12/18）</a></li>
+      <li><a href="https://admiralmarkets.com/analytics/traders-blog/boj-rate-hike-1-5-usd-jpy-161" target="_blank" rel="noopener">Admirals — BoJ Raises Rates to 1.5%: Why USD/JPY Stays Above 161（12/18）</a></li>
+      <li><a href="https://www.regardsofwallstreet.com/news/bank-of-japan-rate-decision-december-18-2026-what-time" target="_blank" rel="noopener">Regards of Wallstreet — Bank of Japan Decision December 18, 2026</a></li>
+      <li><a href="https://fxdetectiveforward.substack.com/p/the-bank-of-japan-raised-its-policy" target="_blank" rel="noopener">FX Detective Forward — The Bank of Japan raised its policy rate to 1.5 percent（12/18）</a></li>
+      <li><a href="https://www.tmgm.com/en/analysis/market-insight/boj-rate-hike-yen-weakness" target="_blank" rel="noopener">TMGM — Bank of Japan Raises Rates to 1.5%, but the Yen Remains Weak（12/21）</a></li>
+      <li><a href="https://www.businesstoday.com.tw/article/category/183025/post/202612180010/" target="_blank" rel="noopener">今周刊 — 日銀升息 1 碼至 1.5%、1 年 3 次利率 31 年新高（12/18）</a></li>
+      <li><a href="https://udn.com/news/story/7238/9948494" target="_blank" rel="noopener">聯合新聞網 — 37 年來首見一年三度升息（12/18）</a></li>
+      <li><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=b34904fc-0e46-4440-a202-1b18fbdaac2d" target="_blank" rel="noopener">MoneyDJ — 日本升息推高日債吸引力，台灣跟進半碼仍難留住資金（12/21）</a></li>
+      <li><a href="https://tw.stock.yahoo.com/news/%E6%97%A5%E8%82%A1-%E6%97%A5%E7%B6%93%E6%94%B6%E6%BC%B21-20-%E9%87%8D%E8%BF%946%E8%90%AC%E9%BB%9E%E4%B9%8B%E4%B8%8A-083900398.html" target="_blank" rel="noopener">Yahoo 股市 — 日經收漲 1.20%，重返 6 萬點之上（12/18）</a></li>
+      <li><a href="https://vocus.cc/article/6b2e2a0afd897800015479e3" target="_blank" rel="noopener">vocus — 2026-12-25 財經重點整理（日經收盤、東京 CPI）</a></li>
+      <li><a href="https://stockanalysis.com/quote/tyo/7203/history/" target="_blank" rel="noopener">Stock Analysis — 豐田、三菱日聯、台積電、0050 歷史價格</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 28 日 12:30（台灣時間）。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+    var STOCKS = [
+    {l:'台積電', s:'2,125 元', v:1.67},
+    {l:'豐田（日）', s:'3,314 日圓', v:1.25},
+    {l:'日經 225', s:'60,482.35 點', v:1.20},
+    {l:'東證指數', s:'3,844.38 點', v:0.74},
+    {l:'加權指數', s:'38,437.38 點', v:0.44},
+    {l:'三菱日聯（日）', s:'2,997.5 日圓', v:0.17},
+    {l:'元大台灣 50', s:'90.00 元', v:0.06}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

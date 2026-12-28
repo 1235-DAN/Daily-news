@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台積電德州廠與川普 4,500 億說法解讀</title>
+<meta name="description" content="台積電 2026 年 12 月 17 日公告投資 226 億美元在德州蓋 2 奈米廠，川普 12 月 23 日喊到 4,500 億美元並威脅關稅：官方計畫、數字查核、補助與時程、經濟部回應、股價，以及對台灣半導體供應鏈的影響。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#2a78d6;
+  --accent-ink:#1f62b3;
+  --accent-wash:rgba(42,120,214,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#0f1115;
+  --hero-ink:#f5f4f0;
+  --hero-ink-2:#a9a8a2;
+  --hero-accent:#7fb2f0;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#141518;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#3987e5; --accent-ink:#7fb2f0; --accent-wash:rgba(57,135,229,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#141518;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* single-series bars */
+.hbars{display:grid; gap:10px}
+.hbar{display:grid; grid-template-columns:9.5em minmax(60px,1fr) 4em; gap:12px; align-items:center; font-size:14px}
+.hbar .lab{color:var(--ink-2); line-height:1.3}
+.hbar .lab small{display:block; color:var(--muted); font-size:12px}
+.hbar .track{height:14px}
+.hbar .fill{height:100%; background:var(--accent); border-radius:0 4px 4px 0; min-width:3px}
+.hbar.muted-bar .fill{background:var(--neutral-bar)}
+.hbar.est .fill{opacity:.45}
+.hbar .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+  .hbar{grid-template-columns:7.5em minmax(50px,1fr) 3.5em; gap:8px; font-size:13px}
+  .stmt-row .v{font-size:15px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#official">數字查核</a></li>
+      <li><a class="link" href="#local">當事方影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">台積電德州設廠 · 12 月 17 日公告、12 月 23 日川普加碼喊話 · 資料截至 2026 年 12 月 28 日 12:30（台灣時間）</p>
+      <h1>台積電說德州廠 226 億美元，川普喊到 4,500 億：差了 20 倍，誰說了算？</h1>
+      <p class="lede">台積電 12 月 17 日正式公告，在德州布拉索斯郡興建 2 奈米晶圓廠，投資約 226 億美元、創造 2,000 多個職缺，是繼華盛頓州、亞利桑那州後的第三個美國生產據點。12 月 23 日，川普在海湖莊園說「聽說」德州投資會到 3,650 億，甚至 4,000 億到 4,500 億美元，並警告 18 個月內沒蓋好廠的公司要被課高關稅。台積電回應不評論傳聞、以公司公告為準；經濟部說最先進製程一定留在台灣。</p>
+    </div>
+    <div class="stmt" aria-label="台積電公告投資額">
+      <div class="k">台積電公告投資額</div>
+      <div class="range">226<small>億美元</small></div>
+      <div class="was">德州布拉索斯郡 · 2 奈米 · 川普喊 4,500 億</div>
+      <div class="stmt-row">
+        <div><div class="v">19.9 倍</div><div class="l">川普說法與公告差距</div></div>
+        <div><div class="v">2,000+</div><div class="l">直接職缺</div></div>
+        <div><div class="v">2,650 億</div><div class="l">亞利桑那官方投資（美元）</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>八個重點看懂德州廠與數字之爭</h2>
+      <p>一句話：能當真的是公司公告的 226 億美元；4,500 億是川普「聽說」的數字，沒有文件。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>公告 226 億美元。</b>台積電 12/17 宣布在德州布拉索斯郡蓋 2 奈米晶圓廠（台積電新聞稿）。</div></li>
+      <li><div><b>創造 2,000 多個職缺。</b>另有數萬個營建與間接工作。</div></li>
+      <li><div><b>補助約 2.61 億美元。</b>德州半導體創新基金約 2.3 億、企業基金約 3,150 萬美元。</div></li>
+      <li><div><b>2027 年動工、2031 年商轉。</b>時程來自德州州長聲明與申請文件，台積電新聞稿沒寫。</div></li>
+      <li><div><b>川普喊到 4,500 億。</b>12/23 他說「聽說」是 3,650 億，也可能到 4,000 億、4,500 億美元。</div></li>
+      <li><div><b>亞利桑那也對不上。</b>川普說 3,650 億，台積電說 2,650 億美元。</div></li>
+      <li><div><b>還有關稅威脅。</b>18 個月內沒完成建廠的公司可能被課高額關稅，但沒有法條或稅率。</div></li>
+      <li><div><b>台灣官方說法。</b>經濟部長龔明鑫表示，1.6 與 1.4 奈米在 2030 年前只在台灣生產。</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼是德州，為什麼是現在</h2>
+      <p>第 1～3 點為報導事實，第 4 點含本報告推論。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>客戶需求</h3><p>董事長魏哲家說，德州擴產是回應「強勁、結構性」的市場需求；2 奈米是目前最搶手的製程之一。</p></div><div class="ev"><span class="tag">2 奈米</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>德州給條件</h3><p>布拉索斯郡鄰近德州農工大學，州政府給約 2.61 億美元，學區 12/10 通過稅務協議；郡的房產稅減免還沒定案（民報）。</p></div><div class="ev"><span class="tag">補助 2.61 億美元</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>對手也在加碼</h3><p>三星 12/16 把德州投資計畫從 370 億提高到最多 1,330 億美元，德州正在變成第二個美國晶片聚落。</p></div><div class="ev"><span class="tag">三星 1,330 億美元</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>為什麼川普愛喊大數字</h3><p>投資金額是他關稅政策的成績單，喊得越高越能證明「關稅有用」。12 月 4 日亞利桑那動土時，他也說了和公司不同的 3,650 億美元（推論）。</p></div><div class="ev"><span class="tag">兩州合計喊 8,150 億</span></div></div>
+    </div>
+    <div class="note">像你跟朋友說「我買了一間 226 萬的套房」，朋友卻在聚會上宣布「他要花 4,500 萬買整棟樓」。房子還是那間房子，但所有人看你的眼光都變了（推論）。</div>
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>台積電</span><span><i class="g"></i>美國政府</span><span><i></i>後續</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-07</div><div class="what">台積電把美國投資增加 1,000 億，到 2,650 億美元。</div></li>
+        <li class="geo"><div class="date">2026-12-04</div><div class="what">亞利桑那擴廠動土，川普稱投資 3,650 億美元。</div></li>
+        <li class="geo"><div class="date">2026-12-15</div><div class="what">德州州長艾波特宣布台積電選定布拉索斯郡。</div></li>
+        <li class="key"><div class="date">2026-12-16</div><div class="what">經濟部長龔明鑫：最先進製程留台灣。</div></li>
+        <li class="key"><div class="date">2026-12-17</div><div class="what"><b>台積電正式公告 226 億美元</b>，ADR 漲 7.10%。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="geo"><div class="date">2026-12-23</div><div class="what"><b>川普喊到 4,500 億美元</b>、提 18 個月關稅期限。</div></li>
+        <li class="key"><div class="date">2026-12-24～25</div><div class="what">台積電：不評論傳聞，以公司公告為準。</div></li>
+        <li><div class="date">2027</div><div class="what">德州廠預計動工。</div></li>
+        <li><div class="date">2031</div><div class="what">預計商業運轉。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="official">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 數字查核</div>
+      <h2>把「公司說的」和「川普說的」擺在一起</h2>
+      <p>官方數字取自台積電新聞稿與台灣媒體查證；川普說法依各媒體轉述。</p>
+    </div>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table><thead><tr><th>項目</th><th>台積電官方</th><th>川普說法</th><th>差距</th></tr></thead><tbody>
+        <tr><td>德州</td><td>226 億美元</td><td>3,650 億～4,500 億美元</td><td>最多 19.9 倍</td></tr>
+        <tr><td>亞利桑那</td><td>2,650 億美元</td><td>3,650 億美元</td><td>多 1,000 億美元</td></tr>
+        <tr><td>兩州合計</td><td>2,876 億美元</td><td>最高 8,150 億美元</td><td>多 5,274 億美元</td></tr>
+      </tbody></table>
+    </div>
+    <div class="chart-card" style="margin-top:16px">
+      <p class="chart-title">德州投資金額比較（億美元）</p>
+      <p class="chart-sub">三星為德州總計畫</p>
+      <div class="hbars">
+        <div class="hbar"><div class="lab">川普說法上限<small>無文件佐證</small></div><div class="track"><div class="fill" style="width:100.0%"></div></div><div class="val">4,500</div></div>
+        <div class="hbar"><div class="lab">三星德州<small>計畫上限</small></div><div class="track"><div class="fill" style="width:29.6%"></div></div><div class="val">1,330</div></div>
+        <div class="hbar"><div class="lab">台積電德州<small>公司公告</small></div><div class="track"><div class="fill" style="width:5.0%"></div></div><div class="val">226</div></div>
+      </div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>公告裡有的</h3><ul class="plain">
+        <li>2 奈米製程、約 226 億美元、超過 2,000 個高科技職缺。</li>
+        <li>已開始在布拉索斯郡買地，並向多家供應商訂購設備與長交期廠務零件。</li>
+      </ul></article>
+      <article class="card"><h3>公告裡沒有的</h3><ul class="plain">
+        <li>土地面積、量產日期、補助金額與施工時間表。</li>
+        <li>申請文件顯示超過 3,200 英畝、2027 年到 2031 年施工（BigGo 引述）。</li>
+      </ul></article>
+    </div>
+    <div class="note">4,500 億美元等於台積電 2025 年資本支出 409 億美元的 11 倍，也約是 2026 年預算 600～640 億美元的 7 倍多（VLSI Korea 計算）。就算每年全部花在德州，也要 7 年以上。</div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 對當事方的影響</div>
+      <h2>台積電要顧兩邊：美國客戶要產能，台灣要留技術</h2>
+      <p>當事方包括台積電、德州、川普政府與台灣政府。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">德州投資</div><div class="v">226 億</div><div class="d">美元，公告</div></div>
+      <div class="tile"><div class="l">亞利桑那投資</div><div class="v">2,650 億</div><div class="d">美元，公告</div></div>
+      <div class="tile"><div class="l">直接職缺</div><div class="v">2,000+</div><div class="d">第一階段 2,099 個</div></div>
+      <div class="tile"><div class="l">德州補助</div><div class="v">2.61 億</div><div class="d">美元</div></div>
+      <div class="tile"><div class="l">關稅期限</div><div class="v">18 個月</div><div class="d">川普口頭</div></div>
+      <div class="tile"><div class="l">2026 資本支出</div><div class="v">600～640 億</div><div class="d">美元，預算</div></div>
+      <div class="tile"><div class="l">ADR 12/17</div><div class="v">+7.10%</div><div class="d">公告日</div></div>
+      <div class="tile"><div class="l">ADR 12/24</div><div class="v">348.11</div><div class="d">美元</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>台積電</h3><ul class="plain">
+        <li>多一個 2 奈米據點，分散電力與天災風險，但美國建廠成本高、工人難找。</li>
+        <li>美國大型晶圓廠幾乎都延後過；2030 年前技術工人缺口估最多 15.7 萬人（CNBC，BigGo 引述）。</li>
+      </ul></article>
+      <article class="card"><h3>德州</h3><ul class="plain">
+        <li>拿到 2 奈米廠與數萬個營建工作，州政府拿出約 2.61 億美元。</li>
+        <li>三星、台積電都來，會互搶工人與水電（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>川普政府</h3><ul class="plain">
+        <li>國務院對加碼投資表示樂見，說創造了美國就業。</li>
+        <li>若 18 個月期限成真，2027 年中就會有公司不合格（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>台灣政府</h3><ul class="plain">
+        <li>經濟部說台積電投資資訊以公司對外說明為準。</li>
+        <li>承諾最先進製程與最完整供應鏈留在台灣。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 股價與市場反應</div>
+      <h2>公告日大漲 7%，川普喊話當天只漲 0.8%</h2>
+      <p>圖為台積電 ADR 每天的漲跌（Stock Analysis）；紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">台積電 ADR 逐日漲跌</p>
+        <p class="chart-sub">以美元計，12 月 14 日到 24 日</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card"><h3>盤面紀錄</h3><ul class="plain small">
+        <li><b>12/17 不只台積電漲：</b>當天半導體 ETF 漲 8.73%、輝達漲 11.75%，整個晶片族群大漲，不能全算德州廠的功勞。</li>
+        <li><b>12/22 下跌：</b>國會通過晶片出口管制法案。</li>
+        <li><b>12/23 喊話當天：</b>ADR 漲 0.80%，沒有報導把漲跌歸因於川普談話。</li>
+        <li><b>台股：</b>台積電 12/23 收 2,065 元（−3.73%）、12/24 收 2,120 元（+2.66%）。</li>
+      </ul></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table class="stocks"><thead><tr><th>股票</th><th>12/24 收盤</th><th>單日</th><th>12/16→12/24</th></tr></thead><tbody>
+        <tr><td>台積電 ADR（TSM）</td><td class="num">348.11 美元</td><td class="num down">−0.50%</td><td class="num up">+4.41%</td></tr>
+        <tr><td>台積電（2330）</td><td class="num">2,120 元</td><td class="num up">+2.66%</td><td class="num up">+4.95%</td></tr>
+        <tr><td>英特爾（INTC）</td><td class="num">57.07 美元</td><td class="num down">−1.60%</td><td class="num up">+6.37%</td></tr>
+        <tr><td>ASML</td><td class="num">1,344.54 美元</td><td class="num down">−1.50%</td><td class="num up">+1.13%</td></tr>
+        <tr><td>半導體 ETF（SOXX）</td><td class="num">141.76 美元</td><td class="num down">−0.96%</td><td class="num up">+3.60%</td></tr>
+        <tr><td>日月光投控（3711）</td><td class="num">508 元</td><td class="num up">+2.32%</td><td class="num up">+3.25%</td></tr>
+      </tbody></table>
+    </div>
+    <div class="note">「12/16→12/24」為本報告自行計算，起點是台積電正式公告前一個交易日。</div>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 對世界的影響</div>
+      <h2>晶片廠搬向美國，但 2030 年前重心仍在亞洲</h2>
+      <p>第 1 張卡為報導事實，第 2、3 張含推論。</p>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <article class="card"><h3>美國聚落成形</h3><ul class="plain small">
+        <li>亞利桑那、德州、紐約、愛達荷都有大型晶圓廠計畫。</li>
+        <li>川普稱美國很快會占全球晶片產出 50%（華爾街日報訪問，BigGo 引述）。</li>
+      </ul></article>
+      <article class="card"><h3>供過於求疑慮</h3><ul class="plain small">
+        <li>廠房集中在 2029～2031 年量產，若需求放慢，可能同時開出太多產能。</li>
+        <li>先進製程目前仍供不應求，風險在成熟製程（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>日韓歐</h3><ul class="plain small">
+        <li>盟友也被要求赴美設廠，人才與設備會被拉走。</li>
+        <li>關稅威脅讓各國更難拒絕（推論）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 之後可能的影響</div>
+      <h2>三種劇本：數字慢慢加，還是真的被逼到 4,500 億</h2>
+      <p>以下劇本皆為本報告推論，不是預測，也不構成投資建議。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>照公告走、逐步加碼</h3><ul class="plain small">
+        <li>2027 年動工，之後像亞利桑那一樣分期追加。</li>
+        <li>川普繼續喊大數字，公司繼續重申公告。</li>
+      </ul><p class="trig">觸發條件：226 億美元先動工，視需求增建</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 偏壞情境</div><h3>關稅變真的</h3><ul class="plain small">
+        <li>台積電被迫加快或加碼，毛利率承壓。</li>
+        <li>台灣設備與材料廠被要求一起搬。</li>
+      </ul><p class="trig">觸發條件：18 個月期限寫成正式規定</p></article>
+      <article class="card"><div class="prob">劇本 C · 偏好情境</div><h3>需求推著擴產</h3><ul class="plain small">
+        <li>德州擴成多座廠，補助增加。</li>
+        <li>台灣仍保有 1.6、1.4 奈米領先。</li>
+      </ul><p class="trig">觸發條件：2 奈米訂單塞爆，客戶願意分攤成本</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>台積電 1 月法說會</b>：德州廠資本支出與毛利率說明。</li>
+      <li><b>關稅細則</b>：18 個月期限是否有正式文件。</li>
+      <li><b>布拉索斯郡稅務協議</b>：房產稅減免是否過關。</li>
+      <li><b>1.6 奈米量產地點</b>：是否維持 2030 年前只在台灣。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 各產業影響</div>
+      <h2>廠務與設備商先有生意，成熟製程要小心</h2>
+      <p>影響說明含推論。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>晶圓代工</h3><span class="tag">分散產能</span></div><p>多一個 2 奈米據點，客戶更放心，成本也更高。</p><div class="data">TSM +7.10%（12/17）</div></article>
+      <article class="card"><div class="top"><h3>廠務工程</h3><span class="tag">先受惠</span></div><p>無塵室、水電與化學系統要先蓋，台廠已在亞利桑那累積經驗。</p><div class="data">2027 年動工</div></article>
+      <article class="card"><div class="top"><h3>半導體設備</h3><span class="tag">訂單續增</span></div><p>公告提到已向多家供應商訂設備。</p><div class="data">ASML −1.50%</div></article>
+      <article class="card"><div class="top"><h3>封裝測試</h3><span class="tag">是否跟著去</span></div><p>晶圓在德州做、封裝在哪裡，決定運輸成本。</p><div class="data">日月光 +2.32%</div></article>
+      <article class="card"><div class="top"><h3>營建與人力</h3><span class="tag">最缺人</span></div><p>美國 2030 年前估缺最多 15.7 萬名技術工。</p><div class="data">15.7 萬人</div></article>
+      <article class="card"><div class="top"><h3>成熟製程</h3><span class="tag">壓力大</span></div><p>美國新廠陸續開出，價格競爭可能升高。</p><div class="data">2029 年後</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 對台灣的影響</div>
+      <h2>技術根留台灣，但供應鏈要準備開第二個美國戰場</h2>
+      <p>「現在看得到的影響」為報導事實；「接下來要注意」為推論。</p>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <article class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li><b>承諾：</b>龔明鑫說 1.6、1.4 奈米 2030 年前只在台灣生產。</li>
+        <li><b>金額：</b>226 億美元約新台幣 7,485 億元（中央社換算）。</li>
+        <li><b>關稅：</b>川普另稱台積電回銷美國的晶片目前沒有課關稅（TVBS）。</li>
+      </ul></article>
+      <article class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>供應鏈：</b>廠務、化學品、設備零件廠要評估跟去德州的成本。</li>
+        <li><b>人才：</b>工程師外派需求增加，台灣廠缺工可能更明顯。</li>
+        <li><b>政治：</b>每次川普喊出新數字，都可能變成台美談判的籌碼。</li>
+        <li><b>股東：</b>海外廠毛利通常較低，要看台積電如何轉嫁成本。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 新聞重點比較</div>
+      <h2>台灣媒體忙著查數字，外媒擔心資本支出</h2>
+      <p>多數媒體標示「川普說法」，少數標題直接寫成投資將達 4,500 億。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table><thead><tr><th>媒體</th><th>主要切入點</th><th>特別強調</th></tr></thead><tbody>
+        <tr><td>台積電新聞稿</td><td>投資計畫</td><td>2 奈米、226 億美元、2,000 職缺</td></tr>
+        <tr><td>TVBS</td><td>比官方多 5,274 億</td><td>兩州合計 8,150 億</td></tr>
+        <tr><td>世界新聞網</td><td>德州廠砸 4,500 億</td><td>台積電：不評論傳聞</td></tr>
+        <tr><td>民報（Yahoo 新聞）</td><td>龔明鑫談話</td><td>最先進製程留台灣</td></tr>
+        <tr><td>中央社（經濟日報）</td><td>美國務院回應</td><td>創造美國就業</td></tr>
+        <tr><td>Chip Dispatch</td><td>20 倍差距</td><td>美國晶圓廠常延後</td></tr>
+        <tr><td>TradingKey</td><td>可能壓抑股價</td><td>資本支出壓力</td></tr>
+        <tr><td>VLSI Korea</td><td>事實查核</td><td>等於 11 年資本支出</td></tr>
+      </tbody></table>
+    </div>
+    <div class="sub-h">數字或說法不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table><thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead><tbody>
+        <tr><td>3,650 億美元指什麼</td><td>亞利桑那投資（TVBS、世界新聞網）</td><td>全美總投資（Chip Dispatch）</td><td>川普口頭說法本身含糊，各家轉述不同。</td></tr>
+        <tr><td>發言日期</td><td>12 月 23 日（多數媒體）</td><td>12 月 24 日（部分台灣報導）</td><td>美國與台灣時差。</td></tr>
+        <tr><td>德州宣布日期</td><td>12 月 15 日，州長聲明（民報）</td><td>12 月 16 日（中央社寫「昨天」）</td><td>美東與台灣時間及稿件日期差異；公司公告為 12/17。</td></tr>
+        <tr><td>300% 關稅</td><td>12/23 談話（Chip Dispatch 摘要）</td><td>12/4 雷根國防論壇（BigGo）</td><td>內文顯示屬 12 月初的發言。</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>本報告整理自以下公開資料，資料截至 2026 年 12 月 28 日 12:30（台灣時間）。</p>
+    </div>
+    <ol class="sources">
+      <li><a href="https://pr.tsmc.com/english/news/3364" target="_blank" rel="noopener">台積電 — Plan to Build and Operate an Advanced Semiconductor Fab in Texas（12/17）</a></li>
+      <li><a href="https://news.tvbs.com.tw/world/4069847" target="_blank" rel="noopener">TVBS — 川普喊台積電砸 8150 億，比官方多 5274 億（12/24）</a></li>
+      <li><a href="https://www.worldjournal.com/wj/story/121220/9961966" target="_blank" rel="noopener">世界新聞網 — 「德州廠砸 4500 億美元」川普替台積加碼（12/25）</a></li>
+      <li><a href="https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%A0%B8226%E5%84%84%E7%BE%8E%E5%85%83%E5%BE%B7%E5%B7%9E%E8%A8%AD%E6%96%B0%E5%BB%A0-%E9%BE%94%E6%98%8E%E9%91%AB-%E6%9C%80%E5%85%88%E9%80%B2%E8%A3%BD%E7%A8%8B-%E5%AE%9A%E7%95%99%E5%8F%B0%E7%81%A3-033939301.html" target="_blank" rel="noopener">民報（Yahoo 新聞）— 龔明鑫：最先進製程一定留台灣（12/16）</a></li>
+      <li><a href="https://money.udn.com/money/story/7307/9945131" target="_blank" rel="noopener">中央社（經濟日報）— 台積電選定德州建新廠，美國務院：樂見加碼投資（12/17）</a></li>
+      <li><a href="https://www.vlsi.kr/en/trump-tsmc-texas-450b-en/" target="_blank" rel="noopener">VLSI Korea — Trump's $450B TSMC Texas Claim vs the Official $22.6B Plan（12/25）</a></li>
+      <li><a href="https://chipdispatch.com/articles/trump-floats-450-billion-for-tsmc-s-texas-fab-20-times-the-22-6-billion-pledged" target="_blank" rel="noopener">Chip Dispatch — Trump Floats $450B TSMC Texas Fab Investment（12/24）</a></li>
+      <li><a href="https://finance.biggo.com/news/cf2bb432-3c92-48fe-b4cf-0b5aa1085770" target="_blank" rel="noopener">BigGo Finance — Trump Claims TSMC's Texas Investment Will Reach $450 Billion（12/24）</a></li>
+      <li><a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262360648-trump-touts-450b-tsmc-texas-buildout-tradingkey" target="_blank" rel="noopener">TradingKey — Trump Says TSMC Texas Investment May Reach $450 Billion（12/24）</a></li>
+      <li><a href="https://longbridge.com/en/news/309674470" target="_blank" rel="noopener">科創板日報（Longbridge）— 川普稱德州投資擴大 20 倍（12/24）</a></li>
+      <li><a href="https://stockanalysis.com/stocks/tsm/history/" target="_blank" rel="noopener">Stock Analysis — 台積電 ADR、英特爾、ASML 歷史價格</a></li>
+      <li><a href="https://stockanalysis.com/quote/tpe/2330/history/" target="_blank" rel="noopener">Stock Analysis — 台積電、日月光歷史價格</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 28 日 12:30（台灣時間）。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+    var STOCKS = [
+    {l:'12/14', s:'323.20 美元', v:-2.35},
+    {l:'12/15', s:'317.41 美元', v:-1.79},
+    {l:'12/16', s:'333.40 美元', v:5.04},
+    {l:'12/17（公告）', s:'357.07 美元', v:7.10},
+    {l:'12/18', s:'355.06 美元', v:-0.56},
+    {l:'12/21', s:'358.04 美元', v:0.84},
+    {l:'12/22', s:'347.09 美元', v:-3.06},
+    {l:'12/23（川普喊話）', s:'349.85 美元', v:0.80},
+    {l:'12/24', s:'348.11 美元', v:-0.50}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
