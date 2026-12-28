@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韓國大法院院長彈劾案解讀</title>
+<meta name="description" content="韓國國會 12 月 10 日首次彈劾大法院院長曹喜大：6 項理由與回應、憲法法院 12/29 準備庭爭點、民調、KOSPI 與韓元、三種劇本，以及與台灣制度的比較。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#6b4bb8;
+  --accent-ink:#553a9a;
+  --accent-wash:rgba(107,75,184,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#121019;
+  --hero-ink:#f3f1f7;
+  --hero-ink-2:#a6a0b5;
+  --hero-accent:#b9a6ef;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f16;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f16;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">韓國政局 · 司法獨立 · 資料截至 2026 年 12 月 28 日</p>
+      <h1>韓國首次彈劾大法院院長：曹喜大停職 18 天，憲法法院 12/29 開庭，第一仗是「該不該審」</h1>
+      <p class="lede">韓國國會 12 月 10 日以 169 票通過彈劾大法院（最高法院）院長曹喜大，他當晚停職，這是韓國憲政史上第一次。憲法法院（專門審理違憲與彈劾的法院）12 月 29 日下午 3 點開第一次準備庭。國會要傳 32 名證人，曹喜大一方要求不開庭直接駁回。他 2027 年 6 月 5 日屆齡退休，時間是這個案子最大的變數。</p>
+    </div>
+    <div class="stmt" aria-label="國會表決結果">
+      <div class="k">國會表決（12/10）</div>
+      <div class="range">169<small>票贊成彈劾</small></div>
+      <div class="was">180 人投票 · 反對 4、棄權 3、無效 4 · 國民力量黨未投票</div>
+      <div class="stmt-row">
+        <div><div class="v">6 / 9</div><div class="l">免職所需法官票數</div></div>
+        <div><div class="v">32 人</div><div class="l">國會聲請的證人</div></div>
+        <div><div class="v">54%</div><div class="l">民調反對彈劾</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 01 summary -->
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>先看懂這 9 件事</h2>
+      <p>一句話：執政陣營說院長違憲，院長說這是對判決不滿的報復，現在由 9 位憲法法官決定。</p>
+    </div>
+    <ol class="summary">
+      <li><div><b>憲政史上第一次。</b>12/10 下午 6 點 01 分，國會以 169 票贊成、4 票反對、3 票棄權、4 票無效通過彈劾。上一次對大法院院長提案是 1985 年，當時遭否決。</div></li>
+      <li><div><b>曹喜大已停職。</b>彈劾決議書 12/10 晚間 7 點 09 分送達後，職權立即停止，由最資深的大法官千大燁代理。</div></li>
+      <li><div><b>彈劾理由共 6 項。</b>包括 2024 年 12 月 3 日戒嚴時沒有捍衛司法權、異常快速審理李在明的選舉法案件、拒絕重新提名大法官、拒絕在國會宣誓作證等。這些是國會的指控，憲法法院還沒有認定。</div></li>
+      <li><div><b>導火線是一份判決。</b>大法院 11/19 把前總理韓悳洙的 15 年徒刑部分撤銷並發回重審，執政的共同民主黨隔天就把彈劾定為黨的正式立場。</div></li>
+      <li><div><b>最新進展：開庭前先攻防。</b>12/28 曹喜大的律師團提出 2 份意見書，要求憲法法院院長金尚煥與法官吳泳俊自行迴避，並反對傳喚任何法官作證。</div></li>
+      <li><div><b>時間很緊。</b>法定審理期限 180 天，到 2027 年 6 月 8 日；曹喜大 6 月 5 日就退休，比期限早 3 天。國會律師團希望 3 月宣判。</div></li>
+      <li><div><b>民意對執政黨不利。</b>韓國蓋洛普 12/15–17 調查，54% 反對彈劾、32% 贊成。李在明總統支持率在 Realmeter 調查一度跌到 29.3%，最新回升到 31.6%。</div></li>
+      <li><div><b>股市沒有看得出來的「彈劾效應」。</b>表決後第一個交易日 12/11，KOSPI 跌 5.36%，但台股同一天也跌 5.31%。當天的主因是美國 AI 籌資疑慮。</div></li>
+      <li><div><b>對台灣：直接影響小，制度差很多。</b>在台灣，立法院只能彈劾總統、副總統；司法院人員的彈劾由監察院提出。經濟上要看的是韓國半導體供應，不是這個案子。</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 causes -->
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>積怨一年半，一份判決點燃</h2>
+      <p>原因 1 到 3 出自當事各方與判決事實；原因 4 是韓國媒體的政治分析。</p>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>李在明的選舉法案件</h3><p>2025 年 5 月 1 日，大法院撤銷李在明的無罪判決並發回重審，距離二審判決只有 36 天，離總統大選約 1 個月。若最後判有罪且刑度夠重，他可能失去參選資格。共同民主黨認為這是干預選舉。</p></div><div class="ev"><span class="tag">2025/3/26 二審無罪</span><span class="tag">2025/5/1 發回</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>大法官提名僵局</h3><p>2026 年 8 月 18 日，曹喜大沒有照慣例先和總統商量，就提名大法官人選。青瓦台（總統府）8 月 28 日拒絕把其中一人送交國會，曹喜大 9 月 22 日也拒絕換人，理由是找不到憲法依據。總統退回大法官提名，是 68 年來第一次。</p></div><div class="ev"><span class="tag">8/18 提名</span><span class="tag">8/28 總統退回</span><span class="tag">9/22 拒絕換人</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>韓悳洙判決成為導火線</h3><p>前總理韓悳洙因協助 2024 年戒嚴，二審判 15 年。大法院 11 月 19 日認定，他在戒嚴宣布前的部分行為難以證明有內亂意圖，把案件發回。隔天，共同民主黨通過彈劾為正式黨立場。</p></div><div class="ev"><span class="tag">二審 15 年</span><span class="tag">11/19 發回</span><span class="tag">11/20 定案</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>執政黨內部的壓力</h3><p>黨代表金民錫原本態度保留，黨內強硬派與祖國革新黨持續施壓。《韓民族日報》引述的分析認為，他也想藉此走出黨內紛爭（經維基百科轉述）。黨方否認：院內代表韓秉道說，彈劾與「特定判決」無關，目的是恢復對司法的信任。</p></div><div class="ev"><span class="tag">5 黨 180 人連署</span><span class="tag">至少 7 張有效票跑票</span></div></div>
+    </div>
+
+    <div class="sub-h">6 項彈劾理由與曹喜大一方的說法</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>國會的指控</th><th>曹喜大一方的回應</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. 戒嚴當晚沒有捍衛司法權</b></td><td>他說自己當場指出戒嚴違憲、違法，並指示不得配合戒嚴司令部。律師團另主張，法律上沒有規定院長當晚必須做什麼。</td></tr>
+          <tr><td><b>2. 異常快速審理李在明選舉法案件</b></td><td>審理進度屬於法官的審判職權，不違憲也不違法。</td></tr>
+          <tr><td><b>3. 拖延提名、拒絕重新提名大法官</b></td><td>總統要求換人缺乏憲法依據，也可能傷害司法獨立。</td></tr>
+          <tr><td><b>4. 韓悳洙等內亂案件的程序瑕疵</b></td><td>用彈劾處理判決不滿，本身就侵害審判獨立。</td></tr>
+          <tr><td><b>5. 在國會監察時拒絕宣誓作證</b></td><td>他 10 月 6 日有到場，但以可能損害三權分立為由拒絕宣誓。</td></tr>
+          <tr><td><b>6. 不當使用大法官激勵金與業務費</b></td><td>律師團整體主張：沒有任何經證實的不法行為。針對這一項的細部答辯未查到。</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>彈劾主線</span><span><i class="g"></i>衝突與爭議</span><span><i></i>其他</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li><div class="date">1985-10-21</div><div class="what">國會否決對大法院院長俞泰興的彈劾案，是唯一前例。</div></li>
+        <li class="geo"><div class="date">2024-12-03</div><div class="what">時任總統尹錫悅宣布戒嚴，國會隨即表決解除。</div></li>
+        <li class="geo"><div class="date">2025-05-01</div><div class="what">大法院撤銷李在明的無罪判決，發回重審。</div></li>
+        <li><div class="date">2026-08-28</div><div class="what">青瓦台退回曹喜大提名的一名大法官人選。</div></li>
+        <li class="geo"><div class="date">2026-11-19</div><div class="what">大法院把韓悳洙案部分撤銷、發回；共同民主黨隔天決定推動彈劾。</div></li>
+        <li><div class="date">2026-12-08</div><div class="what">聯合國法官與律師獨立性特別報告員薩特思韋特公開示警。</div></li>
+        <li class="key"><div class="date">2026-12-09</div><div class="what">5 個政黨、180 名議員連署提案。</div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="key"><div class="date">2026-12-10</div><div class="what"><b>國會 169 票通過彈劾，曹喜大停職</b>；案號 2026헌나1。</div></li>
+        <li class="key"><div class="date">2026-12-14</div><div class="what">憲法法院排定首次準備庭，指定鄭亨植、鄭桂先為受命法官（負責先整理爭點）。</div></li>
+        <li class="key"><div class="date">2026-12-21</div><div class="what">曹喜大提出約 130 頁答辯書，要求直接駁回並解除停職。</div></li>
+        <li class="key"><div class="date">2026-12-22</div><div class="what">國會提出舉證計畫，聲請傳喚 32 人。</div></li>
+        <li class="geo"><div class="date">2026-12-23</div><div class="what">大學生從新村遊行到國會，主辦方估計 8,500 人。</div></li>
+        <li class="key"><div class="date">2026-12-28</div><div class="what">律師團要求 2 名憲法法官迴避；憲法法院下午再開法官會議。</div></li>
+        <li class="key"><div class="date">2026-12-29</div><div class="what"><b>下午 3 點首次準備庭</b>（台灣時間下午 2 點，預定）。</div></li>
+        <li><div class="date">2027-06-05</div><div class="what">曹喜大 70 歲屆齡退休；180 天審理期限是 6/8。</div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 local -->
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對發生地與相關國家的影響</div>
+      <h2>法院少了院長，執政黨丟了民意</h2>
+      <p>這裡看韓國國內：最高法院怎麼運作、政黨與總統民調怎麼變、校園與司法界的反應。</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">贊成票</div><div class="v">169</div><div class="d">現有 299 席，過半要 150 票</div></div>
+      <div class="tile"><div class="l">可參與大法庭的大法官</div><div class="v">11 人</div><div class="d">最低要 10 人才能開</div></div>
+      <div class="tile"><div class="l">李在明支持率</div><div class="v">31.6%</div><div class="d">12/21–24；前一週 29.3%</div></div>
+      <div class="tile"><div class="l">反對彈劾</div><div class="v">54%</div><div class="d">12/15–17；11 月為 42%</div></div>
+      <div class="tile"><div class="l">國民力量黨支持率</div><div class="v">45.7%</div><div class="d">12/23–24，在野最大黨</div></div>
+      <div class="tile"><div class="l">共同民主黨支持率</div><div class="v">31.7%</div><div class="d">落後 14.0 個百分點</div></div>
+      <div class="tile"><div class="l">國會前集會</div><div class="v">8,500 人</div><div class="d">12/23，主辦方估計</div></div>
+      <div class="tile"><div class="l">預期彈劾成立</div><div class="v">26.1%</div><div class="d">KSOI 12/21–22；63.5% 預期不成立</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>最高法院：重大案件只差 1 人就開不成</h3><ul class="plain">
+        <li>大法院有 14 名大法官。重大案件由「全員合議體」（大法庭）審理，至少要 10 人出席。</li>
+        <li>現在 1 席出缺、法院行政處長不參與審案、院長停職，只剩 11 人。再有 2 人迴避，大法庭就開不成。</li>
+        <li>尹錫悅內亂案二審預定 2027 年 1 月 26 日宣判，之後若上訴，就會碰到這個問題（推論）。</li>
+        <li>代理院長能不能提名大法官，法律沒有寫清楚。2023 年的前例是先擱置提名。</li>
+      </ul></div>
+      <div class="card"><h3>政壇：執政黨內也有人喊撤回</h3><ul class="plain">
+        <li>共同民主黨議員郭相彥公開表示投下反對票，並多次要求撤回彈劾。</li>
+        <li>青瓦台說尊重憲政程序，並強調黨推動彈劾前沒有事先和總統府溝通。</li>
+        <li>國民力量黨杯葛表決，並發動場外抗議。該黨說當天有 9 名議員在推擠中受傷。</li>
+        <li>Realmeter 認為支持率下滑還有其他原因：部長人事爭議、黨內紛爭、股市大跌與房租物價。</li>
+      </ul></div>
+      <div class="card"><h3>司法界：罕見集體表態</h3><ul class="plain">
+        <li>由各級法院代表組成的全國法官代表會議 12/21 發表聲明，對院長遭彈劾停職表達「深切憂慮與遺憾」。</li>
+        <li>代理院長千大燁也在國會聲請的證人名單上，是否出庭由憲法法院決定。</li>
+      </ul></div>
+      <div class="card"><h3>校園：從 12/18 擴散到全國</h3><ul class="plain">
+        <li>高麗大學 12/18 率先由學生大會通過譴責決議，首爾大學、延世大學、釜山大學等陸續跟進。</li>
+        <li>提醒：學生大會只反映到場者的意見，不等於全體學生的民調。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">韓國蓋洛普：反對彈劾的比例怎麼變</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>調查時間</th><th>贊成</th><th>反對</th><th>差距</th></tr></thead>
+        <tbody>
+          <tr><td>10 月下旬</td><td class="num">34%</td><td class="num">39%</td><td class="num">5 個百分點</td></tr>
+          <tr><td>11 月第 4 週</td><td class="num">35%</td><td class="num">42%</td><td class="num">7 個百分點</td></tr>
+          <tr><td>12/15–17（表決後）</td><td class="num">32%</td><td class="num">54%</td><td class="num">22 個百分點</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">12 月調查訪問 1,004 人，誤差 ±3.1 個百分點。中間選民有 51% 反對、34% 贊成；共同民主黨支持者有 66% 贊成。</p>
+  </div>
+</section>
+
+<!-- 04 markets -->
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>KOSPI 隔天跌 5.36%，報導歸因於 AI 籌資疑慮，不是彈劾</h2>
+      <p>表決在 12/10 傍晚、韓股收盤後，所以第一個反應日是 12/11。那天台股幾乎跌得一樣多。紅漲綠跌。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">12/11（表決後首個交易日）漲跌幅</p>
+        <p class="chart-sub">收盤漲跌（%），基準 12/10 收盤；S&amp;P 500 為前一晚 12/10 的漲跌</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>韓股：</b>12/11 開盤 7 分鐘就觸發程式賣單暫停機制（sidecar），外資賣超 2 兆 6,909 億韓元。韓國媒體歸因於美國 AI 資料中心籌資出問題，前一晚那斯達克跌 3.03%。</li>
+          <li><b>台股：</b>同一天跌 5.31%。兩個市場都重壓半導體，跌幅只差 0.05 個百分點，看不出韓國另有一層政治折價（推論）。</li>
+          <li><b>韓元：</b>12/11 貶約 0.67%，到 12/24 累計貶約 1.45%。沒有查到把韓元走勢歸因於彈劾的報導。</li>
+          <li><b>主權評等：</b>沒有查到穆迪、標普、惠譽因此案採取行動。BusinessKorea 的評論認為，彈劾不會立刻影響評等或外國直接投資。</li>
+          <li><b>12/28 盤中：</b>早上 9 點 51 分 KOSPI 跌 0.91% 到 5,198.81。原因是美國對中國晶片出口管制的疑慮，同樣不是彈劾。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>收盤（12/11）</th><th>漲跌幅</th><th>12/10 → 12/24</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">^KS11</td><td><b>KOSPI</b></td><td>韓股</td><td class="num">5,064.32</td><td class="num down">−5.36%</td><td class="period">−1.96%</td><td>美國 AI 籌資疑慮，外資賣超 2 兆 6,909 億韓元</td></tr>
+          <tr><td class="num">^KQ11</td><td><b>KOSDAQ</b></td><td>韓股</td><td class="num">707.88</td><td class="num down">−3.53%</td><td class="period">+0.47%</td><td>同受大盤拖累，到 12/24 已收復跌幅</td></tr>
+          <tr><td class="num">005930</td><td><b>三星電子</b></td><td>韓股</td><td class="num">₩175,900</td><td class="num down">−5.89%</td><td class="period">−1.71%</td><td>外資賣超 9,262 億韓元，AI 投資疑慮</td></tr>
+          <tr><td class="num">000660</td><td><b>SK 海力士</b></td><td>韓股</td><td class="num">₩1,165,000</td><td class="num down">−8.12%</td><td class="period">−7.10%</td><td>外資賣超 9,371 億韓元，當天賣超第 1 名</td></tr>
+          <tr><td class="num">105560</td><td><b>KB 金融</b></td><td>韓股</td><td class="num">₩143,400</td><td class="num down">−6.40%</td><td class="period">−6.33%</td><td>未查到個別原因；當天大盤全面走弱</td></tr>
+          <tr><td class="num">^TWII</td><td><b>加權指數</b></td><td>台股</td><td class="num">36,814.39</td><td class="num down">−5.31%</td><td class="period">−2.16%</td><td>同受美股 AI 賣壓影響，與彈劾無關</td></tr>
+          <tr><td class="num">2330</td><td><b>台積電</b></td><td>台股</td><td class="num">NT$2,010</td><td class="num down">−4.74%</td><td class="period">+0.47%</td><td>費城半導體指數前一晚跌 4.69%</td></tr>
+          <tr><td class="num">2408</td><td><b>南亞科</b></td><td>台股</td><td class="num">NT$303</td><td class="num down">−6.77%</td><td class="period">−16.92%</td><td>記憶體股，與韓國同業同一族群</td></tr>
+          <tr><td class="num">^GSPC</td><td><b>S&amp;P 500</b></td><td>美股</td><td class="num">7,046.57</td><td class="num down">−2.91%</td><td class="period">+5.45%</td><td>12/10 收盤：資料中心籌資出現疑慮</td></tr>
+          <tr><td class="num">USDKRW</td><td><b>美元兌韓元</b></td><td>匯市</td><td class="num">1,325.91</td><td class="num up">+0.67%</td><td class="period">+1.45%</td><td>韓元小貶；未見歸因於彈劾的報導</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">韓股、台股收盤價為 2026/12/11，基準為 12/10；S&amp;P 500 為 12/10 收盤；期間走勢算到 12/24（12/25 韓股休市，12/28 報告整理時尚未收盤）。匯率上升代表韓元貶值。來源：Yahoo 財經，KOSPI 並與《世界日報》核對。以上僅說明股價變動，不構成投資建議。</p>
+  </div>
+</section>
+
+<!-- 05 world -->
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>國際關心的不是曹喜大個人，而是「能不能因為判決彈劾法官」</h2>
+      <p>影響主要透過國際法標準、外交形象與民主制度的示範效果擴散，不是透過金融市場。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card"><h3>聯合國專家</h3><ul class="plain small">
+        <li>特別報告員薩特思韋特 12/8 指出，從速度與時機看，彈劾像是對院長履行職務的反應。</li>
+        <li>她認為彈劾只能用於嚴重失職，不能取代上訴。她是獨立專家，意見沒有強制力。</li>
+      </ul></article>
+      <article class="card"><h3>國際法學家委員會（ICJ）</h3><ul class="plain small">
+        <li>這個人權組織 12/10 批評彈劾違反韓國的國際法義務。它不是同樣縮寫的國際法院。</li>
+        <li>它也說法官並非不受法律約束：財務指控若可信，可以調查，但要有公平、獨立的程序。</li>
+      </ul></article>
+      <article class="card"><h3>歐盟</h3><ul class="plain small">
+        <li>歐盟發言人回覆《韓國時報》，強調雙方夥伴關係建立在權力分立與法治等共同價值上。</li>
+        <li>用詞克制：只說「注意到」彈劾，並了解此案由憲法法院管轄。</li>
+      </ul></article>
+      <article class="card"><h3>韓國政府的回應</h3><ul class="plain small">
+        <li>外交部說已收到特別報告員的意見，但行政部門不適合對個別彈劾案表態。</li>
+        <li>共同民主黨回覆她：認同司法獨立，但否認是為了個別案件而彈劾。</li>
+      </ul></article>
+      <article class="card"><h3>外交行程</h3><ul class="plain small">
+        <li>彈劾通過後 4 天，李在明就在邁阿密出席 G20 峰會。</li>
+        <li>國內支持率下滑，會壓縮他在對美貿易與晶片談判上的空間（推論）。</li>
+      </ul></article>
+      <article class="card"><h3>民主制度的示範 <span class="infer">推論</span></h3><ul class="plain small">
+        <li>韓國 2024 年用國會與憲法法院擋下戒嚴，常被視為民主韌性的例子。</li>
+        <li>同一套彈劾制度現在用在司法首長身上，各國會看憲法法院把界線畫在哪裡。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 outlook -->
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>三種劇本，關鍵都是 6 月 5 日</h2>
+      <p>以下依韓國法律媒體整理的可能結果改寫，屬情境推論，不是預測保證。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>退休前作出實體裁決</h3><ul class="plain small">
+        <li>9 名法官至少 6 人同意就免職；不到 6 人，曹喜大立刻復職。</li>
+        <li>過去 3 件總統彈劾案平均審 88 天。照這個速度，約在 2027 年 3 月上旬宣判。</li>
+        <li>就算認定違法，還要「嚴重到該免職」才會成立。</li>
+      </ul><p class="trig">觸發條件：每週開庭 2 到 3 次，證人範圍縮小。</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 拖延</div><h3>拖過 6 月 5 日，沒有實質答案</h3><ul class="plain small">
+        <li>2021 年法官林成根的彈劾案，就因任期屆滿遭程序駁回：5 人主張駁回、3 人主張成立、1 人主張終結程序。</li>
+        <li>曹喜大可能停職到退休，6 項指控都沒有結論。</li>
+        <li>其他職務的彈劾案曾審 167 到 594 天。</li>
+      </ul><p class="trig">觸發條件：大量傳喚證人，或迴避爭議拖慢程序。</p></article>
+      <article class="card"><div class="prob">劇本 C · 提早落幕</div><h3>不進入實體審理，直接駁回</h3><ul class="plain small">
+        <li>若法院接受「國會濫用彈劾權」的主張，曹喜大可以最早復職。</li>
+        <li>難度不低：尹錫悅等人都提過同樣主張，憲法法院沒有採納過。</li>
+      </ul><p class="trig">觸發條件：憲法法院首度認定彈劾權遭濫用。</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>12/29 準備庭</b>：是否採納 32 名證人、是否排定每週多次開庭。曹喜大本人不會出席。</li>
+      <li><b>迴避爭議</b>：金尚煥、吳泳俊是否退出審理。若退出，剩 7 人仍達最低開庭人數，但免職還是要 6 票，門檻等於變高（推論）。</li>
+      <li><b>停職效力</b>：律師團說，若程序拖長，會聲請暫時停止停職處分。</li>
+      <li><b>2027-01-26</b>：尹錫悅內亂案二審宣判，會再次牽動朝野對司法的態度。</li>
+      <li><b>執政黨議員總會（12/29）</b>：能不能壓下黨內要求撤回的聲音。</li>
+      <li><b>2027-06-05</b>：曹喜大退休日，也是這個案子的實際終點線。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 07 industry -->
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>多數產業感受不到，等大法院判決的人最有感</h2>
+      <p>標籤是對產業的好壞判斷，和紅綠股價顏色無關。標註「推論」的是本報告的分析。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>半導體</h3><span class="tag">影響有限</span></div><p>股價由 AI 需求與美國出口管制主導，和彈劾沒有直接關係。</p><div class="data">三星 12/11 −5.89%、SK 海力士 −8.12%</div></article>
+      <article class="card"><div class="top"><h3>金融業</h3><span class="tag">影響有限</span></div><p>外資情緒會影響金融股，但沒有查到與彈劾直接相關的報導。</p><div class="data">KB 金融 12/11 −6.40%</div></article>
+      <article class="card"><div class="top"><h3>有案件在大法院的企業</h3><span class="tag bad">利空</span></div><p>重大爭議要靠大法庭統一見解。人數逼近下限，判決可能延後（推論）。</p><div class="data">可出席 11 人，門檻 10 人</div></article>
+      <article class="card"><div class="top"><h3>法律服務</h3><span class="tag">好壞參半</span></div><p>憲法訴訟需求增加，但法院人事與政策決定可能停擺（推論）。</p><div class="data">2023 年代理期間擱置大法官提名</div></article>
+      <article class="card"><div class="top"><h3>等國會修法的產業</h3><span class="tag bad">利空</span></div><p>國民力量黨以冗長發言等方式全面抗爭，民生與經濟法案審查可能延後。</p><div class="data">《金融新聞》12/10 報導預期議程受阻</div></article>
+      <article class="card"><div class="top"><h3>外資與跨國企業</h3><span class="tag">需留意</span></div><p>法院是否獨立，會影響外商對契約與訴訟的信心，屬於長期因素（推論）。</p><div class="data">三大信評未見相關行動</div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 Taiwan -->
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>錢的影響很小，制度的啟發比較大</h2>
+      <p>台灣和韓國都有專責違憲審查的機關，但「誰能彈劾法官」的設計完全不同。</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li>台股同期漲跌和彈劾無關：12/11 跌 5.31%，到 12/24 比 12/10 低 2.16%。</li>
+        <li>台韓貿易關係緊密：2025 年台灣對韓出口 266 億美元、進口 636 億美元，逆差 370 億美元，創新高。</li>
+        <li>進口主力是 AI 晶片需要的高頻寬記憶體（HBM），2025 年進口額年增超過八成。目前沒有報導指出彈劾影響出貨。</li>
+        <li>查證期間沒有看到台灣外交部或司法院對此案的公開回應。</li>
+      </ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li><b>先看晶片，再看政治：</b>三星與 SK 海力士中國廠的美國設備許可 12/31 到期，對台灣供應鏈的影響比彈劾案直接。</li>
+        <li><b>韓元：</b>若政局惡化使韓元續貶，韓國出口商的報價會更有競爭力，和韓廠競爭的台灣業者會有壓力。</li>
+        <li><b>政策延宕：</b>韓國國會若長期停擺，產業補助與貿易法案可能延後，台韓競爭的節奏也會改變。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">制度比一比：最高司法首長可以被國會彈劾嗎？</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>項目</th><th>韓國</th><th>台灣</th></tr></thead>
+        <tbody>
+          <tr><td><b>誰能提出</b></td><td>國會。大法院院長、法官都在彈劾範圍內</td><td>司法院人員由監察院彈劾；立法院只能彈劾總統、副總統</td></tr>
+          <tr><td><b>提案與通過門檻</b></td><td>1/3 議員提案、過半數通過（彈劾總統要 2/3）</td><td>監察院：2 名以上監委提議、9 人以上審查決定。立法院對總統：1/2 提議、2/3 決議</td></tr>
+          <tr><td><b>通過後</b></td><td>立即停職，由憲法法院裁決</td><td>總統彈劾案由憲法法庭審理，判決成立才解職</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">台灣部分依《中華民國憲法增修條文》第 2、4、5、7 條整理。</p>
+    <div class="sub-h">對台灣各族群的影響</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td><b>台股投資人</b></td><td><span class="tag">影響有限</span></td><td>台韓股市同跌，是因為都重壓半導體，不是因為彈劾。</td></tr>
+          <tr><td><b>記憶體與 AI 供應鏈</b></td><td><span class="tag">影響有限</span></td><td>HBM 供應看產能與出口管制，未見彈劾影響。</td></tr>
+          <tr><td><b>赴韓旅客</b></td><td><span class="tag">需留意</span></td><td>首爾國會與憲法法院周邊可能有集會與交通管制，出發前看外交部旅遊資訊。</td></tr>
+          <tr><td><b>在韓台商</b></td><td><span class="tag">需留意</span></td><td>若有案件在大法院審理，判決時程可能受影響（推論）。</td></tr>
+          <tr><td><b>學生與公民團體</b></td><td><span class="tag">參考案例</span></td><td>可以用來討論：監督司法和干預司法，界線在哪裡。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 09 media -->
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>同一個案子，有人看程序，有人看民意，有人看獨立</h2>
+      <p>韓國媒體追訴訟細節，國際媒體強調「史上首次」與戒嚴背景，台灣媒體多轉述韓聯社與法新社。</p>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>韓聯社（《韓國時報》刊載）</td><td>事實與程序</td><td>執政黨將提院長彈劾案</td><td>6 項理由、24 到 72 小時內表決的規定</td></tr>
+          <tr><td>SBS</td><td>現場與攻防</td><td>首次準備庭明天登場</td><td>朝野推擠、國會律師團喊 3 月宣判</td></tr>
+          <tr><td>《京鄉新聞》</td><td>憲法法院內部</td><td>首次準備庭訂 12/29</td><td>律師團背景、法官利益衝突疑慮</td></tr>
+          <tr><td>《金融新聞》、News1</td><td>訴訟爭點</td><td>法理先於證人訊問</td><td>32 名證人、濫用彈劾權的主張</td></tr>
+          <tr><td>BusinessKorea</td><td>國家形象（評論）</td><td>帶著憲政風暴與低支持率赴 G20</td><td>批評彈劾；評等短期不受影響</td></tr>
+          <tr><td>半島電視台</td><td>戒嚴的後續</td><td>國會表決彈劾最高法院院長</td><td>與尹錫悅案的關聯、議場混亂</td></tr>
+          <tr><td>中央社</td><td>當事人回應</td><td>韓國國會首度通過大法院長彈劾案</td><td>曹喜大談話全貌、青瓦台立場</td></tr>
+          <tr><td>聯合報</td><td>來龍去脈</td><td>南韓首例，送憲法法院審理</td><td>8 月提名爭議、有人跑票</td></tr>
+          <tr><td>自由時報、風傳媒</td><td>答辯與國際關注</td><td>律師團要求立即駁回</td><td>聯合國專家示警、支持率跌破 30%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h4>各家一致的事實</h4><ul class="plain small">
+        <li>12/10 以 169 比 4 通過，院長立即停職，由千大燁代理。</li>
+        <li>憲法法院 12/29 下午 3 點首次開庭，免職要 6 名法官同意。</li>
+        <li>目前沒有任何一項指控經憲法法院認定。</li>
+      </ul></div>
+      <div class="card"><h4>報導差異與閱讀提醒</h4><ul class="plain small">
+        <li><b>名稱：</b>韓國的「大法院」就是最高法院，「憲法法院」是另一個機關，兩者互不隸屬。</li>
+        <li><b>人名：</b>英文有 Cho Hee-dae 與 Jo Hee-de 兩種拼法，是同一人。韓悳洙也常寫成韓德洙。</li>
+        <li><b>「推翻有罪」要小心：</b>韓悳洙案是部分撤銷、發回重審，不是無罪；大法院仍認定他戒嚴後的部分行為成立犯罪。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因</th></tr></thead>
+        <tbody>
+          <tr><td>證人中的大法官</td><td>6 名現任（News1）</td><td>現任與前任合計 6 名（The Fact）</td><td>The Fact 列出的名單含 1 名已卸任者，B 較精確</td></tr>
+          <tr><td>12/23 學生集會</td><td>2,100 人（《國民日報》快訊）</td><td>8,500 人（紐西斯）</td><td>統計時點不同，都是主辦方估計；未查到警方數字</td></tr>
+          <tr><td>總統支持率</td><td>31%（蓋洛普，12/15–17）</td><td>28.1%（KSOI，12/21–22）</td><td>機構、日期與訪問方式不同，不能直接相比</td></tr>
+          <tr><td>彈劾案頁數</td><td>約 260 頁（《韓國時報》）</td><td>261 頁（聯合報、自由時報）</td><td>前者是草案的約數</td></tr>
+          <tr><td>國會總席次</td><td>300 席（《韓國時報》）</td><td>299 席（維基百科）</td><td>前者是法定席次，後者是現有人數；過半門檻為 150 票</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 10 sources -->
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>資料截至 2026 年 12 月 28 日中午。憲法法院與聯合國聲明經韓國媒體與 ICJ 轉述；SBS、《國民日報》英文版為機器翻譯，重要數字已與韓文報導核對。路透社、美聯社原文未能讀取，沒有列入。</p>
+    </div>
+    <div class="src-group">官方與國際組織</div>
+    <ol class="sources">
+      <li><a href="https://www.icj.org/republic-of-korea-impeachment-vote-against-supreme-court-chief-justice-jo-hee-de-violates-judicial-independence/" target="_blank" rel="noopener">國際法學家委員會 — 彈劾表決違反司法獨立（12/10）</a></li>
+      <li><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000002" target="_blank" rel="noopener">全國法規資料庫 — 中華民國憲法增修條文</a></li>
+    </ol>
+    <div class="src-group">韓國與國際媒體</div>
+    <ol class="sources" start="3">
+      <li><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008912481" target="_blank" rel="noopener">SBS — 首次準備庭前一天，憲法法院再開法官會議（12/28）</a></li>
+      <li><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008911502" target="_blank" rel="noopener">SBS — 國會要求曹喜大親自出庭，律師團稱僅代理人出席（12/27）</a></li>
+      <li><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008903494" target="_blank" rel="noopener">SBS — 支持率跌到 20% 區間，青瓦台與彈劾保持距離（12/21）</a></li>
+      <li><a href="https://news.sbs.co.kr/english/article.do?news_id=N1008887815" target="_blank" rel="noopener">SBS — 首例院長彈劾通過與議場衝突（12/11）</a></li>
+      <li><a href="https://www.fnnews.com/news/202612280955502773" target="_blank" rel="noopener">金融新聞 — 曹喜大一方：法理判斷應先於證人訊問（12/28）</a></li>
+      <li><a href="https://www.fnnews.com/news/202612281124183062" target="_blank" rel="noopener">News1（金融新聞刊載）— 首次準備庭爭點：駁回與法官證人（12/28）</a></li>
+      <li><a href="https://www.kmib.co.kr/article/20261228500302" target="_blank" rel="noopener">國民日報 — 曹喜大一方要求 2 名憲法法官迴避（12/28）</a></li>
+      <li><a href="http://www.iminju.net/news/articleView.html?idxno=174712" target="_blank" rel="noopener">民主新聞 — 律師團提出 2 份意見書（12/28）</a></li>
+      <li><a href="https://news.nate.com/view/20261227n00069" target="_blank" rel="noopener">The Fact（Nate 刊載）— 「大法官證人」攻防（12/27）</a></li>
+      <li><a href="https://www.khan.co.kr/article/202612142115005/" target="_blank" rel="noopener">京鄉新聞 — 首次準備庭訂 12/29，律師團成員（12/14）</a></li>
+      <li><a href="https://www.fnnews.com/news/202612141819281849" target="_blank" rel="noopener">金融新聞 — 受命法官與專案研究小組（12/14）</a></li>
+      <li><a href="https://www.fnnews.com/news/202612101835456225" target="_blank" rel="noopener">金融新聞 — 彈劾案通過與表決程序（12/10）</a></li>
+      <li><a href="https://www.sisajournal.com/news/articleView.html?idxno=396874" target="_blank" rel="noopener">時事周刊 — 從停職到屆齡駁回，大法庭人數問題（12/9）</a></li>
+      <li><a href="https://www.tsisalaw.com/news/article.html?no=31299" target="_blank" rel="noopener">The Sisa Law — 彈劾審判的 4 種可能（12/15）</a></li>
+      <li><a href="https://www.topstarnews.net/news/articleView.html?idxno=16303907" target="_blank" rel="noopener">Topstar News — 退休前能否作出裁決（12/18）</a></li>
+      <li><a href="https://www.fnnews.com/news/202612181037092607" target="_blank" rel="noopener">News1（金融新聞刊載）— 蓋洛普：54% 反對彈劾（12/18）</a></li>
+      <li><a href="https://view.asiae.co.kr/article/2026121810390515219" target="_blank" rel="noopener">亞細亞經濟 — 總統與執政黨支持率新低（12/18）</a></li>
+      <li><a href="https://www.etoday.co.kr/news/view/2665686" target="_blank" rel="noopener">etoday — Realmeter：總統支持率 31.6%（12/28）</a></li>
+      <li><a href="https://www.mt.co.kr/politics/2026/12/21/2026122108074540347" target="_blank" rel="noopener">Money Today — Realmeter：支持率 29.3%（12/21）</a></li>
+      <li><a href="https://www.pn.or.kr/news/articleView.html?idxno=34512" target="_blank" rel="noopener">平和新聞 — Realmeter 對支持率下滑的分析（12/14）</a></li>
+      <li><a href="https://www.kmib.co.kr/en/article/20261223501914" target="_blank" rel="noopener">國民日報英文版 — KSOI：26.1% 預期彈劾成立（12/23）</a></li>
+      <li><a href="https://www.newsis.com/view/NISX20261224_0003922117" target="_blank" rel="noopener">紐西斯 — 大學生遊行到國會，主辦方估 8,500 人（12/24）</a></li>
+      <li><a href="https://www.koreatimes.co.kr/southkorea/20261209/ruling-party-to-introduce-chief-justices-impeachment-motion-wednesday" target="_blank" rel="noopener">韓國時報／韓聯社 — 執政黨將提彈劾案（12/9）</a></li>
+      <li><a href="https://www.koreatimes.co.kr/southkorea/society/20261227/from-trial-to-trial-ex-president-gets-life-sentence-chief-justice-is-impeached" target="_blank" rel="noopener">韓國時報／韓聯社 — 年度回顧：前總統判無期、院長遭彈劾（12/27）</a></li>
+      <li><a href="https://www.koreatimes.co.kr/foreignaffairs/20261218/eu-stresses-separation-of-powers-after-koreas-impeachment-of-chief-justice" target="_blank" rel="noopener">韓國時報 — 歐盟強調權力分立（12/18）</a></li>
+      <li><a href="https://www.koreaherald.com/article/10963434" target="_blank" rel="noopener">韓國先驅報 — 聯合國專家示警與外交部回應（12/9）</a></li>
+      <li><a href="https://www.aljazeera.com/news/2026/12/10/south-korea-parliament-votes-to-impeach-supreme-court-chief-justice" target="_blank" rel="noopener">半島電視台 — 韓國國會表決彈劾最高法院院長（12/10）</a></li>
+      <li><a href="https://www.businesskorea.co.kr/news/articleView.html?idxno=283763" target="_blank" rel="noopener">BusinessKorea — 李在明帶著憲政風暴赴 G20（評論，12/15）</a></li>
+    </ol>
+    <div class="src-group">台灣／中文媒體與背景資料</div>
+    <ol class="sources" start="31">
+      <li><a href="https://www.cna.com.tw/news/aopl/202612100317.aspx" target="_blank" rel="noopener">中央社 — 韓國國會首度通過大法院長彈劾案（12/10）</a></li>
+      <li><a href="https://udn.com/news/story/6809/9933290" target="_blank" rel="noopener">聯合報 — 南韓首例，送憲法法院審理（12/11）</a></li>
+      <li><a href="https://news.ltn.com.tw/news/world/breakingnews/5679399" target="_blank" rel="noopener">自由時報 — 律師團要求憲法法院立即駁回（12/21）</a></li>
+      <li><a href="https://www.storm.mg/article/11193122" target="_blank" rel="noopener">風傳媒 — 曹喜大批彈劾違憲，李在明支持率跌破 30%（12/21）</a></li>
+      <li><a href="https://finance.technews.tw/2026/02/25/south-korea-becomes-taiwans-largest-trade-deficit-market/" target="_blank" rel="noopener">財經新報 — 韓國成台灣最大貿易逆差市場（2/25）</a></li>
+      <li><a href="https://zh.wikipedia.org/zh-tw/%E6%9B%B9%E5%96%9C%E5%A4%A7%E5%BC%B9%E5%8A%BE%E6%A1%88" target="_blank" rel="noopener">維基百科 — 曹喜大彈劾案（背景與時間軸）</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="37">
+      <li><a href="https://finance.yahoo.com/quote/%5EKS11/" target="_blank" rel="noopener">Yahoo 財經 — KOSPI、KOSDAQ、個股、加權指數、S&amp;P 500、美元兌韓元</a></li>
+      <li><a href="https://www.segye.com/newsView/20261211512410" target="_blank" rel="noopener">世界日報 — KOSPI「黑色星期五」跌 5.36%（12/11）</a></li>
+      <li><a href="https://www.fnnews.com/news/202612280957487856" target="_blank" rel="noopener">金融新聞 — 12/28 早盤 KOSPI 跌破 5,200 點（12/28）</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀；標示「推論」的內容為分析判斷。股價僅作事件影響說明，內容不構成任何投資建議。資料截至 2026 年 12 月 28 日。 · <a href="../index.html">回到新聞入口</a></p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'KOSPI', s:'5,064', v:-5.36},
+    {l:'KOSDAQ', s:'707.88', v:-3.53},
+    {l:'三星電子', s:'₩175,900', v:-5.89},
+    {l:'SK 海力士', s:'₩1,165,000', v:-8.12},
+    {l:'KB 金融', s:'₩143,400', v:-6.40},
+    {l:'加權指數', s:'36,814', v:-5.31},
+    {l:'台積電', s:'NT$2,010', v:-4.74},
+    {l:'南亞科', s:'NT$303', v:-6.77},
+    {l:'S&P 500', s:'7,047', v:-2.91},
+    {l:'美元兌韓元', s:'1,325.91', v:0.67}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
