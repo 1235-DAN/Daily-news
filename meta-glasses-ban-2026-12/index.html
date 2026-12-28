@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>荷蘭法院禁售 Meta 智慧眼鏡解讀</title>
+<meta name="description" content="阿姆斯特丹地方法院 2026 年 12 月 24 日以假處分命令 Meta 停止在荷蘭銷售帶鏡頭的智慧眼鏡，並禁止處理荷蘭居民影像或用於訓練 AI。本報告整理判決理由、罰則、已購用戶影響、股價、歐洲後續與台灣個資觀點。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   News-analysis report template (news-reporter skill)
+   Report text is Traditional Chinese; replace every TODO placeholder (full-width brackets).
+   To change the theme, swap only the --accent / --hero-* variables
+   (see references/design.md).
+   Stock colours follow Taiwan's convention: red up (--up), green down
+   (--down); keep them separate from the good/bad tags.
+   ========================================================================== */
+:root{
+  color-scheme: light;
+  --bg:#f5f4f0;
+  --surface:#fcfcfb;
+  --surface-2:#efeee9;
+  --ink:#0b0b0b;
+  --ink-2:#52514e;
+  --muted:#76746e;
+  --grid:#e1e0d9;
+  --axis:#c3c2b7;
+  --border:rgba(11,11,11,.10);
+  --accent:#6b4bb8;
+  --accent-ink:#553a9a;
+  --accent-wash:rgba(107,75,184,.10);
+  --neg:#d4572a;
+  --neg-wash:rgba(212,87,42,.10);
+  --neutral-bar:#b9b7ae;
+  --up:#d0342c;
+  --down:#1f8a4c;
+  --hero-bg:#121019;
+  --hero-ink:#f3f1f7;
+  --hero-ink-2:#a6a0b5;
+  --hero-accent:#b9a6ef;
+  --radius:14px;
+  --font: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+    --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+    --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+    --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+    --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+    --up:#f06a5f; --down:#4cc27e;
+    --hero-bg:#110f16;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0d0e0d; --surface:#181a19; --surface-2:#222523;
+  --ink:#ffffff; --ink-2:#c3c6c0; --muted:#8e928c;
+  --grid:#2a2d2b; --axis:#3a3e3b; --border:rgba(255,255,255,.10);
+  --accent:#9b83e0; --accent-ink:#b9a6ef; --accent-wash:rgba(155,131,224,.15);
+  --neg:#e0714a; --neg-wash:rgba(224,113,74,.14); --neutral-bar:#555a56;
+  --up:#f06a5f; --down:#4cc27e;
+  --hero-bg:#110f16;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.75; -webkit-font-smoothing:antialiased}
+a{color:var(--accent-ink); text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px}
+.mono{font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex; align-items:center; gap:16px; height:52px}
+/* far-left 「回到新聞入口」 button: required on every report */
+.nav .home-btn{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--bg); background:var(--ink); padding:5px 12px; border-radius:8px}
+.nav .home-btn:hover{opacity:.88; text-decoration:none}
+.nav .home-btn .hb-short{display:none}
+.nav .home{flex-shrink:0; font-weight:700; font-size:13.5px; white-space:nowrap; color:var(--ink-2); padding:5px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface)}
+.nav .home:hover{color:var(--ink); text-decoration:none}
+.nav ul{list-style:none; margin:0; padding:0; display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a.link{display:block; padding:6px 10px; border-radius:8px; font-size:13.5px; color:var(--ink-2); white-space:nowrap}
+.nav a.link:hover{background:var(--surface-2); text-decoration:none; color:var(--ink)}
+.nav a.link.active{color:var(--ink); background:var(--surface-2); font-weight:500}
+.theme-btn{border:1px solid var(--border); background:var(--surface); color:var(--ink-2); border-radius:8px; height:32px; padding:0 10px; font:inherit; font-size:13px; cursor:pointer; white-space:nowrap}
+
+/* hero */
+.hero{background:var(--hero-bg); color:var(--hero-ink); padding:72px 0 64px; position:relative; overflow:hidden}
+.hero::after{content:""; position:absolute; inset:auto -10% -70% 45%; height:520px; background:radial-gradient(closest-side, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent); pointer-events:none}
+.eyebrow{font-size:13px; letter-spacing:.12em; color:var(--hero-ink-2); margin:0 0 18px}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:48px; align-items:end; position:relative; z-index:1}
+.hero h1{font-size:clamp(32px, 5vw, 56px); line-height:1.15; margin:0 0 20px; font-weight:900; text-wrap:balance}
+.hero .lede{font-size:clamp(15px, 1.8vw, 18px); color:color-mix(in srgb, var(--hero-ink) 85%, transparent); margin:0; max-width:620px}
+.stmt{border:1px solid rgba(255,255,255,.14); border-radius:var(--radius); padding:22px 24px; background:rgba(255,255,255,.03)}
+.stmt .k{font-size:12px; letter-spacing:.1em; color:var(--hero-ink-2)}
+.stmt .range{font-family:var(--mono); font-weight:600; font-size:clamp(44px, 7vw, 76px); line-height:1.05; letter-spacing:-.02em; margin:6px 0 4px; color:#fff}
+.stmt .range small{font-size:.42em; color:var(--hero-ink-2); font-weight:500; margin-left:6px}
+.stmt .was{font-family:var(--mono); font-size:13.5px; color:var(--hero-ink-2)}
+.stmt-row{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:1px; margin-top:18px; background:rgba(255,255,255,.12); border-radius:10px; overflow:hidden}
+.stmt-row div{background:var(--hero-bg); padding:12px 14px}
+.stmt-row .v{font-family:var(--mono); font-weight:600; font-size:22px; color:var(--hero-accent); line-height:1.3}
+.stmt-row .l{font-size:12px; color:var(--hero-ink-2)}
+
+/* sections */
+section{padding:76px 0 8px}
+.sec-head{margin-bottom:28px; max-width:780px}
+.sec-num{font-size:13px; font-weight:700; color:var(--accent-ink); letter-spacing:.08em}
+h2{font-size:clamp(26px, 3.4vw, 34px); line-height:1.3; margin:6px 0 12px; font-weight:900; text-wrap:balance}
+.sec-head p{color:var(--ink-2); margin:0}
+h3{font-size:19px; line-height:1.45; margin:0 0 10px; font-weight:700; text-wrap:balance}
+h4{font-size:16px; margin:0 0 6px; font-weight:700}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.sub-h{font-size:15px; font-weight:700; color:var(--ink-2); margin:40px 0 14px; display:flex; align-items:center; gap:10px}
+.sub-h::after{content:""; flex:1; height:1px; background:var(--grid)}
+.tag{display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); border:1px solid var(--border); white-space:nowrap; line-height:1.6}
+.tag.good{background:var(--accent-wash); color:var(--accent-ink); border-color:transparent}
+.tag.bad{background:var(--neg-wash); color:var(--neg); border-color:transparent}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 24px}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2, minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3, minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4, minmax(0,1fr))}
+ul.plain{margin:0; padding-left:18px; color:var(--ink-2); font-size:15px}
+ul.plain li{margin:5px 0}
+ul.plain b{color:var(--ink); font-weight:700}
+.note{border-left:3px solid var(--accent); background:var(--accent-wash); padding:12px 16px; border-radius:0 10px 10px 0; font-size:14.5px; color:var(--ink); margin:16px 0 0}
+.note.warn{border-left-color:var(--neg); background:var(--neg-wash)}
+.infer{font-size:12px; font-weight:700; color:var(--muted); border:1px dashed var(--axis); border-radius:6px; padding:0 6px; margin-left:4px; white-space:nowrap}
+
+/* 01 summary */
+.summary{margin:0; padding:0; list-style:none; counter-reset:s}
+.summary li{display:grid; grid-template-columns:44px 1fr; gap:12px; padding:16px 0; border-top:1px solid var(--grid)}
+.summary li:last-child{border-bottom:1px solid var(--grid)}
+.summary li::before{counter-increment:s; content:counter(s, decimal-leading-zero); font-family:var(--mono); font-weight:600; font-size:18px; color:var(--accent-ink); line-height:1.7}
+.summary b{font-weight:700}
+
+/* 02 reasons + timeline */
+.reason{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; padding:18px 0; border-top:1px solid var(--grid)}
+.reason:last-child{border-bottom:1px solid var(--grid)}
+.reason .n{font-family:var(--mono); font-weight:600; font-size:28px; color:var(--accent-ink); line-height:1.1; min-width:1.6em}
+.reason h3{margin:0 0 4px}
+.reason p{color:var(--ink-2); margin:0; font-size:15px}
+.reason .ev{grid-column:2; display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.legend{display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--ink-2); margin:0 0 14px}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; background:var(--surface); border:2px solid var(--axis)}
+.legend i.a{background:var(--accent); border-color:var(--accent)}
+.legend i.g{background:var(--neg); border-color:var(--neg)}
+.timeline{position:relative; margin:0; padding:0 0 0 28px; list-style:none}
+.timeline::before{content:""; position:absolute; left:7px; top:8px; bottom:8px; width:2px; background:var(--grid)}
+.timeline li{position:relative; padding:0 0 20px}
+.timeline li::before{content:""; position:absolute; left:-27px; top:7px; width:12px; height:12px; border-radius:50%; background:var(--surface); border:2px solid var(--axis)}
+.timeline li.key::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 3px var(--bg)}
+.timeline li.geo::before{background:var(--neg); border-color:var(--neg); box-shadow:0 0 0 3px var(--bg)}
+.timeline .date{display:inline-block; font-family:var(--mono); font-variant-numeric:tabular-nums; font-weight:600; font-size:13.5px; color:var(--ink); background:var(--surface-2); border:1.5px solid var(--axis); border-radius:6px; padding:1px 8px; margin-bottom:4px}
+.timeline .what{color:var(--ink-2); font-size:15px}
+.timeline .what b{color:var(--ink)}
+
+/* kpi tiles */
+.tiles{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:1px; background:var(--grid); border:1px solid var(--grid); border-radius:var(--radius); overflow:hidden}
+.tile{background:var(--surface); padding:16px 18px}
+.tile .l{font-size:13px; color:var(--muted)}
+.tile .v{font-family:var(--mono); font-weight:600; font-size:clamp(22px, 2.6vw, 28px); line-height:1.3; margin:2px 0; font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px; color:var(--ink-2)}
+.up{color:var(--up)} .down{color:var(--down)}
+
+/* 04 stock chart (diverging bars, red up / green down) */
+.chart-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:22px 22px 16px}
+.chart-title{font-weight:700; font-size:16px; margin:0}
+.chart-sub{font-size:13px; color:var(--muted); margin:2px 0 14px}
+.div-rows{display:grid; gap:9px}
+.div-row, .axis-note{display:grid; grid-template-columns:9.5em minmax(90px, 1fr) 72px; gap:12px; align-items:center; font-size:14px}
+.div-row .lab{color:var(--ink-2); line-height:1.3}
+.div-row .lab small{display:block; color:var(--muted); font-size:12px}
+.div-track{position:relative; height:20px}
+.div-track::before{content:""; position:absolute; left:50%; top:-5px; bottom:-5px; width:1px; background:var(--axis)}
+.div-bar{position:absolute; top:0; bottom:0}
+.div-bar.u{left:50%; background:var(--up); border-radius:0 4px 4px 0}
+.div-bar.d{right:50%; background:var(--down); border-radius:4px 0 0 4px}
+.div-bar.est{opacity:.45}
+.div-row .val{font-family:var(--mono); text-align:right; font-weight:600; font-size:13.5px}
+.axis-note{font-size:12px; color:var(--muted); margin:8px 0 0}
+.axis-note > div{display:flex; justify-content:space-between}
+.tip{position:fixed; z-index:50; pointer-events:none; background:var(--surface); color:var(--ink); border:1px solid var(--border); box-shadow:0 8px 24px rgba(0,0,0,.14); border-radius:10px; padding:8px 12px; font-size:13px; line-height:1.5; max-width:260px; opacity:0; transform:translateY(4px); transition:opacity .12s, transform .12s}
+.tip.show{opacity:1; transform:none}
+
+/* tables */
+.tbl-wrap{overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:680px}
+th, td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--grid); vertical-align:top}
+th{font-size:12.5px; font-weight:700; color:var(--muted); background:var(--surface-2); white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num{font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.period{font-family:var(--mono); font-variant-numeric:tabular-nums; font-size:13px; min-width:12em}
+table.stocks td:nth-child(2), table.stocks td:nth-child(3){white-space:nowrap}
+table.stocks td:last-child{min-width:14em}
+tr.hl td{background:var(--accent-wash)}
+.media td:first-child{white-space:nowrap; font-weight:700}
+.diff td:nth-child(2), .diff td:nth-child(3){font-family:var(--mono); font-size:13.5px}
+
+/* 06 scenarios */
+.scen{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.scen .card{display:flex; flex-direction:column}
+.scen .prob{font-family:var(--mono); font-size:12.5px; font-weight:600; color:var(--accent-ink); letter-spacing:.04em}
+.scen .card.alt .prob{color:var(--neg)}
+.scen .trig{font-size:13px; color:var(--muted); margin:auto 0 0; padding-top:12px; border-top:1px dashed var(--grid)}
+.watch{list-style:none; margin:0; padding:0; max-width:820px}
+.watch li{padding:14px 0; border-top:1px solid var(--grid); color:var(--ink-2)}
+.watch li:last-child{border-bottom:1px solid var(--grid)}
+.watch b{color:var(--ink)}
+
+/* 07 industry */
+.ind{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ind .card{display:flex; flex-direction:column; gap:6px}
+.ind .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+.ind h3{margin:0; font-size:17px}
+.ind p{font-size:14.5px; color:var(--ink-2); margin:0}
+.ind .data{font-family:var(--mono); font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px}
+
+/* 10 sources */
+.src-group{font-size:13px; font-weight:700; color:var(--muted); margin:18px 0 8px; letter-spacing:.04em}
+.sources{columns:2; column-gap:32px; font-size:13.5px; padding-left:20px; margin:0}
+.sources li{break-inside:avoid; margin:0 0 6px; color:var(--ink-2)}
+footer{margin-top:72px; padding:32px 0 48px; border-top:1px solid var(--border); font-size:13px; color:var(--muted)}
+
+@media (max-width: 960px){
+  .hero-grid{grid-template-columns:1fr; gap:32px}
+  .g4, .tiles{grid-template-columns:repeat(2, minmax(0,1fr))}
+  .g3, .ind, .scen{grid-template-columns:repeat(2, minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .wrap{padding:0 16px}
+  .nav .wrap{gap:8px}
+  .nav .home-btn{padding:5px 10px}
+  .nav .home-btn .hb-long{display:none}
+  .nav .home-btn .hb-short{display:inline}
+  .g2, .g3, .ind, .scen{grid-template-columns:1fr}
+  .hero{padding:52px 0 44px}
+  .stmt{padding:18px}
+  .stmt-row div{padding:10px}
+  .stmt-row .v{font-size:18px; white-space:nowrap}
+  section{padding-top:56px}
+  .sources{columns:1}
+  .div-row, .axis-note{grid-template-columns:86px minmax(80px, 1fr) 62px; gap:8px; font-size:13px}
+}
+@media print{ .nav, .theme-btn{display:none} .card, .chart-card{break-inside:avoid} }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="home-btn" href="../index.html" aria-label="回到新聞入口">← <span class="hb-long">回到新聞入口</span><span class="hb-short">入口</span></a>
+    <a class="home" href="../timeline/index.html">時間線</a>
+    <ul>
+      <li><a class="link" href="#summary">摘要</a></li>
+      <li><a class="link" href="#cause">前因後果</a></li>
+      <li><a class="link" href="#local">當地影響</a></li>
+      <li><a class="link" href="#markets">股價反應</a></li>
+      <li><a class="link" href="#world">全球影響</a></li>
+      <li><a class="link" href="#outlook">未來影響</a></li>
+      <li><a class="link" href="#industry">產業影響</a></li>
+      <li><a class="link" href="#taiwan">台灣影響</a></li>
+      <li><a class="link" href="#media">報導比較</a></li>
+      <li><a class="link" href="#sources">資料來源</a></li>
+    </ul>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切換深淺色">◐ 主題</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">科技法律 · 隱私 · 資料截至 2026 年 12 月 28 日</p>
+      <h1>看不出來在錄影，就不能賣：荷蘭法院禁售 Meta 智慧眼鏡，還不准拿路人影像訓練 AI</h1>
+      <p class="lede">荷蘭阿姆斯特丹地方法院 12 月 24 日裁定，Meta 必須立刻停止在荷蘭銷售帶鏡頭的智慧眼鏡，也不得處理可辨識荷蘭居民的影像與聲音，包括拿去訓練 AI。法官認為眼鏡外觀太像普通眼鏡，錄影指示燈不夠可靠，旁人很難知道自己被拍。Meta 說判決誤解了產品，將提出上訴，但上訴期間禁令照樣有效。已經買的人可以繼續戴，沒有召回。這是針對穿戴式 AI 的一次重要考驗：責任在使用者，還是在賣的人？</p>
+    </div>
+    <div class="stmt" aria-label="判決關鍵數字">
+      <div class="k">違反命令每日罰款</div>
+      <div class="range">10 萬<small>歐元</small></div>
+      <div class="was">自 2027 年 1 月 18 日起</div>
+      <div class="stmt-row">
+        <div><div class="v">1,000 萬</div><div class="l">歐元，累計上限</div></div>
+        <div><div class="v">>700 萬副</div><div class="l">2025 年銷量（與 EssilorLuxottica）</div></div>
+        <div><div class="v">+0.91%</div><div class="l">META 12/24</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · 重點摘要</div>
+      <h2>7 個重點：法官看的不是鏡頭，是「旁人知不知道」</h2>
+    </div>
+    <ol class="summary">
+      <li><div><b>立即停售。</b>12/24 起，Meta 不得直接或透過他人在荷蘭向大眾提供這款帶鏡頭的眼鏡。</div></li>
+      <li><div><b>也管資料。</b>Meta 愛爾蘭公司不得處理可追溯到荷蘭居民的影像與聲音，除非有合法依據；訓練 AI 也包括在內。</div></li>
+      <li><div><b>理由是設計。</b>外觀不顯眼、錄影燈不可靠，讓偷拍變容易。</div></li>
+      <li><div><b>賣方有責任。</b>法院不接受「由使用者自己負責」的說法。</div></li>
+      <li><div><b>罰款不高但有期限。</b>1 月 17 日前要書面確認遵守，1 月 18 日起每天 10 萬歐元、上限 1,000 萬歐元。</div></li>
+      <li><div><b>已買的人不受影響。</b>可以繼續配戴與錄影，要求修改已售眼鏡的請求未獲准。</div></li>
+      <li><div><b>合作夥伴全身而退。</b>對雷朋母公司 EssilorLuxottica 的請求被駁回。</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="cause">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · 前因後果</div>
+      <h2>為什麼這副眼鏡會走到法院？</h2>
+    </div>
+    <div>
+      <div class="reason"><div class="n">1</div><div><h3>長得太像普通眼鏡</h3><p>手機舉起來大家看得到，眼鏡只有一顆小燈。法官認為燈號不足以提醒旁人。</p></div><div class="ev"><span class="tag">指示燈</span></div></div>
+      <div class="reason"><div class="n">2</div><div><h3>資料去哪裡說不清楚</h3><p>判決指 Meta 沒有交代清楚如何處理旁人的影像。Meta 說傳送前會模糊臉部，法院不滿意。</p></div><div class="ev"><span class="tag">GDPR</span></div></div>
+      <div class="reason"><div class="n">3</div><div><h3>要求改善沒有結果</h3><p>The Firewall 等團體 9 月 29 日發函要求處理，11 月 26 日開庭。</p></div><div class="ev"><span class="tag">9/29→12/24</span></div></div>
+      <div class="reason"><div class="n">4</div><div><h3>賣得太快</h3><p>Meta 與 EssilorLuxottica 2025 年賣出逾 700 萬副，約占全球八成。產品普及，隱私問題就從少數人變成日常。</p></div><div class="ev"><span class="tag">700 萬副</span></div></div>
+    </div>
+    <div class="sub-h">事件經過</div>
+    <div class="legend"><span><i class="a"></i>荷蘭訴訟</span><span><i class="g"></i>市場與其他國家</span><span><i></i>其他</span></div>
+    <div class="grid g2" style="align-items:start">
+      <ol class="timeline">
+        <li class="geo"><div class="date">2025</div><div class="what">全年銷量逾 700 萬副</div></li>
+        <li class="key"><div class="date">2026-09-29</div><div class="what">The Firewall 發函要求 Meta 改善</div></li>
+        <li class="key"><div class="date">2026-11-26</div><div class="what">假處分案開庭</div></li>
+        <li class="geo"><div class="date">2026-11</div><div class="what">德國消費者聯合會宣布對 Meta 與雷朋採取法律行動</div></li>
+        <li class="key"><div class="date">2026-12-24</div><div class="what"><b>阿姆斯特丹地方法院裁定禁售與禁止處理影像</b></div></li>
+      </ol>
+      <ol class="timeline">
+        <li class="geo"><div class="date">2026-12-24</div><div class="what">META 收漲 0.91%</div></li>
+        <li class="key"><div class="date">2027-01-17</div><div class="what">書面確認遵守的期限</div></li>
+        <li class="key"><div class="date">2027-01-18</div><div class="what">每日罰款開始計算</div></li>
+        <li><div class="date">未定</div><div class="what">Meta 上訴審理</div></li>
+      </ol>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>假處分是什麼？</h3><ul class="plain">
+        <li>正式官司打完前的緊急命令，像先拉起封鎖線。</li>
+        <li>判決可立即執行，上訴不會自動暫停。</li>
+        <li>本案編號 C/13/795186，原告是 Offlimits 與 The Firewall 兩個基金會，荷蘭消費者協會另案併同審理。</li>
+</ul></div>
+      <div class="card"><h3>法律依據分兩塊</h3><ul class="plain">
+        <li>銷售禁令：荷蘭民法的一般注意義務，也就是賣東西不能放任可預見的傷害。</li>
+        <li>影像與 AI：歐盟 GDPR，處理個人資料要有合法依據並說明清楚。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · 對發生地與相關國家的影響</div>
+      <h2>荷蘭：店裡買不到，路上還是看得到</h2>
+    </div>
+    <div class="tiles">
+      <div class="tile"><div class="l">西歐占 Meta 智慧眼鏡銷量</div><div class="v">約 18%</div><div class="d">Omdia，路透引述</div></div>
+      <div class="tile"><div class="l">Meta 全球 AI 眼鏡出貨占比</div><div class="v">89%</div><div class="d">2025 年，Omdia</div></div>
+      <div class="tile"><div class="l">聲請到裁定</div><div class="v">28 天</div><div class="d">11/26 開庭到 12/24</div></div>
+      <div class="tile"><div class="l">要求歐盟訂指引的國家</div><div class="v">6 國</div><div class="d">含比、德、法、荷、西、克羅埃西亞</div></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>對荷蘭民眾</h3><ul class="plain">
+        <li>已購者不用退貨；影片存在眼鏡裡，再傳到手機。</li>
+        <li>荷蘭 NOS 分析，Meta 可能得阻擋相關影片上傳 Facebook 與 Instagram，但管不到 TikTok 或 Telegram。</li>
+        <li>去鄰國買再帶回來，判決沒有處罰消費者。</li>
+</ul></div>
+      <div class="card"><h3>原告與 Meta 說法</h3><ul class="plain">
+        <li>Offlimits 執行長 Robbert Hoving：科技公司「不能凌駕法律」。</li>
+        <li>The Firewall 主席 Eric Smit 擔心這是悄悄形成的監控社會。</li>
+        <li>Meta 表示「根本不同意」，稱隱私保護遠超過任何手機。</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="markets">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · 股價與市場反應</div>
+      <h2>投資人聳聳肩：荷蘭太小，歐洲才是重點</h2>
+      <p>12/24 為美股提早收盤、歐股半日交易。</p>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="chart-card">
+        <p class="chart-title">判決前後相關個股與指數漲跌幅</p>
+        <p class="chart-sub">收盤漲跌（%），日期見標籤，紅漲綠跌</p>
+        <div class="div-rows" id="stockChart"></div>
+        <div class="axis-note"><span></span><div><span>▼ 下跌</span><span>0</span><span>上漲 ▲</span></div><span></span></div>
+      </div>
+      <div class="card">
+        <h3>各市場怎麼解讀</h3>
+        <ul class="plain small">
+          <li><b>Meta：</b>12/24 收 736.89 美元，漲 0.91%，跟大盤同向，廣告才是主要營收。</li>
+          <li><b>EssilorLuxottica：</b>158.75 歐元，幾乎不動；請求被駁回是好消息，但當天同時公布收購加拿大眼鏡通路。</li>
+          <li><b>分析師：</b>滙豐 12/18 把 EssilorLuxottica 目標價由 190 降到 180 歐元、巴克萊 12/21 由 265 降到 260 歐元，都在判決之前。</li>
+          <li><b>解讀：</b>市場要看的是德國與歐盟會不會跟進。若整個西歐受限，影響約 18% 的銷量（推論）。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sub-h">相關個股與指數一覽</div>
+    <div class="tbl-wrap">
+      <table class="stocks">
+        <thead><tr><th>代號</th><th>名稱</th><th>市場</th><th>最新收盤</th><th>當日漲跌</th><th>期間走勢</th><th>漲跌原因</th></tr></thead>
+        <tbody>
+          <tr><td class="num">META</td><td><b>Meta</b></td><td>美股</td><td class="num">736.89（12/24）</td><td class="num up">+0.91%</td><td class="period">12/22 +1.32%、12/23 −0.25%</td><td>隨大盤上漲，影響有限</td></tr>
+          <tr><td class="num">EL</td><td><b>EssilorLuxottica</b></td><td>巴黎</td><td class="num">158.75 歐元（12/24）</td><td class="num up">+0.03%</td><td class="period">12/23 收 158.70</td><td>請求被駁回、併購消息</td></tr>
+          <tr><td class="num">AAPL</td><td><b>蘋果</b></td><td>美股</td><td class="num">345.67（12/24）</td><td class="num up">+0.95%</td><td class="period">12/23 +0.26%</td><td>潛在競爭者，未見歸因</td></tr>
+          <tr><td class="num">GOOGL</td><td><b>Alphabet</b></td><td>美股</td><td class="num">292.91（12/24）</td><td class="num up">+1.21%</td><td class="period">12/23 −0.17%</td><td>潛在競爭者，未見歸因</td></tr>
+          <tr><td class="num">IXIC</td><td><b>那斯達克</b></td><td>美股</td><td class="num">25,187.15（12/24）</td><td class="num up">+0.63%</td><td class="period">12/23 +1.14%</td><td>大盤</td></tr>
+          <tr><td class="num">GSPC</td><td><b>S&P 500</b></td><td>美股</td><td class="num">7,430.93（12/24）</td><td class="num up">+0.71%</td><td class="period">12/23 +0.82%</td><td>大盤</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:8px">META 收盤另有來源為 736.38 美元、+0.84%。EssilorLuxottica 價格為半日市收盤價位。台灣眼鏡與光學供應鏈的股價歸因未查到，故不列。</p>
+  </div>
+</section>
+
+<section id="world">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · 對世界的影響</div>
+      <h2>這副眼鏡的官司，其實在替所有穿戴式 AI 立規矩</h2>
+    </div>
+    <div class="grid g3" style="margin-top:16px">
+      <article class="card"><h3>歐洲可能連鎖反應</h3><ul class="plain small">
+        <li>德國消費者團體已對 EssilorLuxottica 提告並準備告 Meta；法國調查偷拍；挪威提議限制公共場所使用。</li>
+</ul></article>
+      <article class="card"><h3>設計要能「被看見」</h3><ul class="plain small">
+        <li>更大的燈、拍攝聲、實體遮蓋，可能從加分變成門檻。</li>
+</ul></article>
+      <article class="card"><h3>訓練資料來源受限</h3><ul class="plain small">
+        <li>旁人沒同意的影像不能拿來訓練，是對 AI 公司最有感的部分。</li>
+</ul></article>
+      <article class="card"><h3>其他品牌同樣適用</h3><ul class="plain small">
+        <li>凡是帶鏡頭的眼鏡、別針、耳機，都會被問同一個問題。</li>
+</ul></article>
+      <article class="card"><h3>科技與輔具</h3><ul class="plain small">
+        <li>視障者靠這類眼鏡辨識環境，全面禁售會傷到真正需要的人，未來可能出現例外規定（推論）。</li>
+      </ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="outlook">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06 · 之後可能的影響</div>
+      <h2>接下來三種劇本</h2>
+      <p>屬本報告推論。</p>
+    </div>
+    <div class="scen">
+      <article class="card"><div class="prob">劇本 A · 基本情境</div><h3>荷蘭停賣，Meta 上訴並改設計</h3><ul class="plain small">
+        <li>罰款上限 1,000 萬歐元，對 Meta 財務影響很小。</li>
+      </ul><p class="trig">觸發條件：改良燈號與說明後協商恢復</p></article>
+      <article class="card alt"><div class="prob">劇本 B · 擴散</div><h3>德國等國跟進</h3><ul class="plain small">
+        <li>西歐市場受限，新款延後在歐洲上市。</li>
+      </ul><p class="trig">觸發條件：其他法院採用同樣理由</p></article>
+      <article class="card"><div class="prob">劇本 C · 翻案</div><h3>上訴成功</h3><ul class="plain small">
+        <li>恢復銷售，但歐盟可能改用立法處理。</li>
+      </ul><p class="trig">觸發條件：上級法院認為責任在使用者</p></article>
+    </div>
+    <div class="sub-h">值得盯緊的訊號</div>
+    <ul class="watch">
+      <li><b>1 月 17 日</b>：Meta 是否書面承諾遵守。</li>
+      <li><b>上訴時程</b>：荷蘭上訴法院何時開庭。</li>
+      <li><b>德國訴訟</b>：市場更大，影響也更大。</li>
+      <li><b>歐盟指引</b>：6 國要求統一標準。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="industry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07 · 各產業影響</div>
+      <h2>誰要改設計、誰有機會</h2>
+      <p>標籤屬本報告推論。</p>
+    </div>
+    <div class="ind">
+      <article class="card"><div class="top"><h3>智慧眼鏡品牌</h3><span class="tag bad">利空</span></div><p>歐洲上市前要先過隱私設計這關。</p><div class="data">Meta 占全球出貨 89%</div></article>
+      <article class="card"><div class="top"><h3>傳統眼鏡通路</h3><span class="tag">影響小</span></div><p>主力仍是一般鏡框與鏡片。</p><div class="data">EL 12/24 +0.03%</div></article>
+      <article class="card"><div class="top"><h3>鏡頭與光學元件</h3><span class="tag">觀察</span></div><p>需求看歐洲規則，不看荷蘭單一市場。</p><div class="data">2025 年逾 700 萬副</div></article>
+      <article class="card"><div class="top"><h3>隱私與資安服務</h3><span class="tag good">受惠</span></div><p>影像去識別化、同意管理需求增加。</p><div class="data">GDPR 為判決依據</div></article>
+      <article class="card"><div class="top"><h3>AI 模型開發</h3><span class="tag bad">資料受限</span></div><p>街頭第一人稱影像取得更難。</p><div class="data">禁止用於訓練 AI</div></article>
+      <article class="card"><div class="top"><h3>無鏡頭穿戴裝置</h3><span class="tag good">受惠</span></div><p>只有聲音或顯示的產品爭議較低。</p><div class="data">尚無銷量數字</div></article>
+    </div>
+  </div>
+</section>
+
+<section id="taiwan">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08 · 對台灣的影響</div>
+      <h2>台灣還沒有案例，但「被路人拍進 AI」的問題一樣存在</h2>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>現在看得到的影響</h3><ul class="plain">
+        <li>聯合報、華視、自由時報、世界日報都有報導，焦點是偷拍與罰款。</li>
+        <li>查到的報導沒有提到台灣供應商或台灣主管機關回應。</li>
+        <li>判決只在荷蘭有效，台灣用戶使用不受影響。</li>
+</ul></div>
+      <div class="card"><h3>接下來要注意 <span class="infer">推論</span></h3><ul class="plain">
+        <li>台灣《個人資料保護法》要求蒐集個資有特定目的與合法依據，若廠商把旁人影像拿去訓練 AI，也會遇到類似質疑。</li>
+        <li>偷拍本身在台灣另有刑法規範，拍的人要自負刑責；荷蘭案新在「賣的人也要負責」。</li>
+        <li>台灣是光學鏡頭、感測器與組裝重鎮，若設計要加大燈號或加遮蓋，零件規格會跟著變。</li>
+      </ul></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:16px">
+      <table>
+        <thead><tr><th>對象</th><th>影響</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td>眼鏡使用者</td><td><span class="tag">先問再拍</span></td><td>公共場所也可能侵害他人隱私。</td></tr>
+          <tr><td>學校與職場</td><td><span class="tag">訂規則</span></td><td>考場、更衣室、會議室可先明訂禁止。</td></tr>
+          <tr><td>光學與組裝廠</td><td><span class="tag">短期無感</span></td><td>荷蘭市場小，看德國與歐盟。</td></tr>
+          <tr><td>穿戴裝置新創</td><td><span class="tag bad">設計先行</span></td><td>出口歐洲要準備隱私影響評估。</td></tr>
+          <tr><td>主管機關</td><td><span class="tag">參考</span></td><td>可評估穿戴鏡頭的提示標準。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:16px">使用前可以先檢查：錄影燈有沒有亮、影片會不會自動上傳雲端、App 裡「用於改善 AI」的選項是否開啟。</div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">09 · 新聞重點比較</div>
+      <h2>法律媒體看命令內容，大眾媒體看「買了還能用嗎」</h2>
+    </div>
+    <div class="tbl-wrap media">
+      <table>
+        <thead><tr><th>媒體</th><th>主要切入點</th><th>標題重點</th><th>特別強調</th></tr></thead>
+        <tbody>
+          <tr><td>The Firewall</td><td>原告</td><td>禁售立即生效</td><td>判決引述、敦促主管機關全面禁止</td></tr>
+          <tr><td>SBS／路透</td><td>國際</td><td>法院命令停售</td><td>Meta 回應、西歐銷量占比</td></tr>
+          <tr><td>CASRAI</td><td>法規</td><td>禁售與 AI 訓練禁令</td><td>案號、兩家 Meta 公司各自的義務</td></tr>
+          <tr><td>TipRanks</td><td>投資</td><td>股價仍上漲</td><td>分析師目標價</td></tr>
+          <tr><td>聯合新聞網</td><td>台灣</td><td>恐引發歐洲跟進</td><td>罰款與原告</td></tr>
+          <tr><td>世界日報</td><td>民眾</td><td>五問一次看</td><td>已購者能不能用</td></tr>
+          <tr><td>自由時報</td><td>3C</td><td>太容易偷拍</td><td>日罰換算約 350 萬元台幣</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>各家一致的事實</h3><ul class="plain">
+        <li>12/24 裁定，自即日起停售。</li>
+        <li>每日 10 萬歐元，1 月 18 日起算，上限 1,000 萬歐元。</li>
+        <li>Meta 將上訴。</li>
+</ul></div>
+      <div class="card"><h3>閱讀提醒</h3><ul class="plain">
+        <li>「禁用」是誤解，只禁賣，不禁戴。</li>
+        <li>有報導寫雷朋母公司也被命令停售，多數來源與原告都說請求被駁回。</li>
+      </ul></div>
+    </div>
+    <div class="sub-h">數字或說法不一致的地方</div>
+    <div class="tbl-wrap diff">
+      <table>
+        <thead><tr><th>項目</th><th>說法 A</th><th>說法 B</th><th>原因或處理</th></tr></thead>
+        <tbody>
+          <tr><td>EssilorLuxottica</td><td>請求被駁回（多數來源）</td><td>也被命令停售（TipRanks）</td><td>採原告與判決摘要</td></tr>
+          <tr><td>罰款上限</td><td>共 1,000 萬歐元</td><td>兩家公司各 1,000 萬（CASRAI）</td><td>判決原文未逐字核對；另有 3,000 萬的說法</td></tr>
+          <tr><td>META 12/24 漲幅</td><td>+0.91%</td><td>+0.84%</td><td>資料源不同</td></tr>
+          <tr><td>已售眼鏡要改嗎</td><td>請求未獲准（CASRAI）</td><td>消費者協會稱須說明如何調整</td><td>可能是兩案主張不同</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10 · 資料來源</div>
+      <h2>資料來源</h2>
+      <p>荷蘭文判決原文未直接讀取，依判決摘要與媒體報導整理。</p>
+    </div>
+    <div class="src-group">原告、法規與國際媒體</div>
+    <ol class="sources">
+      <li><a href="https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct" target="_blank" rel="noopener">The Firewall — 法院立即禁止 Meta 眼鏡（12/24）</a></li>
+      <li><a href="https://casrai.org/news/amsterdam-court-meta-smart-glasses-ai-training-ban-2026" target="_blank" rel="noopener">CASRAI — 阿姆斯特丹法院判決摘要</a></li>
+      <li><a href="https://www.sbs.com.au/news/article/dutch-court-orders-meta-to-stop-selling-smart-glasses/b2rm04t8m" target="_blank" rel="noopener">SBS／路透 — 荷蘭法院命令 Meta 停售</a></li>
+      <li><a href="https://www.tipranks.com/news/meta-stock-rises-despite-netherlands-smart-glasses-ban" target="_blank" rel="noopener">TipRanks — 禁售後 Meta 股價仍漲</a></li>
+      <li><a href="https://www.ad-hoc-news.de/boerse/news/unternehmensnachrichten/dutch-court-halts-meta-s-smart-glass-sales-as-essilorluxottica-extends-armani-ties-and-adds/70702376" target="_blank" rel="noopener">ad-hoc-news — EssilorLuxottica 與荷蘭判決</a></li>
+    </ol>
+    <div class="src-group">台灣與華文媒體</div>
+    <ol class="sources" start="6">
+      <li><a href="https://udn.com/news/story/6811/9961162" target="_blank" rel="noopener">聯合新聞網 — 荷蘭法院下令停售，恐引發歐洲跟進</a></li>
+      <li><a href="https://udn.com/news/story/6811/9961492" target="_blank" rel="noopener">聯合新聞網 — 易用於偷拍，荷蘭法院禁售</a></li>
+      <li><a href="https://www.worldjournal.com/wj/story/122160/9961759" target="_blank" rel="noopener">世界日報 — 買了還能用嗎？五問一次看</a></li>
+      <li><a href="https://3c.ltn.com.tw/news/68792" target="_blank" rel="noopener">自由時報 3C — 太容易偷拍</a></li>
+      <li><a href="https://news.cts.com.tw/cna/general/202612/202612253115719.html" target="_blank" rel="noopener">華視新聞網 — 荷蘭法院禁售</a></li>
+    </ol>
+    <div class="src-group">股價資料</div>
+    <ol class="sources" start="11">
+      <li><a href="https://portfolio-terminal.com/markets/stock-market-close/december-24-2026" target="_blank" rel="noopener">Portfolio Terminal — 12/24 美股收盤</a></li>
+      <li><a href="https://live.euronext.com/fr/product/equities/FR0000121667-XPAR" target="_blank" rel="noopener">Euronext — EssilorLuxottica 報價</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本報告為獨立整理的新聞解讀，由 Anthropic 的 AI 模型 Claude 協助整理；標示「推論」的內容為分析判斷。股價僅作事件影響說明，不構成投資建議。資料截至 2026 年 12 月 28 日。</p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    var cur = root.getAttribute('data-theme');
+    var isDark = cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = isDark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  var tip = document.getElementById('tip');
+  function showTip(html, x, y){
+    tip.innerHTML = html; tip.classList.add('show');
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(Math.max(8, x + 14), window.innerWidth - w - 8) + 'px';
+    var top = y - h - 14; if (top < 8) top = y + 18;
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // ---------- stock move bars (red up / green down) ----------
+  // l: name  s: close or other note (may be empty)  v: % change  est: true = derived from reports (pale bar)
+  var STOCKS = [
+    {l:'Meta（12/22）', s:'META', v:1.32},
+    {l:'Meta（12/23）', s:'META', v:-0.25},
+    {l:'Meta（12/24）', s:'META', v:0.91},
+    {l:'EssilorLuxottica（12/24）', s:'EL', v:0.03},
+    {l:'蘋果（12/24）', s:'AAPL', v:0.95},
+    {l:'Alphabet（12/24）', s:'GOOGL', v:1.21},
+    {l:'那斯達克（12/24）', s:'25,187.15', v:0.63},
+    {l:'S&P 500（12/24）', s:'7,430.93', v:0.71}
+  ];
+  var vmax = Math.max.apply(null, STOCKS.map(function(r){ return Math.abs(r.v); }).concat([1])) * 1.15;
+  document.getElementById('stockChart').innerHTML = STOCKS.map(function(r){
+    var w = Math.abs(r.v) / vmax * 50;
+    var sign = r.v > 0 ? '+' : (r.v < 0 ? '−' : '');
+    var cls = (r.v >= 0 ? 'u' : 'd') + (r.est ? ' est' : '');
+    var txt = sign + Math.abs(r.v).toFixed(2) + '%';
+    return '<div class="div-row" data-tip="' + r.l + (r.s ? ' ' + r.s : '') + '：' + txt + (r.est ? '（推算）' : '') + '">' +
+      '<div class="lab">' + r.l + (r.s ? '<small>' + r.s + '</small>' : '') + '</div>' +
+      '<div class="div-track"><div class="div-bar ' + cls + '" style="width:' + Math.max(w, 0.6) + '%"></div></div>' +
+      '<div class="val ' + (r.v > 0 ? 'up' : (r.v < 0 ? 'down' : '')) + '">' + txt + '</div></div>';
+  }).join('');
+
+  document.querySelectorAll('[data-tip]').forEach(function(n){
+    n.addEventListener('mousemove', function(ev){ showTip('<div>' + n.getAttribute('data-tip') + '</div>', ev.clientX, ev.clientY); });
+    n.addEventListener('mouseleave', hideTip);
+  });
+
+  // ---------- nav: highlight the current section ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a.link'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 90, idx = -1;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
